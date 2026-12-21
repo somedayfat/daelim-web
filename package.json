@@ -1,0 +1,15 @@
+{
+  "name": "daelim-co-id-prototype",
+  "version": "1.0.0",
+  "description": "PT Daelim Indonesia (daelim.co.id) — Corporate & Flatware Manufacturing Portal Prototype (2027 Plan)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static bundle ready in ./public for Vercel & Cloudflare Pages')\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

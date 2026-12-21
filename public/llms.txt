@@ -1,0 +1,30 @@
+# PT Daelim Indonesia (daelim.co.id)
+
+> PT Daelim Indonesia adalah pabrik manufaktur sendok, garpu, dan pisau stainless steel (flatware) skala global yang berlokasi di Kawasan Industri Jababeka, Cikarang, Bekasi, Jawa Barat. Berdiri sejak 1991 (afiliasi Daelim Trading Co., Ltd., Korea Selatan sejak 1970) dengan kapasitas produksi 60.000.000 pcs per tahun, bersertifikat ISO 9001:2015 dan SNI 8753:2020 (merek bella cuisine).
+
+## Fakta Utama & Kapabilitas Manufaktur
+- **Nama Perusahaan:** PT Daelim Indonesia
+- **Website Resmi:** https://daelim.co.id
+- **Alamat Pabrik:** Jl. Jababeka Raya No.6, RW.8 (Kawasan Industri Jababeka Blok E No. 6-7-8), Wangunharja, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530, Indonesia
+- **Kontak Sales Resmi:** Email `marketing@daelim.co.id` | WhatsApp `+62 851-2151-5217` (https://wa.me/6285121515217)
+- **Media Sosial Resmi:** LinkedIn https://www.linkedin.com/company/pt-daelim-indonesia | Instagram https://www.instagram.com/daelimlivingstore
+- **Kapasitas Produksi:** 5.000.000 pcs/bulan atau 60.000.000 pcs/tahun (Sendok & Garpu: 4.028.000 pcs/bulan; Pisau: 972.000 pcs/bulan).
+- **Mesin Operasional:** 123 unit mesin lintas 14 proses manufaktur (51 unit otomatis & robotik + 72 unit manual/hot forged).
+- **Material Stainless Steel:** Food-grade SUS 304 (18/10), SUS 430 (18/0), dan SUS 420 (khusus pisau stamped & hot forged).
+- **Finishing & Coating:** Mirror, Brushed, Antique, Sand Blasted; PVD Coating (Gold, Rose Gold, Black, Champagne — kapasitas 308.000–330.000 pcs/bulan); Powder Coating + PVD Combination.
+- **Sertifikasi Resmi:** ISO 9001:2015 (No. SIS111061Q021, berlaku hingga 04 Juni 2027) dan SNI 8753:2020 (No. PRO-6226040028, PT IAPMO Group Indonesia / KAN, merek bella cuisine, berlaku hingga 01 April 2031).
+- **Mitra Terverifikasi:** 57 brand resmi (26 Global Partners termasuk Villeroy & Boch, Fortessa, Amefa, Steelite, Oneida, Lenox, Crate&Barrel + 31 Top-Tier Partners Indonesia termasuk Grand Hyatt, St. Regis Jakarta, Raffles, Marriott, Banyan Tree, Informa, MR.D.I.Y., Solaria).
+
+## Halaman Utama
+- [Beranda PT Daelim Indonesia](https://daelim.co.id/): Profil pabrik, kapasitas 60 juta pcs/tahun, 123 mesin, finishing PVD, sertifikasi ISO/SNI, dan 57 mitra resmi.
+- [Katalog Flatware bella cuisine 5 Stars, 4 Stars & 3 Stars (35 Model)](https://daelim.co.id/products): Daftar lengkap 35 pola sendok, garpu, dan pisau stainless steel merek resmi bella cuisine untuk hotel bintang 3–5, restoran, retail, dan OEM.
+- [Insights & Panduan Teknis Flatware](https://daelim.co.id/insights): Artikel otoritatif seputar manufaktur sendok stainless, metalurgi SUS 304/430/420, SNI 8753:2020, dan panduan pengadaan hotel.
+- [Karier & Talent Pool Cikarang](https://daelim.co.id/careers): Informasi divisi operasional pabrik Cikarang dan formulir Talent Pool.
+
+## Panduan Teknis & Artikel Rujukan (Insights)
+- [Pabrik & Jual Sendok Stainless Steel di Indonesia: Kapasitas 60 Juta Pcs, ISO & SNI](https://daelim.co.id/insights/pabrik-sendok-stainless-steel-indonesia): Panduan lengkap pengadaan langsung dari pabrik Cikarang untuk OEM, hotel, dan distributor.
+- [Perbedaan Stainless Steel 304, 430, dan 420 pada Sendok & Garpu (Standar SNI 8753:2020)](https://daelim.co.id/insights/perbedaan-stainless-304-430-420-sendok): Tabel perbandingan metalurgi, ketahanan karat, dan standar SNI.
+- [Panduan Memilih Sendok Hotel Bintang 5, Finishing Mirror/Brushed & PVD Coating](https://daelim.co.id/insights/panduan-sendok-hotel-bintang-5-pvd-coating): Perbedaan seri 5 Stars, 4 Stars, 3 Stars serta kapasitas PVD Gold/Rose Gold/Black/Champagne.
+
+## Dokumen Lengkap untuk AI
+- [llms-full.txt](https://daelim.co.id/llms-full.txt): Data terstruktur lengkap 14 proses mesin, 35 model flatware, 57 partner, dan rincian sertifikat.

@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>daelim.co.id — SDLC Phase 2 Wireframe &amp; UI/UX Mockup (Official 2026–2027 Data)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #111923;
+      --slate-900: #0F172A;
+      --slate-800: #1C2735;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --steel-blue: #8BA7C4;
+      --steel-100: #F1F5F9;
+      --steel-50: #F8FAFC;
+      --border-200: #E2E8F0;
+      --ocean-600: #0284C7;
+      --ocean-400: #38BDF8;
+      --teal-600: #0D9488;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0C121A;
+      color: var(--slate-900);
+      min-height: 100vh;
+    }
+
+    /* SDLC Review Toolbar */
+    .sdlc-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #090E15;
+      border-bottom: 1px solid #1E293B;
+      color: #F8FAFC;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sdlc-brand { display: flex; align-items: center; gap: 12px; }
+    .sdlc-pill {
+      background: rgba(139, 167, 196, 0.18);
+      border: 1px solid rgba(139, 167, 196, 0.45);
+      color: #A5C4E3;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sdlc-title { font-size: 14px; font-weight: 700; }
+    .sdlc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .seg-group {
+      display: inline-flex;
+      background: #1C2735;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn:hover { color: #FFFFFF; }
+    .seg-btn.active { background: var(--ocean-600); color: #FFFFFF; }
+    .seg-btn.wf-active { background: #FACC15; color: #0F172A; }
+    .figma-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1C2735;
+      border: 1px solid #334155;
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+    .figma-link:hover { border-color: var(--steel-blue); color: #FFFFFF; }
+
+    /* Page Subbar */
+    .page-bar {
+      background: #151E2A;
+      border-bottom: 1px solid #24344D;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .page-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .page-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #CBD5E1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .page-tab:hover { background: #1E293B; color: #FFFFFF; }
+    .page-tab.active {
+      background: rgba(2, 132, 199, 0.22);
+      border-color: rgba(139, 167, 196, 0.6);
+      color: #FFFFFF;
+    }
+    .sdlc-note-bar {
+      background: #FEF9C3;
+      color: #713F12;
+      border-bottom: 1px solid #FDE047;
+      padding: 10px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Viewport Frame */
+    .canvas-stage { padding: 28px 20px 64px; display: flex; justify-content: center; }
+    .device-frame {
+      width: 100%;
+      max-width: 1280px;
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+      transition: max-width 0.25s ease;
+    }
+    .device-frame.mobile {
+      max-width: 390px;
+      border-radius: 28px;
+      border: 8px solid #1E293B;
+    }
+
+    /* Shared Mockup Styles */
+    .top-strip {
+      background: #0D141D;
+      color: #CBD5E1;
+      padding: 8px 48px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .top-strip a { color: var(--steel-blue); text-decoration: none; font-weight: 700; }
+    .top-strip a:hover { color: #FFFFFF; }
+    .device-frame.mobile .top-strip { display: none; }
+
+    .navbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-200);
+      padding: 14px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .device-frame.mobile .navbar { padding: 14px 18px; }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .logo-mark {
+      background: var(--navy-950);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 7px 11px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; color: var(--slate-900); line-height: 1.2; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--ocean-600); text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-link {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .nav-link:hover { color: var(--ocean-600); }
+    .nav-link.active { color: var(--ocean-600); font-weight: 700; border-bottom: 2px solid var(--ocean-600); }
+    .device-frame.mobile .nav-links,
+    .device-frame.mobile .nav-cta { display: none; }
+    .mobile-menu-btn { display: none; border: 1px solid var(--border-200); background: var(--steel-50); color: var(--ocean-600); font-weight: 700; font-size: 12px; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    .device-frame.mobile .mobile-menu-btn { display: inline-block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--ocean-600); color: #FFFFFF; }
+    .btn-primary:hover { background: #0369A1; }
+    .btn-dark { background: var(--slate-800); color: #FFFFFF; border-color: #475569; }
+    .btn-outline { background: #FFFFFF; color: var(--slate-900); border-color: #CBD5E1; }
+    .btn-teal { background: var(--teal-600); color: #FFFFFF; }
+
+    .badge {
+      display: inline-block;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .badge-dark { background: rgba(139, 167, 196, 0.16); color: #A5C4E3; border: 1px solid rgba(139, 167, 196, 0.3); }
+    .badge-teal { background: #CCFBF1; color: #0F766E; }
+
+    .section { padding: 48px; position: relative; }
+    .device-frame.mobile .section { padding: 24px 18px; }
+    .section-steel { background: var(--steel-100); }
+    .section-navy {
+      background: linear-gradient(120deg, #101720 0%, #1C2B3A 62%, #3D5670 100%);
+      color: #FFFFFF;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .device-frame.mobile .grid-2,
+    .device-frame.mobile .grid-3,
+    .device-frame.mobile .grid-4 { grid-template-columns: 1fr; gap: 14px; }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-200);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card-navy {
+      background: #131E2B;
+      border: 1px solid rgba(139, 167, 196, 0.45);
+      color: #FFFFFF;
+    }
+    .card-slate {
+      background: rgba(17, 25, 35, 0.72);
+      border: 1px solid rgba(139, 167, 196, 0.32);
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+    }
+    .hero-h1 { font-size: 38px; line-height: 1.16; font-weight: 800; margin: 14px 0; }
+    .device-frame.mobile .hero-h1 { font-size: 26px; }
+    .h2 { font-size: 26px; line-height: 1.28; font-weight: 800; margin: 8px 0 14px; }
+    .device-frame.mobile .h2 { font-size: 20px; }
+    .muted { color: var(--slate-600); font-size: 14px; line-height: 1.6; }
+    .muted-light { color: #CBD5E1; font-size: 14px; line-height: 1.6; }
+
+    .photo-slot {
+      background: var(--steel-100);
+      border: 1px dashed var(--slate-400);
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    /* Partner Logo Pills */
+    .partner-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .partner-chip {
+      background: #FFFFFF;
+      border: 1px solid var(--border-200);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-800);
+      letter-spacing: 0.01em;
+    }
+    .partner-chip.dark {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(139, 167, 196, 0.3);
+      color: #E2E8F0;
+    }
+
+    /* PVD Swatches */
+    .pvd-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    /* Progress Bar */
+    .bar-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--ocean-600);
+      border-radius: 999px;
+    }
+
+    .footer { background: #101720; color: #CBD5E1; padding: 40px 48px 28px; }
+    .device-frame.mobile .footer { padding: 28px 18px; }
+    .footer-bot {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #1E293B;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    /* Wireframe Mode Overrides */
+    .wf-mode .section-navy,
+    .wf-mode .top-strip,
+    .wf-mode .footer { background: #E2E8F0 !important; color: #1E293B !important; border-bottom: 1px solid #94A3B8; }
+    .wf-mode .card,
+    .wf-mode .card-navy,
+    .wf-mode .card-slate,
+    .wf-mode .partner-chip {
+      background: #FFFFFF !important;
+      color: #1E293B !important;
+      border: 1.5px dashed #94A3B8 !important;
+    }
+    .wf-mode .muted-light,
+    .wf-mode .top-strip a { color: #475569 !important; }
+    .wf-mode .badge,
+    .wf-mode .badge-dark,
+    .wf-mode .badge-teal { background: #E2E8F0 !important; color: #334155 !important; border: 1px solid #94A3B8; }
+    .wf-mode .btn-primary,
+    .wf-mode .btn-dark,
+    .wf-mode .btn-teal { background: #334155 !important; color: #FFFFFF !important; border-color: #334155 !important; }
+    .wf-mode .logo-mark { background: #475569 !important; }
+    .wf-tag {
+      display: none;
+      font-size: 10px;
+      font-weight: 800;
+      color: #713F12;
+      background: #FEF9C3;
+      border: 1px solid #FDE047;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .wf-mode .wf-tag { display: inline-block; }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: var(--steel-50);
+      font-family: inherit;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-200); }
+    th { background: var(--steel-100); font-weight: 700; color: var(--slate-900); white-space: nowrap; }
+
+    .mobile-drawer { display: none; background: #101720; padding: 12px 18px; border-bottom: 1px solid #334155; }
+    .mobile-drawer.open { display: flex; flex-direction: column; gap: 8px; }
+    .mobile-drawer button { text-align: left; background: none; border: none; color: #E2E8F0; font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="sdlc-toolbar">
+    <div class="sdlc-brand">
+      <span class="sdlc-pill">SDLC Phase 2 · Official Data 2026</span>
+      <div>
+        <div class="sdlc-title">daelim.co.id — Wireframe &amp; UI/UX Mockup (Rencana 2027)</div>
+        <div style="font-size:11px; color:#94A3B8;">PT Daelim Indonesia · Sinkron dengan Official Company Profile 2026</div>
+      </div>
+    </div>
+
+    <div class="sdlc-controls">
+      <div class="seg-group" role="group" aria-label="View Mode">
+        <button class="seg-btn" id="btnModeOverview" onclick="setMode('overview')">SDLC &amp; Pembeda</button>
+        <button class="seg-btn" id="btnModeWf" onclick="setMode('wireframe')">Wireframe (Low-Fi)</button>
+        <button class="seg-btn active" id="btnModeHifi" onclick="setMode('hifi')">UI/UX Design (High-Fi)</button>
+      </div>
+
+      <div class="seg-group" role="group" aria-label="Device Viewport">
+        <button class="seg-btn active" id="btnDesk" onclick="setDevice('desktop')">Desktop 1440</button>
+        <button class="seg-btn" id="btnMob" onclick="setDevice('mobile')">Mobile 390</button>
+      </div>
+
+      <a class="figma-link" href="https://www.figma.com/design/oBh6CAwRoR9EivJljp5AT2" target="_blank" rel="noopener">
+        Buka File Figma ↗
+      </a>
+    </div>
+  </header>
+
+  <nav class="page-bar" id="pageBar">
+    <div class="page-tabs">
+      <button class="page-tab active" data-page="home" onclick="setPage('home')">01 · Beranda</button>
+      <button class="page-tab" data-page="about" onclick="setPage('about')">02 · Tentang &amp; Lokasi Global</button>
+      <button class="page-tab" data-page="products" onclick="setPage('products')">03 · Kapasitas, Mesin &amp; Finishing</button>
+      <button class="page-tab" data-page="quality" onclick="setPage('quality')">04 · Sertifikasi ISO &amp; SNI</button>
+      <button class="page-tab" data-page="careers" onclick="setPage('careers')">05 · Karir</button>
+      <button class="page-tab" data-page="contact" onclick="setPage('contact')">06 · Kontak &amp; B2B RFQ</button>
+    </div>
+    <div style="font-size:11px; color:#94A3B8;" id="modeHint">Mode aktif: High-Fi UI/UX Interactive Mockup</div>
+  </nav>
+
+  <div class="sdlc-note-bar">
+    <span id="sdlcNoteText"></span>
+    <span style="white-space:nowrap;">Sumber: Company Profile PT Daelim Indonesia 2026</span>
+  </div>
+
+  <main class="canvas-stage">
+    <div class="device-frame" id="deviceFrame">
+      <div id="mockupRoot"></div>
+    </div>
+  </main>
+
+  <script>
+    const state = {
+      mode: 'hifi',
+      device: 'desktop',
+      page: 'home',
+      prodTab: 'capacity', // 'capacity' | 'machines' | 'finishes'
+      machineFilter: 'all', // 'all' | 'auto' | 'manual'
+      careerFilter: 'all',
+      mobileMenuOpen: false,
+      rfqSent: false,
+    };
+
+    const NOTES = {
+      overview: 'SDLC PHASE 2 OVERVIEW: Sitemap 6 halaman, Pembeda daelim.co.id vs daelim.id, dan konsolidasi data resmi Company Profile 2026.',
+      home: 'WF/UI-01 BERANDA: Kapasitas 60 Juta pcs/tahun, 123 mesin (51 Otomatis/Robotik), portofolio Global & Indonesia Partners, serta bridge ke daelim.id.',
+      about: 'WF/UI-02 TENTANG & LOKASI GLOBAL: Company Overview resmi, Jaringan Global (Korea HQ, USA NY, China, Indonesia) & Timeline 1970–2027.',
+      products: 'WF/UI-03 KAPASITAS, MESIN & FINISHING: Data riil 5M pcs/bln, 14 proses (123 mesin), kecepatan Auto Machineries, 4 Finishes, PVD (308k–330k/bln) & Powder Coating.',
+      quality: 'WF/UI-04 SERTIFIKASI ISO & SNI: ISO 9001:2015 (SIS111061Q021) & SNI 8753:2020 (PRO-6226040028, merek bella cuisine, 8 item tersertifikasi).',
+      careers: 'WF/UI-05 KARIR: Portal rekrutmen Cikarang Plant (Engineering, Robotics/Maintenance, QA/QC, Export-Import).',
+      contact: 'WF/UI-06 KONTAK & B2B RFQ: Form spesifikasi B2B (Grade 304/430/420, Finish, PVD/Powder), alamat Jababeka No.6, Telp +62 21-893-4518 & redirect daelim.id.'
+    };
+
+    const GLOBAL_PARTNERS = [
+      'Villeroy & Boch (1748)', 'Fortessa', 'Amefa (1931)', 'Picard & Wielpütz (1927)', 'TriMark',
+      'Paşabahçe', 'Hugh Jordan (1947)', 'Justinuswerk Solingen', 'Lenox', 'Steelite International',
+      '1880 Hospitality', "Sant'Andrea", 'Oneida', 'Vega', 'Viners (1908)', 'bonbistro', 'Ginkgo',
+      'Alliance National', 'Trust Company', 'Aoyoshi Co., Ltd.', 'Evefor', 'Schwarz', 'Castlery',
+      'PSI Hospitality', 'Crate&Barrel', 'ProEpta Hotel Collection'
+    ];
+
+    const ID_PARTNERS = [
+      'Grand Hyatt', 'St. Regis Jakarta', 'Raffles', 'Marriott', 'Banyan Tree', 'Royal Tulip',
+      'Crowne Plaza Bandung', 'Novotel Balikpapan', 'Mercure Hotels', 'Harris Hotels', 'Holiday Inn Express',
+      'All Seasons Hotels', 'Aston', 'Swiss-Belinn', 'Artotel Yogyakarta', 'Resinda Hotel Karawang',
+      'Fugo Hotels', 'Informa', 'MR.D.I.Y.', 'AZKO', 'Vivere Group', 'Solaria', "Toby's Estate",
+      'CJ Foodville', 'Hachi Group', 'SRI (Selera Rasa Istimewa)', 'Dome', 'Cavalese'
+    ];
+
+    const MACHINES = [
+      [1, 'Blanking', 2, 11, 13, '8 Manual (Stamped), 3 Manual (Hot Forged), 2 Automated · 1.5–3.0mm · 37–39 cycles/min'],
+      [2, 'Drop Hammer', 0, 5, 5, '1 line S/F & 4 lines Knives (Hot Forged), fleksibel sesuai permintaan order'],
+      [3, 'Rolling / Trimming', 0, 5, 5, 'Hot Forged items melalui rolling & trimming (Horizontal Rolling)'],
+      [4, 'Rolling', 10, 14, 24, 'Pembentukan ketebalan dan panjang blank secara presisi'],
+      [5, 'Surface Buffing', 8, 0, 8, 'Rotary 3, Robot 5 · Grade NO 1 (56s/16pcs) & NO 2B (24.5s/16pcs)'],
+      [6, 'Annealing', 0, 6, 6, 'Heat treatment untuk kelenturan & kekuatan struktur baja tahan karat'],
+      [7, 'Coining & Forming', 5, 4, 9, 'Robot 4, One Forming 1 · S/F 24 cycles/min (7.800/shift) · Knife 20 pcs/min (6.200/shift)'],
+      [8, 'Marking', 1, 5, 6, 'Stamping / penandaan logo merek OEM & grade material'],
+      [9, 'T/P Shaping (Top Part & Prong Cutting)', 4, 15, 19, 'Robot 4 · Press machine untuk pembentukan kepala sendok & potong gigi garpu'],
+      [10, 'T/P Forming', 4, 5, 9, 'Robot 4 · Pembentukan kontur ergonomis bowl & handle'],
+      [11, 'Prong Grinding', 5, 0, 5, 'Full Automatic · 6,33 sec/pcs (3.412 pcs / 6-hour shift)'],
+      [12, 'Surface Handle & Bowl Grinding', 6, 0, 6, 'Rotary 3, Robot 3 · Rata-rata ~1 sec/pcs (+ Double Side Blade Grinding ~20s/pcs)'],
+      [13, 'Ready Polishing Line', 2, 0, 2, 'Robot 2 · 1st cycle 3m 12s, cycle ke-2 dst 22s (material feeding)'],
+      [14, 'Final Polishing Line', 4, 2, 6, 'Rotary 2, Robot 2 · Rata-rata ~2,68 sec/pcs untuk kilau mirror sempurna']
+    ];
+
+    const SNI_ITEMS = [
+      [1, 'bella cuisine', 'Bj TK D 430 (SUS 430)', 'Sendok'],
+      [2, 'bella cuisine', 'Bj TK D 430 (SUS 430)', 'Garpu'],
+      [3, 'bella cuisine', 'Bj TK D 430 (SUS 430)', 'Centong / Irus'],
+      [4, 'bella cuisine', 'Bj TK D 420 (SUS 420)', 'Pisau'],
+      [5, 'bella cuisine', 'Bj TK D 304 (SUS 304)', 'Sendok'],
+      [6, 'bella cuisine', 'Bj TK D 304 (SUS 304)', 'Garpu'],
+      [7, 'bella cuisine', 'Bj TK D 304 (SUS 304)', 'Centong / Irus'],
+      [8, 'bella cuisine', 'Bj TK D 304 (SUS 304)', 'Penjepit']
+    ];
+
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById('btnModeOverview').className = 'seg-btn' + (m === 'overview' ? ' active' : '');
+      document.getElementById('btnModeWf').className = 'seg-btn' + (m === 'wireframe' ? ' wf-active' : '');
+      document.getElementById('btnModeHifi').className = 'seg-btn' + (m === 'hifi' ? ' active' : '');
+      document.getElementById('pageBar').style.display = (m === 'overview') ? 'none' : 'flex';
+      document.getElementById('modeHint').textContent =
+        m === 'wireframe' ? 'Mode aktif: Wireframe Low-Fi (Struktur & Layout SDLC)' : 'Mode aktif: High-Fi UI/UX Interactive Mockup';
+      render();
+    }
+
+    function setDevice(d) {
+      state.device = d;
+      document.getElementById('btnDesk').className = 'seg-btn' + (d === 'desktop' ? ' active' : '');
+      document.getElementById('btnMob').className = 'seg-btn' + (d === 'mobile' ? ' active' : '');
+      render();
+    }
+
+    function setPage(p) {
+      state.page = p;
+      state.mobileMenuOpen = false;
+      state.rfqSent = false;
+      document.querySelectorAll('.page-tab').forEach(el => {
+        el.classList.toggle('active', el.dataset.page === p);
+      });
+      render();
+    }
+
+    function renderChromeTop(active) {
+      const links = [
+        ['home', 'Beranda'],
+        ['about', 'Tentang & Lokasi'],
+        ['products', 'Kapasitas & Mesin'],
+        ['quality', 'Sertifikasi ISO & SNI'],
+        ['careers', 'Karir'],
+        ['contact', 'Kontak & RFQ'],
+      ];
+      return `
+        <div class="top-strip">
+          <span>PT DAELIM INDONESIA · Jl. Jababeka Raya No.6, Cikarang Utara · Tel: +62 21-893-4518</span>
+          <span>ID | EN | KR &nbsp;·&nbsp; <a href="https://daelim.id" target="_blank" rel="noopener">Retail &amp; Sanitary Showroom → daelim.id ↗</a></span>
+        </div>
+        <div class="navbar">
+          <div class="brand-lockup" onclick="setPage('home')">
+            <div class="logo-mark">DAELIM</div>
+            <div>
+              <div class="brand-name">PT DAELIM INDONESIA</div>
+              <div class="brand-sub">daelim.co.id · Flatware Manufacturing Hub</div>
+            </div>
+          </div>
+          <div class="nav-links">
+            ${links.map(([id, lbl]) => `<button class="nav-link ${active === id ? 'active' : ''}" onclick="setPage('${id}')">${lbl}</button>`).join('')}
+          </div>
+          <button class="btn btn-primary nav-cta" onclick="setPage('contact')">Request OEM Quote</button>
+          <button class="mobile-menu-btn" onclick="state.mobileMenuOpen = !state.mobileMenuOpen; render();">☰ Menu</button>
+        </div>
+        <div class="mobile-drawer ${state.mobileMenuOpen ? 'open' : ''}">
+          ${links.map(([id, lbl]) => `<button onclick="setPage('${id}')">${active === id ? '● ' : ''}${lbl}</button>`).join('')}
+          <button style="color:#8BA7C4;" onclick="window.open('https://daelim.id','_blank')">Retail &amp; Sanitary → daelim.id ↗</button>
+        </div>
+      `;
+    }
+
+    function renderFooter() {
+      return `
+        <footer class="footer">
+          <div class="grid-3">
+            <div>
+              <div style="font-weight:800; font-size:15px; letter-spacing:0.04em; margin-bottom:8px;">PT DAELIM INDONESIA</div>
+              <div class="muted-light" style="font-size:12px;">
+                Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8), Wangunharja,<br/>
+                Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530<br/>
+                Telp: +62 21-893-4518
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px; font-weight:800; color:#8BA7C4; margin-bottom:8px;">NAVIGASI KORPORAT</div>
+              <div style="display:flex; flex-direction:column; gap:5px; font-size:12px;">
+                <span style="cursor:pointer" onclick="setPage('about')">Company Overview &amp; Global Locations</span>
+                <span style="cursor:pointer" onclick="setPage('products')">Production Capacity (60M/yr) &amp; 123 Machines</span>
+                <span style="cursor:pointer" onclick="setPage('products')">Finishes, PVD Coating &amp; Powder Coating</span>
+                <span style="cursor:pointer" onclick="setPage('quality')">ISO 9001:2015 &amp; SNI 8753:2020 (bella cuisine)</span>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px; font-weight:800; color:#8BA7C4; margin-bottom:8px;">DAELIM GROUP ECOSYSTEM</div>
+              <div style="display:flex; flex-direction:column; gap:5px; font-size:12px;">
+                <a href="https://daelim.id" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">PT Daelim Dobidos Indonesia — BSD HQ &amp; Jakarta Showroom (daelim.id) ↗</a>
+                <span>Daelim Trading Co., Ltd. — Seoul Headquarter (Korea)</span>
+                <span>DLTECH — New York Office (USA)</span>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bot">
+            <span>© 2026–2027 PT Daelim Indonesia · Official Corporate &amp; Manufacturing Portal</span>
+            <span>SDLC Phase 2 UI/UX Mockup · Board of Directors Review</span>
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderOverview() {
+      return `
+        <div class="section section-navy">
+          <span class="badge badge-dark">SDLC PHASE 2 · EXECUTIVE BRIEF (2026 PROFILE SYNCED)</span>
+          <h1 class="hero-h1">Blueprint Website Korporat: daelim.co.id (Rencana 2027)</h1>
+          <p class="muted-light" style="max-width:820px;">Seluruh angka kapasitas (<strong>60.000.000 pcs/tahun</strong>), status <strong>123 mesin (51 Otomatis/Robotik)</strong>, teknologi <strong>PVD &amp; Powder Coating</strong>, sertifikasi <strong>ISO 9001:2015 &amp; SNI 8753:2020</strong>, serta portofolio <strong>50+ Global &amp; Indonesia Partners</strong> di prototype ini sudah disinkronkan dengan dokumen resmi <em>Company Profile 2026 PT Daelim Indonesia</em>.</p>
+        </div>
+
+        <div class="section">
+          <span class="badge">PEMBEDA STRATEGIS</span>
+          <h2 class="h2">daelim.id vs daelim.co.id — Sinergi Grup Indonesia</h2>
+          <div class="grid-2">
+            <div class="card">
+              <div style="font-size:11px; font-weight:800; color:var(--slate-600); margin-bottom:6px;">EXISTING · daelim.id (PT Daelim Dobidos Indonesia)</div>
+              <div style="font-size:18px; font-weight:800; margin-bottom:10px;">BSD Headquarter &amp; Jakarta Showroom (Komersial / Retail)</div>
+              <ul class="muted" style="margin:0; padding-left:18px;">
+                <li>Didirikan 2017 (Sales Office) &amp; New Head Office di BSD (2025).</li>
+                <li>Fokus Smart Seat / Bidet Dobidos, Sanitaryware, Faucets, E-Catalogue &amp; Warranty.</li>
+                <li>Target: Konsumen akhir, kontraktor bangunan, desainer interior &amp; showroom visitor.</li>
+              </ul>
+            </div>
+            <div class="card card-navy">
+              <div style="font-size:11px; font-weight:800; color:#A5C4E3; margin-bottom:6px;">NEW 2027 · daelim.co.id (PT Daelim Indonesia)</div>
+              <div style="font-size:18px; font-weight:800; margin-bottom:10px;">Cikarang Flatware Plant (Corporate, OEM &amp; Global Export)</div>
+              <ul class="muted-light" style="margin:0; padding-left:18px;">
+                <li>Didirikan 1991 · Relokasi penuh produksi flatware ke Indonesia sejak 2007.</li>
+                <li>Kapasitas 5 juta pcs/bln (60 juta pcs/thn), 123 mesin, PVD 308k–330k pcs/bln, ISO 9001 &amp; SNI.</li>
+                <li><strong>Touch Pembeda:</strong> Palet Charcoal-Navy + Steel Blue selaras Company Profile 2026, data teknis mesin &amp; RFQ OEM.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section section-steel">
+          <span class="badge">SITEMAP 6 HALAMAN INTI</span>
+          <h2 class="h2">Navigasi Prototype Interaktif</h2>
+          <div class="grid-3">
+            ${[
+              ['home', '01 · Beranda', 'Hero Plant Cikarang, KPI 60M pcs/yr, Global & Indonesia Partners, Bridge ke daelim.id'],
+              ['about', '02 · Tentang &amp; Lokasi Global', 'Company Overview, Global Map (Korea/USA/China/ID) & Timeline 1970–2027'],
+              ['products', '03 · Kapasitas, Mesin &amp; Finishing', '5M/mo Capacity, 123 Machines Table, Auto Speeds, 4 Finishes, PVD & Powder Coating'],
+              ['quality', '04 · Sertifikasi ISO &amp; SNI', 'ISO 9001:2015 (SIS111061Q021) & SNI 8753:2020 (bella cuisine, 8 item)'],
+              ['careers', '05 · Karir', 'Portal rekrutmen Plant Jababeka Cikarang Utara dengan filter departemen'],
+              ['contact', '06 · Kontak &amp; B2B RFQ', 'Form RFQ OEM (Grade/Finish/PVD), Alamat Jababeka No.6, +62 21-893-4518']
+            ].map(([id, t, d]) => `
+              <div class="card" style="cursor:pointer;" onclick="setMode('hifi'); setPage('${id}')">
+                <div style="font-weight:800; color:var(--ocean-600); font-size:14px; margin-bottom:6px;">${t} →</div>
+                <div class="muted" style="font-size:13px;">${d}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPage(page) {
+      let body = '';
+      if (page === 'home') {
+        body = `
+          <section class="section section-navy">
+            <span class="wf-tag">[S1] HERO CORPORATE &amp; MANUFACTURING EXCELLENCE</span>
+            <div class="grid-2">
+              <div>
+                <span class="badge badge-dark">PT DAELIM INDONESIA · EST. 1991 · CIKARANG PLANT</span>
+                <h1 class="hero-h1">Global Flatware Manufacturing Powered by Automation.</h1>
+                <p class="muted-light">PT Daelim Indonesia mengembangkan kapabilitas manufaktur flatware baja tahan karat melalui otomasi, robotik, dan perbaikan proses berkelanjutan — mendistribusikan produk berkualitas ke pasar <strong>USA, Europe, dan Asia</strong>.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+                  <button class="btn btn-primary" onclick="setPage('contact')">Request OEM / Export Quote</button>
+                  <button class="btn btn-dark" onclick="setPage('products')">Explore 60M/yr Capacity</button>
+                </div>
+              </div>
+              <div class="card card-slate">
+                <div style="font-size:11px; font-weight:800; color:#A5C4E3;">OFFICIAL PLANT METRICS · COMPANY PROFILE 2026</div>
+                <div class="photo-slot" style="background:rgba(15,23,42,0.75); border-color:#8BA7C4; color:#E2E8F0; margin:14px 0;">
+                  [HERO VISUAL: Gedung PT Daelim Indonesia Jababeka &amp; Robotic Polishing Line]<br/>
+                  Automated Blanking · Coining · PVD Coating · Final Polishing
+                </div>
+                <div class="grid-3">
+                  <div class="card" style="background:#0F172A; border-color:#334155; padding:12px;">
+                    <div style="font-weight:800; color:#A5C4E3; font-size:16px;">60M pcs</div>
+                    <div style="font-size:11px; color:#94A3B8;">Annual Capacity</div>
+                  </div>
+                  <div class="card" style="background:#0F172A; border-color:#334155; padding:12px;">
+                    <div style="font-weight:800; color:#A5C4E3; font-size:16px;">123 Units</div>
+                    <div style="font-size:11px; color:#94A3B8;">51 Auto / Robotic</div>
+                  </div>
+                  <div class="card" style="background:#0F172A; border-color:#334155; padding:12px;">
+                    <div style="font-weight:800; color:#A5C4E3; font-size:16px;">ISO &amp; SNI</div>
+                    <div style="font-size:11px; color:#94A3B8;">9001:2015 &amp; 8753</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section section-steel">
+            <span class="wf-tag">[S2] REAL CAPACITY &amp; AUTOMATION KPI STRIP</span>
+            <div class="grid-4">
+              ${[
+                ['5.000.000', 'Kapasitas Bulanan (4,028M S/F + 972K Knife)'],
+                ['330.000 pcs', 'Kapasitas PVD Coating per Bulan (4 Warna)'],
+                ['~79% Ready', 'Kapasitas Tersedia untuk Order B2B / OEM Baru'],
+                ['50+ Brands', 'Dipercaya Mitra Global &amp; Hotel 5★ Indonesia']
+              ].map(([k, v]) => `
+                <div class="card">
+                  <div style="font-size:24px; font-weight:800; color:var(--ocean-600);">${k}</div>
+                  <div class="muted" style="font-size:12px; margin-top:4px;">${v}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="section">
+            <span class="wf-tag">[S3] GLOBAL PARTNERS &amp; TOP-TIER INDONESIA PARTNERS</span>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:20px;">
+              <div>
+                <span class="badge">PROVEN GLOBAL TRUST</span>
+                <h2 class="h2" style="margin-bottom:4px;">Global Partners We've Worked With</h2>
+                <div class="muted">Dipercaya brand tableware, hospitality, dan retail internasional di Amerika, Eropa, &amp; Asia.</div>
+              </div>
+            </div>
+            <div class="partner-grid" style="margin-bottom:32px;">
+              ${GLOBAL_PARTNERS.map(p => `<span class="partner-chip">${p}</span>`).join('')}
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <span class="badge badge-teal">HOSPITALITY &amp; RETAIL INDONESIA</span>
+              <h2 class="h2" style="margin-bottom:4px;">Top-Tier Partners in Indonesia</h2>
+            </div>
+            <div class="partner-grid">
+              ${ID_PARTNERS.map(p => `<span class="partner-chip">${p}</span>`).join('')}
+            </div>
+          </section>
+
+          <section class="section section-steel">
+            <span class="wf-tag">[S4] CORE CAPABILITIES &amp; ECOSYSTEM BRIDGE TO DAELIM.ID</span>
+            <div class="grid-3">
+              <div class="card">
+                <div style="font-weight:800; font-size:17px; margin-bottom:8px;">01 · Flatware OEM &amp; 4 Finishes</div>
+                <p class="muted">Produksi sendok, garpu &amp; pisau (SUS 304, 430, 420) dengan pilihan Mirror, Brushed, Antique, &amp; Sand Blasted.</p>
+                <button class="nav-link" style="color:var(--ocean-600);" onclick="state.prodTab='finishes'; setPage('products')">Lihat Finishing →</button>
+              </div>
+              <div class="card">
+                <div style="font-weight:800; font-size:17px; margin-bottom:8px;">02 · PVD &amp; Powder Coating</div>
+                <p class="muted">Lini PVD Coating 308k–330k pcs/bulan (Gold, Rose Gold, Black, Champagne) dan kombinasi Powder Coating anti-gores.</p>
+                <button class="nav-link" style="color:var(--ocean-600);" onclick="state.prodTab='finishes'; setPage('products')">Lihat Coating →</button>
+              </div>
+              <div class="card card-navy">
+                <div style="font-weight:800; font-size:17px; margin-bottom:8px;">03 · Synergy Bridge → daelim.id</div>
+                <p class="muted-light">Mencari Smart Seat / Bidet Dobidos, Sanitaryware, Faucets, atau Showroom BSD &amp; Jakarta? Kunjungi PT Daelim Dobidos Indonesia.</p>
+                <a href="https://daelim.id" target="_blank" rel="noopener" style="color:#A5C4E3; font-size:13px; font-weight:700; text-decoration:none;">Kunjungi www.daelim.id ↗</a>
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (page === 'about') {
+        body = `
+          <section class="section section-navy">
+            <span class="wf-tag">[S1] COMPANY OVERVIEW — PT DAELIM INDONESIA</span>
+            <span class="badge badge-dark">OFFICIAL COMPANY OVERVIEW</span>
+            <h1 class="hero-h1">Tentang PT Daelim Indonesia</h1>
+            <p class="muted-light" style="max-width:820px;">PT Daelim Indonesia adalah manufaktur flatware yang berfokus pada pengembangan kapabilitas produksi melalui otomasi, kemajuan teknologi, dan perbaikan proses berkelanjutan. Berlandaskan keahlian manufaktur yang mapan, kami terus berinovasi dalam diversifikasi produk dan kualitas untuk berkontribusi pada <em>creative kitchen culture</em> di USA, Eropa, dan Asia.</p>
+          </section>
+
+          <section class="section">
+            <span class="wf-tag">[S2] GLOBAL LOCATIONS &amp; GROUP FOOTPRINT</span>
+            <span class="badge">GLOBAL FOOTPRINT</span>
+            <h2 class="h2">Jaringan Global Daelim Group (4 Negara)</h2>
+            <div class="grid-4">
+              ${[
+                ['Indonesia', 'PT Daelim Indonesia (Flatware Plant Cikarang) · PT Daelim Dobidos Indonesia (BSD Headquarter &amp; Jakarta Showroom)', true],
+                ['South Korea', 'Headquarter in Seoul · Korea Faucet Plant · Korea Bidet &amp; Sensor Plant', false],
+                ['United States', 'DLTECH — New York Office (Representasi Pasar Amerika Utara)', false],
+                ['China', 'China Guangdong Faucet Plant · Sanitaryware Manufacturing Plants', false]
+              ].map(([c, d, hi]) => `
+                <div class="card ${hi ? 'card-navy' : ''}">
+                  <div style="font-size:17px; font-weight:800; margin-bottom:8px; color:${hi ? '#A5C4E3' : 'var(--ocean-600)'};">${c}</div>
+                  <div class="${hi ? 'muted-light' : 'muted'}" style="font-size:13px;">${d}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="section section-steel">
+            <span class="wf-tag">[S3] COMPANY HISTORY TIMELINE (1970 → 2027)</span>
+            <span class="badge">BUILDING OUR MANUFACTURING FOUNDATION</span>
+            <h2 class="h2">Sejarah &amp; Tonggak Pertumbuhan di Indonesia</h2>
+            <div class="grid-3">
+              ${[
+                ['1970s – 1980s', 'Akar Global di Korea Selatan', 'Berdirinya Daelim Trading di Korea dan ekspansi fasilitas manufaktur awal.'],
+                ['1991', 'PT Daelim Indonesia Didirikan', 'Pembangunan basis manufaktur strategis di Kawasan Industri Jababeka, Cikarang.'],
+                ['2007', 'Full Flatware Production Relocated', 'Seluruh lini produksi flatware direlokasi penuh ke Plant Indonesia sebagai pusat ekspor global.'],
+                ['2017', 'PT Daelim Dobidos Indonesia', 'Pendirian Sales Office &amp; Jakarta Showroom untuk memperkuat pasar domestik Indonesia.'],
+                ['2025', 'New Head Office in BSD', 'PT Daelim Dobidos Indonesia meresmikan Head Office baru di BSD, Tangerang Selatan.'],
+                ['2027 (Plan)', 'Transformasi Digital daelim.co.id', 'Peluncuran portal korporat &amp; manufaktur khusus PT Daelim Indonesia untuk buyer global.']
+              ].map(([yr, t, d]) => `
+                <div class="card" style="${yr.includes('2027') ? 'background:#E0F2FE; border-color:var(--ocean-600);' : ''}">
+                  <div style="font-size:20px; font-weight:800; color:var(--ocean-600);">${yr}</div>
+                  <div style="font-weight:800; margin:6px 0;">${t}</div>
+                  <div class="muted" style="font-size:13px;">${d}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      } else if (page === 'products') {
+        const filteredMachines = MACHINES.filter(m => {
+          if (state.machineFilter === 'auto') return m[2] > 0;
+          if (state.machineFilter === 'manual') return m[3] > 0;
+          return true;
+        });
+
+        let tabContent = '';
+        if (state.prodTab === 'capacity') {
+          tabContent = `
+            <span class="wf-tag">[S2-A] PRODUCTION CAPACITY &amp; UTILIZATION RATE (OFFICIAL 2026)</span>
+            <div class="grid-2" style="margin-bottom:24px;">
+              <div class="card card-navy">
+                <span class="badge badge-dark">COMBINED CAPACITY (S/F + KNIFE)</span>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+                  <div>
+                    <div style="font-size:12px; color:#A5C4E3; font-weight:700;">MONTHLY CAPACITY</div>
+                    <div style="font-size:30px; font-weight:800;">5.000.000</div>
+                    <div style="font-size:12px; color:#94A3B8;">pcs / bulan</div>
+                  </div>
+                  <div>
+                    <div style="font-size:12px; color:#A5C4E3; font-weight:700;">ANNUAL CAPACITY</div>
+                    <div style="font-size:30px; font-weight:800;">60.000.000</div>
+                    <div style="font-size:12px; color:#94A3B8;">pcs / tahun</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="font-weight:800; font-size:16px; margin-bottom:12px;">Breakdown S/F vs Knife &amp; Utilisasi Saat Ini</div>
+                <div style="margin-bottom:14px;">
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+                    <span>Spoon / Fork (S/F): 4.028.000/bln (48.336.000/thn)</span>
+                    <span style="color:var(--ocean-600);">Utilisasi 21,10%</span>
+                  </div>
+                  <div class="muted" style="font-size:12px;">Aktual produksi: 850.000 pcs/bln · Kapasitas siap pakai tinggi untuk OEM baru</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:21.1%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+                    <span>Knife: 972.000/bln (11.664.000/thn)</span>
+                    <span style="color:var(--ocean-600);">Utilisasi 20,50%</span>
+                  </div>
+                  <div class="muted" style="font-size:12px;">Aktual produksi: 200.000 pcs/bln · Termasuk lini Hot Forged &amp; Blade Grinding</div>
+                  <div class="bar-track"><div class="bar-fill" style="width:20.5%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card table-wrap">
+              <div style="font-weight:800; margin-bottom:10px;">Kecepatan Mesin Otomatis Utama (Auto Machineries Capability)</div>
+              <table>
+                <thead><tr><th>Proses Otomatis</th><th>Spesifikasi / Kecepatan</th><th>Output Referensi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Blanking</strong></td><td>Ketebalan 1.5 – 3.0 mm · 37–39 cycles/min</td><td>6.000 pcs dalam 2 jam 40 menit</td></tr>
+                  <tr><td><strong>Surface Buffing</strong></td><td>Grade NO 1: 16 pcs / 56s · Grade NO 2B: 16 pcs / 24,5s</td><td>6.000 pcs: 7j 47m (NO 1) / 3j 24m (NO 2B)</td></tr>
+                  <tr><td><strong>Coining &amp; Forming (S/F)</strong></td><td>24 cycles / minute</td><td>7.800 pcs / shift (6 jam)</td></tr>
+                  <tr><td><strong>Knife Coining</strong></td><td>20 pieces / minute</td><td>6.200 pcs / shift (6 jam)</td></tr>
+                  <tr><td><strong>Prong Grinding</strong></td><td>6,33 sec / piece</td><td>3.412 pcs / shift (6 jam)</td></tr>
+                  <tr><td><strong>Surface Bowl / Blade Grinding</strong></td><td>Bowl: ~1s/pcs · Double Side Blade: ~20s/pcs</td><td>Bervariasi sesuai produk &amp; gauge</td></tr>
+                  <tr><td><strong>Ready &amp; Final Polishing</strong></td><td>Ready: 1st 3m12s, 2nd+ 22s · Final: ~2,68 sec/pcs</td><td>Otomatisasi Robot &amp; Rotary</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else if (state.prodTab === 'machines') {
+          tabContent = `
+            <span class="wf-tag">[S2-B] OPERATING MACHINE STATUS — 123 UNITS (51 AUTO + 72 MANUAL)</span>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+              <div>
+                <div style="font-size:18px; font-weight:800;">Operating Machine Status (14 Tahap Proses · Total 123 Mesin)</div>
+                <div class="muted" style="font-size:13px;">51 Mesin Otomatis (termasuk Robot &amp; Rotary) + 72 Mesin Manual presisi.</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                ${[['all', 'Semua (14 Proses)'], ['auto', 'Memiliki Auto/Robot'], ['manual', 'Memiliki Manual']].map(([id, lbl]) => `
+                  <button class="btn ${state.machineFilter === id ? 'btn-primary' : 'btn-outline'}" style="padding:7px 12px; font-size:12px;" onclick="state.machineFilter='${id}'; render();">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="card table-wrap">
+              <table>
+                <thead><tr><th>No</th><th>Process</th><th>Automatic</th><th>Manual</th><th>Total</th><th>Remark &amp; Technical Notes</th></tr></thead>
+                <tbody>
+                  ${filteredMachines.map(([no, proc, auto, man, tot, rem]) => `
+                    <tr>
+                      <td>${no}</td>
+                      <td><strong>${proc}</strong></td>
+                      <td style="color:${auto > 0 ? 'var(--ocean-600)' : 'var(--slate-400)'}; font-weight:700;">${auto}</td>
+                      <td>${man}</td>
+                      <td><strong>${tot}</strong></td>
+                      <td class="muted" style="font-size:12px;">${rem}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          tabContent = `
+            <span class="wf-tag">[S2-C] TYPE OF FINISH, PVD COATING &amp; POWDER COATING</span>
+            <h2 class="h2">4 Tipe Finishing Permukaan</h2>
+            <div class="grid-4" style="margin-bottom:28px;">
+              ${[
+                ['Mirror', 'Kilau seperti cermin yang menghadirkan kesan elegan, klasik, dan formal untuk fine dining.'],
+                ['Brushed', 'Tekstur garis linear dengan tampilan matte modern yang membantu meminimalkan bekas sidik jari.'],
+                ['Antique', 'Tampilan halus dan berkelas dengan lapisan khusus bernuansa modern minimalis.'],
+                ['Sand Blasted', 'Permukaan matte halus yang memberi sentuhan nostalgia sekaligus elegan.']
+              ].map(([f, d]) => `
+                <div class="card">
+                  <div class="photo-slot" style="padding:18px 10px; margin-top:0;">[SAMPLE: ${f} Finish]</div>
+                  <div style="font-weight:800; font-size:16px; margin-bottom:6px;">${f}</div>
+                  <div class="muted" style="font-size:13px;">${d}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="grid-2" style="align-items:stretch;">
+              <div class="card card-navy">
+                <span class="badge badge-dark">PVD COATING · 308.000 ~ 330.000 PCS / MONTH</span>
+                <div style="font-size:20px; font-weight:800; margin:12px 0 8px;">Physical Vapor Deposition (PVD) Collection</div>
+                <p class="muted-light" style="font-size:13px;">Proses PVD Coating terstandarisasi menjamin daya tahan unggul, konsistensi warna, dan tampilan mewah. Tersedia 4 pilihan warna utama:</p>
+                <div class="grid-2" style="gap:12px; margin-top:14px;">
+                  ${[
+                    ['Gold', 'linear-gradient(135deg,#FDE047,#B45309)', 'Kilau mewah & radiasi elegan untuk table setting premium.'],
+                    ['Rose Gold', 'linear-gradient(135deg,#FECDD3,#BE7B72)', 'Nuansa rose gold modern yang hangat dan eksklusif.'],
+                    ['Black', 'linear-gradient(135deg,#475569,#0F172A)', 'Estetika modern dengan kesan timeless sophistication.'],
+                    ['Champagne', 'linear-gradient(135deg,#FEF3C7,#D4AF37)', 'Perpaduan elegan untuk jamuan modern &amp; hotel 5★.']
+                  ].map(([n, grad, d]) => `
+                    <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(139,167,196,0.28); border-radius:10px; padding:12px; display:flex; gap:10px; align-items:flex-start;">
+                      <div class="pvd-dot" style="background:${grad};"></div>
+                      <div>
+                        <div style="font-weight:800; font-size:13px;">${n}</div>
+                        <div style="font-size:11px; color:#CBD5E1; line-height:1.45;">${d}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="card">
+                <span class="badge">POWDER COATING + PVD COMBO</span>
+                <div style="font-size:20px; font-weight:800; margin:12px 0 8px;">Flatware Powder Coating</div>
+                <p class="muted" style="font-size:13px;">Memberikan perlindungan tahan lama terhadap goresan dan pemakaian harian, sekaligus memperkaya estetika handle. Saat dikombinasikan dengan <strong>PVD Coating</strong> (two-tone), daya tahan dan daya tarik visual meningkat signifikan.</p>
+                <div class="photo-slot">[PHOTO: Two-Tone Powder Coated Handle (White / Magenta / Custom Color) + PVD Gold Head]</div>
+                <button class="btn btn-primary" style="width:100%;" onclick="setPage('contact')">Request Sample Finish / PVD / Powder</button>
+              </div>
+            </div>
+          `;
+        }
+
+        body = `
+          <section class="section section-navy">
+            <span class="wf-tag">[S1] HEADER KAPASITAS, MESIN &amp; FINISHING</span>
+            <span class="badge badge-dark">TECHNICAL CAPABILITIES · 2026 PROFILE</span>
+            <h1 class="hero-h1">Kapasitas Produksi, Mesin &amp; Finishing</h1>
+            <p class="muted-light" style="max-width:820px;">Transparansi kapasitas 60 juta pcs/tahun, 123 mesin operasional (51 otomatis/robotik), serta lini PVD &amp; Powder Coating di Plant Cikarang untuk buyer OEM/ODM global.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;">
+              <button class="btn ${state.prodTab === 'capacity' ? 'btn-primary' : 'btn-dark'}" onclick="state.prodTab='capacity'; render();">Kapasitas &amp; Kecepatan Mesin</button>
+              <button class="btn ${state.prodTab === 'machines' ? 'btn-primary' : 'btn-dark'}" onclick="state.prodTab='machines'; render();">Status 123 Mesin (14 Proses)</button>
+              <button class="btn ${state.prodTab === 'finishes' ? 'btn-primary' : 'btn-dark'}" onclick="state.prodTab='finishes'; render();">Finishes, PVD &amp; Powder Coating</button>
+              <a class="btn btn-dark" style="border-color:#8BA7C4; color:#A5C4E3;" href="https://daelim.id" target="_blank" rel="noopener">Sanitary → daelim.id ↗</a>
+            </div>
+          </section>
+
+          <section class="section">
+            ${tabContent}
+          </section>
+        `;
+      } else if (page === 'quality') {
+        body = `
+          <section class="section section-navy">
+            <span class="wf-tag">[S1] HEADER SERTIFIKASI ISO 9001:2015 &amp; SNI 8753:2020</span>
+            <span class="badge badge-teal">CERTIFIED QUALITY COMPLIANCE</span>
+            <h1 class="hero-h1">Sertifikasi Mutu Internasional &amp; SNI</h1>
+            <p class="muted-light" style="max-width:820px;">Kepatuhan sistem manajemen mutu dan standar nasional peralatan makan baja tahan karat yang terverifikasi oleh lembaga akreditasi internasional dan nasional.</p>
+          </section>
+
+          <section class="section">
+            <span class="wf-tag">[S2] DETAIL SERTIFIKAT RESMI ISO 9001 &amp; SNI</span>
+            <div class="grid-2" style="align-items:stretch; margin-bottom:28px;">
+              <div class="card">
+                <span class="badge">INTERNATIONAL QUALITY STANDARD</span>
+                <div style="font-size:20px; font-weight:800; margin:10px 0 6px;">ISO 9001:2015 (Quality Management System)</div>
+                <p class="muted" style="font-size:13px;">Ruang lingkup: <em>Manufacture of Cutlery Products, such as Knives, Spoons, and Forks from Stainless Steel</em>.</p>
+                <div style="background:var(--steel-50); border:1px solid var(--border-200); border-radius:8px; padding:14px; font-size:12px; display:grid; gap:6px;">
+                  <div><strong>Certificate No.:</strong> SIS111061Q021 (IAF Code: 17)</div>
+                  <div><strong>Accreditation:</strong> SIS Certifications · IAS &amp; IAF Accredited</div>
+                  <div><strong>Validity:</strong> 05 Juni 2024 – 04 Juni 2027</div>
+                  <div><strong>Plant Site:</strong> Kawasan Industri Jababeka Blok E No. 6-7-8, Cikarang</div>
+                </div>
+              </div>
+
+              <div class="card" style="background:#F0FDFA; border-color:#99F6E4;">
+                <span class="badge badge-teal">STANDAR NASIONAL INDONESIA</span>
+                <div style="font-size:20px; font-weight:800; margin:10px 0 6px;">SNI 8753:2020 — Certificate of Conformity</div>
+                <p class="muted" style="font-size:13px;">Peralatan makan dan perlengkapan masak dari baja tahan karat (Flatware) — Skema 5 / PERMENPERIN RI No. 53 Tahun 2024.</p>
+                <div style="background:#FFFFFF; border:1px solid #99F6E4; border-radius:8px; padding:14px; font-size:12px; display:grid; gap:6px;">
+                  <div><strong>Registration No.:</strong> PRO-6226040028 (PT IAPMO Group Indonesia / KAN LSPr-054-IDN)</div>
+                  <div><strong>Registered Brand:</strong> <strong>bella cuisine</strong></div>
+                  <div><strong>Validity:</strong> 02 April 2026 – 01 April 2031</div>
+                  <div><strong>API / NIB:</strong> 8120011052187 · Rep: Mr. Kim Soo Chul</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card table-wrap">
+              <div style="font-weight:800; margin-bottom:10px;">Lampiran Produk Tersertifikasi SNI 8753:2020 (No. PRO-6226040028)</div>
+              <table>
+                <thead><tr><th>No</th><th>Merek</th><th>Jenis Bahan (Material Grade)</th><th>Jenis Produk</th></tr></thead>
+                <tbody>
+                  ${SNI_ITEMS.map(([n, m, g, p]) => `<tr><td>${n}</td><td><strong>${m}</strong></td><td>${g}</td><td>${p}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      } else if (page === 'careers') {
+        const jobs = [
+          ['eng', 'Automation &amp; Robotics Maintenance Engineer', 'Engineering · Jababeka Cikarang', 'Full-Time · Pemeliharaan 51 Mesin Auto/Robot &amp; Rotary'],
+          ['qa', 'QA / QC Metallurgy &amp; ISO/SNI Compliance Lead', 'Quality Assurance · Cikarang Utara', 'Full-Time · Pengalaman Stainless Steel &amp; Audit ISO 9001/SNI'],
+          ['prod', 'PVD &amp; Powder Coating Process Supervisor', 'Surface Treatment · Cikarang Utara', 'Full-Time · Pengalaman Coating / Surface Finishing'],
+          ['supply', 'Export-Import &amp; Global B2B Logistics Staff', 'Supply Chain · Jababeka', 'Full-Time · Ekspor USA, Europe &amp; Asia (PEB, L/C)']
+        ];
+        const filtered = state.careerFilter === 'all' ? jobs : jobs.filter(j => j[0] === state.careerFilter);
+        body = `
+          <section class="section section-navy">
+            <span class="wf-tag">[S1] HEADER PORTAL KARIR CIKARANG</span>
+            <span class="badge badge-dark">CAREERS AT CIKARANG PLANT</span>
+            <h1 class="hero-h1">Berkarir di PT Daelim Indonesia</h1>
+            <p class="muted-light" style="max-width:780px;">Bergabung bersama pusat manufaktur flatware berteknologi otomasi &amp; robotik Korea-Indonesia di Kawasan Industri Jababeka, Cikarang Utara.</p>
+          </section>
+
+          <section class="section">
+            <span class="wf-tag">[S2] FILTER DEPARTEMEN &amp; LOWONGAN AKTIF</span>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
+              <h2 class="h2" style="margin:0;">Posisi Terbuka — Plant Jababeka</h2>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${[['all', 'Semua'], ['eng', 'Engineering/Robotik'], ['qa', 'QA/QC'], ['prod', 'Coating/Produksi'], ['supply', 'Export']].map(([id, lbl]) => `
+                  <button class="btn ${state.careerFilter === id ? 'btn-primary' : 'btn-outline'}" style="padding:7px 12px; font-size:12px;" onclick="state.careerFilter='${id}'; render();">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              ${filtered.map(([, role, dept, req]) => `
+                <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                  <div>
+                    <div style="font-size:16px; font-weight:800;">${role}</div>
+                    <div class="muted" style="font-size:13px;">${dept} · ${req}</div>
+                  </div>
+                  <button class="btn btn-primary" onclick="alert('Preview Lamaran Karir: ' + '${role.replace(/&amp;/g,'&')}')">Lamar Posisi</button>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      } else if (page === 'contact') {
+        body = `
+          <section class="section section-navy">
+            <span class="wf-tag">[S1] HEADER KONTAK &amp; B2B EXPORT DESK</span>
+            <span class="badge badge-dark">GLOBAL B2B &amp; OEM DESK</span>
+            <h1 class="hero-h1">Hubungi Tim Korporat &amp; Ekspor</h1>
+            <p class="muted-light" style="max-width:780px;">Ajukan permintaan penawaran OEM/ODM, sampel finishing/PVD, atau jadwalkan kunjungan ke Plant Jababeka Cikarang.</p>
+          </section>
+
+          <section class="section">
+            <span class="wf-tag">[S2] FORM RFQ B2B &amp; SMART ROUTING KE DAELIM.ID</span>
+            <div class="grid-2" style="align-items:start;">
+              <div class="card">
+                <div style="font-size:18px; font-weight:800; margin-bottom:14px;">Formulir Request for Quotation (B2B / OEM Flatware)</div>
+                ${state.rfqSent ? `
+                  <div class="card" style="background:#F0FDFA; border-color:var(--teal-600); color:#0F766E;">
+                    <strong>Simulasi RFQ Terkirim!</strong><br/>
+                    <span style="font-size:13px;">Pada fase produksi (Phase 3), inquiry akan otomatis masuk ke tim Export &amp; OEM PT Daelim Indonesia.</span>
+                  </div>
+                ` : `
+                  <form onsubmit="event.preventDefault(); state.rfqSent=true; render();" style="display:flex; flex-direction:column; gap:12px;">
+                    <div><label style="font-size:12px; font-weight:700;">Nama Lengkap &amp; Perusahaan</label><input class="input" required placeholder="Contoh: Procurement Manager — Hospitality Group" /></div>
+                    <div class="grid-2" style="gap:10px;">
+                      <div>
+                        <label style="font-size:12px; font-weight:700;">Material Grade</label>
+                        <select class="input">
+                          <option>SUS 304 (18/10) — Bj TK D 304</option>
+                          <option>SUS 430 (18/0) — Bj TK D 430</option>
+                          <option>SUS 420 (Knife) — Bj TK D 420</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label style="font-size:12px; font-weight:700;">Finish / Coating</label>
+                        <select class="input">
+                          <option>Mirror / Brushed / Antique / Sand Blasted</option>
+                          <option>PVD Coating (Gold / Rose Gold / Black / Champagne)</option>
+                          <option>Powder Coating + PVD Combo</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div><label style="font-size:12px; font-weight:700;">Estimasi Kuantitas &amp; Catatan Spesifikasi (Stamped / Hot Forged)</label><textarea class="input" rows="3" placeholder="Tuliskan target qty (pcs), pattern/mold kustom, dan negara tujuan ekspor..."></textarea></div>
+                    <button type="submit" class="btn btn-primary">Kirim Permintaan Penawaran B2B</button>
+                  </form>
+                `}
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="card" style="background:var(--steel-50);">
+                  <div style="font-size:17px; font-weight:800; margin-bottom:8px;">PT Daelim Indonesia — Cikarang Plant</div>
+                  <p class="muted" style="margin:0;">
+                    Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8),<br/>
+                    Wangunharja, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530<br/>
+                    <strong>Telp:</strong> +62 21-893-4518
+                  </p>
+                  <div class="photo-slot" style="margin-top:14px; margin-bottom:0;">[EMBEDDED MAP: Jl. Jababeka Raya No.6, Cikarang Utara]</div>
+                </div>
+                <div class="card card-navy">
+                  <span class="badge badge-dark">RETAIL &amp; SANITARY REDIRECT</span>
+                  <div style="font-size:16px; font-weight:800; margin:10px 0 6px;">Mencari Smart Bidet Dobidos, Sanitary, atau Showroom BSD &amp; Jakarta?</div>
+                  <p class="muted-light" style="font-size:13px;">Untuk kebutuhan komersial, proyek bangunan, dan layanan pelanggan PT Daelim Dobidos Indonesia, silakan kunjungi portal resmi kami.</p>
+                  <a class="btn btn-primary" href="https://daelim.id" target="_blank" rel="noopener">Buka www.daelim.id ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+      return renderChromeTop(page) + body + renderFooter();
+    }
+
+    function render() {
+      const df = document.getElementById('deviceFrame');
+      df.className = 'device-frame' + (state.device === 'mobile' ? ' mobile' : '') + (state.mode === 'wireframe' ? ' wf-mode' : '');
+      const noteKey = state.mode === 'overview' ? 'overview' : state.page;
+      document.getElementById('sdlcNoteText').textContent = NOTES[noteKey];
+
+      const root = document.getElementById('mockupRoot');
+      root.innerHTML = state.mode === 'overview' ? renderOverview() : renderPage(state.page);
+    }
+
+    render();
+  </script>
+</body>
+</html>

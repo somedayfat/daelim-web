@@ -1,0 +1,21 @@
+# Local agent customizations & IDE files
+.agents/
+.vscode/
+.idea/
+
+# Dependencies & build/deploy caches
+node_modules/
+.vercel/
+.next/
+dist/
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

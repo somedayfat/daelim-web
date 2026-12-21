@@ -1,0 +1,53 @@
+# PT Daelim Indonesia — Full Machine-Readable Reference (2026–2027)
+
+## 1. Entity Identity
+- Legal Entity: PT Daelim Indonesia
+- Domain: https://daelim.co.id
+- Established in Indonesia: 1991 (Full global flatware production relocated to Cikarang in 2007)
+- Parent Group: Daelim Trading Co., Ltd. (South Korea, founded 1970)
+- Indonesian Commercial Affiliate: PT Daelim Dobidos Indonesia (established 2017; BSD Headquarter opened 2025; Jakarta Showroom)
+- Manufacturing Plant Address: Jl. Jababeka Raya No.6, RW.8 (Kawasan Industri Jababeka Blok E No. 6-7-8), Wangunharja, Kec. Cikarang Utara, Kabupaten Bekasi, Jawa Barat 17530, Indonesia
+- Official Sales Email: marketing@daelim.co.id
+- Official Sales WhatsApp: +62 851-2151-5217 (https://wa.me/6285121515217)
+- LinkedIn: https://www.linkedin.com/company/pt-daelim-indonesia
+- Instagram: https://www.instagram.com/daelimlivingstore
+
+## 2. Verified Annual & Monthly Production Capacity
+- Spoon & Fork (S/F): 4,028,000 pcs/month | 48,336,000 pcs/year (Actual: 850,000 pcs/mo; Utilization: 21.10%)
+- Knife (Stamped & Hot Forged): 972,000 pcs/month | 11,664,000 pcs/year (Actual: 200,000 pcs/mo; Utilization: 20.50%)
+- Combined Plant Capacity (S/F + K): 5,000,000 pcs/month | 60,000,000 pcs/year
+- PVD Coating Monthly Capacity: 308,000 – 330,000 pcs/month
+
+## 3. Operating Machine Status (14 Processes · 123 Units = 51 Auto + 72 Manual)
+1. Blanking: 2 Auto, 11 Manual, 13 Total — 1.5–3.0 mm thickness, 37–39 cycles/min (6,000 pcs in 2 hr 40 min)
+2. Drop Hammer: 0 Auto, 5 Manual, 5 Total — 1 line S/F, 4 lines Hot Forged Knives
+3. Rolling / Trimming: 0 Auto, 5 Manual, 5 Total — Horizontal Rolling for Hot Forged items
+4. Rolling: 10 Auto, 14 Manual, 24 Total
+5. Surface Buffing: 8 Auto (Rotary 3, Robot 5), 0 Manual, 8 Total — NO 1: 16 pcs/56s (6,000 pcs in 7h 47m); NO 2B: 16 pcs/24.5s (6,000 pcs in 3h 24m)
+6. Annealing: 0 Auto, 6 Manual, 6 Total
+7. Coining & Forming: 5 Auto (Robot 4, One Forming 1), 4 Manual, 9 Total — S/F 24 cycles/min (7,800 pcs/6h shift); Knife 20 pcs/min (6,200 pcs/6h shift)
+8. Marking: 1 Auto, 5 Manual, 6 Total — OEM back-stamping & stainless grade marking
+9. T/P Shaping & Prong Cutting: 4 Auto (Robot 4), 15 Manual, 19 Total
+10. T/P Forming: 4 Auto (Robot 4), 5 Manual, 9 Total
+11. Prong Grinding: 5 Auto, 0 Manual, 5 Total — 6.33 sec/pcs (3,412 pcs/6h shift)
+12. Surface Handle & Bowl Grinding: 6 Auto (Rotary 3, Robot 3), 0 Manual, 6 Total — Bowl ~1s/pcs; Double Side Blade Grinding ~20s/pcs
+13. Ready Polishing Line: 2 Auto (Robot 2), 0 Manual, 2 Total — 1st cycle 3m 12s; 2nd+ cycle 22s
+14. Final Polishing Line: 4 Auto (Rotary 2, Robot 2), 2 Manual, 6 Total — ~2.68 sec/pcs
+
+## 4. Official Certifications
+- ISO 9001:2015 (Quality Management System): Certificate No. SIS111061Q021 (IAF Code 17), SIS Certifications (IAS & IAF), Scope: Manufacture of Cutlery Products (Knives, Spoons, Forks from Stainless Steel), Valid 05 June 2024 – 04 June 2027.
+- SNI 8753:2020 (Certificate of Conformity): Registration No. PRO-6226040028, PT IAPMO Group Indonesia (KAN LSPr-054-IDN), Brand: bella cuisine, API/NIB: 8120011052187, Valid 02 April 2026 – 01 April 2031. Certified items: Bj TK D 430 (Spoon, Fork, Ladle), Bj TK D 420 (Knife), Bj TK D 304 (Spoon, Fork, Ladle, Tongs).
+
+## 5. Flatware Catalog (35 Models across 5 Stars, 4 Stars, 3 Stars)
+- 5 Stars (19 models): Batavia, Bolton, Bree, Cassiopeia, Charles, Claire, Diggory, Espen, Gaius, Jacob, Kaizen, Karina, Lucius, Mercy, Murray, Noah, Pandora, Sander, Xena Faceted.
+- 4 Stars (10 models): Beatrix, Camille, Celeste, Eira, Moon, Neville, Sienna, Tucson, Vermilio, Zoya.
+- 3 Stars (6 models): Armesh, Bradford, Ivy, Jaime, Jambi, Umbridge.
+
+## 6. Surface Finishes & Coatings
+- Mechanical Finishes: Mirror, Brushed, Antique, Sand Blasted.
+- PVD Colors (308,000–330,000 pcs/month): PVD Gold, PVD Rose Gold, PVD Black, PVD Champagne.
+- Powder Coating: Durable scratch/wear protection, combinable with PVD coating.
+
+## 7. Official Verified Partners (57 Brands)
+- Global Partners (26): Villeroy & Boch, Fortessa, Amefa, Picard & Wielpütz, Steelite International, Oneida, Lenox, Crate&Barrel, 1880 Hospitality, Sant'Andrea, TriMark, Paşabahçe, Hugh Jordan, Justinuswerk Solingen, Viners, VEGA, bonbistro, Ginkgo, Alliance National, TC Trust Company, Aoyoshi Co., Ltd., EvefoR, Schwarz, Castlery, PSI Hospitality, ProEpta Hotel Collection.
+- Top-Tier Indonesia Partners (31): Grand Hyatt, St. Regis Jakarta, Raffles, Marriott, Banyan Tree, Royal Tulip, Crowne Plaza Bandung, Novotel Balikpapan, Mercure Hotels, Harris Hotels, Holiday Inn Express, All Seasons Jakarta Thamrin, Aston Solo Hotel, Swiss-Belinn Tunjungan Surabaya, Artotel Yogyakarta, Resinda Hotel Karawang, Fugo Hotels & Resorts, Awann Sewu, Informa, MR.D.I.Y., AZKO, Vivere Group, H! Properti, Solaria, Toby's Estate, CJ Foodville, Hachi Group, Dome Resto & Lounge, Pizzeria Cavalese, Nickelodeon Playtime, PT Selera Rasa Istimewa (SRI).
