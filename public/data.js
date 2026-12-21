@@ -113,34 +113,3 @@ export const SNI_PRODUCTS = [
   { no: 7, brand: 'bella cuisine', material: 'Bj TK D 304 (SUS 304)', product: 'Centong / Irus (Ladle)' },
   { no: 8, brand: 'bella cuisine', material: 'Bj TK D 304 (SUS 304)', product: 'Penjepit (Tongs)' },
 ];
-
-export const CAREER_DIVISIONS = [
-  {
-    id: 'production',
-    enTitle: 'Production & Automation Engineering',
-    idTitle: 'Produksi & Rekayasa Otomasi',
-    enDesc: 'Operating and maintaining 14 manufacturing processes across 51 automated/robotic units and 72 manual lines in Cikarang.',
-    idDesc: 'Mengoperasikan dan memelihara 14 proses manufaktur pada 51 unit otomatis/robotik dan 72 lini manual di Cikarang.',
-  },
-  {
-    id: 'qa',
-    enTitle: 'Quality Assurance & Certification',
-    idTitle: 'Quality Assurance & Sertifikasi',
-    enDesc: 'Metallurgical inspection, ISO 9001:2015 quality management, and SNI 8753:2020 compliance for SUS 304, 430, and 420 flatware.',
-    idDesc: 'Inspeksi metalurgi, sistem manajemen mutu ISO 9001:2015, dan kepatuhan SNI 8753:2020 untuk flatware SUS 304, 430, dan 420.',
-  },
-  {
-    id: 'surface',
-    enTitle: 'Surface Finishing & PVD Coating',
-    idTitle: 'Finishing Permukaan & PVD Coating',
-    enDesc: 'Mirror, Brushed, Antique, and Sand Blasted polishing lines, 308K–330K pcs/month PVD chambers, and powder coating.',
-    idDesc: 'Lini poles Mirror, Brushed, Antique, Sand Blasted, chamber PVD berkapasitas 308K–330K pcs/bulan, serta powder coating.',
-  },
-  {
-    id: 'commercial',
-    enTitle: 'Sales, Supply Chain & Administration',
-    idTitle: 'Sales, Rantai Pasok & Administrasi',
-    enDesc: 'Serving international OEM tableware houses, hospitality groups, and national retail partners across USA, Europe, and Asia.',
-    idDesc: 'Melayani mitra OEM internasional, grup perhotelan, dan jaringan retail nasional di USA, Eropa, dan Asia.',
-  },
-];

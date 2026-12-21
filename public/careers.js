@@ -1,4 +1,4 @@
-import { COMPANY, CAREER_DIVISIONS } from './data.js?v=202714';
+import { COMPANY } from './data.js?v=202720';
 
 const I18N = {
   en: {
@@ -9,26 +9,26 @@ const I18N = {
     navCareers: 'Careers',
     navLocations: 'Contact',
     navContact: 'Contact Sales',
-    backHome: '← Back to PT Daelim Indonesia',
     heroTitle: 'Careers at PT Daelim Indonesia',
     heroSub: 'Since establishing our Cikarang manufacturing plant in 1991, our people have been the foundation behind 60 million pieces of annual flatware capacity—combining engineering discipline, automation, and certified quality control.',
-    divHeading: 'Functional divisions at our Cikarang plant',
-    divSub: 'Our operations in Kawasan Industri Jababeka bring together manufacturing engineers, metallurgical quality leads, surface finishing specialists, and international commercial teams.',
     openingsHeading: 'Current openings',
     statusLabel: 'Recruitment Status — No Open Vacancies',
     emptyTitle: 'There are currently no open positions available.',
-    emptyBody: 'All departments at PT Daelim Indonesia (Cikarang Plant) are presently staffed. However, we are always glad to connect with capable manufacturing engineers, QA/QC specialists, surface treatment technicians, and commercial professionals.',
-    emptyBody2: 'Submit your profile to our Talent Pool using the form alongside. Our HR team reviews spontaneous applications whenever new roles open.',
-    plantLocTitle: 'Work Location — Cikarang Plant',
+    emptyBody: 'All positions at PT Daelim Indonesia (Cikarang Plant) are currently filled.',
+    emptyBody2: 'If you would like to be considered for future opportunities, leave your details alongside and our HR team will contact you when a matching role opens.',
     formTitle: 'Join our Talent Pool',
-    formSub: 'Leave your details and area of interest so our HR team can contact you first when a suitable role opens.',
+    formSub: 'Leave your contact details and CV link so our HR team can reach out when a suitable role becomes available.',
     lblName: 'Full Name',
     lblEmail: 'Email Address',
-    lblPhone: 'WhatsApp / Phone',
-    lblDiv: 'Area of Interest',
-    lblLink: 'CV / LinkedIn / Portfolio Link (Optional)',
-    lblNotes: 'Brief Experience Summary',
+    lblPhone: 'WhatsApp',
+    lblRole: 'Position / Field of Interest',
+    rolePh: 'e.g. Production, QA/QC, Engineering, Admin, Sales...',
+    lblLink: 'CV / LinkedIn Link',
     submitBtn: 'Submit to Talent Pool',
+    prismTitle: 'Built on engineering precision since 1991.',
+    prismSub: 'Explore our 35 bella cuisine flatware collections or learn more about our 123-machine automated plant in Cikarang.',
+    prismBtn: 'Explore Flatware Catalog',
+    prismBtn2: 'Read Technical Insights',
   },
   id: {
     navHome: 'Beranda',
@@ -38,43 +38,30 @@ const I18N = {
     navCareers: 'Karier',
     navLocations: 'Kontak',
     navContact: 'Hubungi Sales',
-    backHome: '← Kembali ke PT Daelim Indonesia',
     heroTitle: 'Karier di PT Daelim Indonesia',
     heroSub: 'Sejak pabrik Cikarang berdiri pada tahun 1991, tim kami menjadi fondasi di balik kapasitas 60 juta pcs flatware per tahun—memadukan disiplin rekayasa, otomasi, dan kendali mutu tersertifikasi.',
-    divHeading: 'Divisi operasional di pabrik Cikarang',
-    divSub: 'Operasional kami di Kawasan Industri Jababeka menyatukan tim teknik manufaktur, kendali mutu metalurgi, spesialis finishing permukaan, dan tim komersial internasional.',
     openingsHeading: 'Lowongan saat ini',
     statusLabel: 'Status Rekrutmen — Belum Ada Lowongan Terbuka',
     emptyTitle: 'Saat ini belum ada posisi lowongan yang dibuka.',
-    emptyBody: 'Seluruh departemen di PT Daelim Indonesia (Plant Cikarang) saat ini telah terisi. Namun kami selalu terbuka untuk terhubung dengan tenaga ahli manufaktur, QA/QC, teknisi surface treatment, maupun profesional komersial.',
-    emptyBody2: 'Kirimkan profil Anda ke Talent Pool kami melalui formulir di samping. Tim HR kami akan meninjau data Anda saat posisi baru dibuka.',
-    plantLocTitle: 'Lokasi Kerja — Plant Cikarang',
+    emptyBody: 'Seluruh posisi di PT Daelim Indonesia (Plant Cikarang) saat ini telah terisi.',
+    emptyBody2: 'Jika Anda ingin dipertimbangkan untuk peluang mendatang, tinggalkan data Anda di samping dan tim HR kami akan menghubungi saat posisi yang sesuai tersedia.',
     formTitle: 'Daftar ke Talent Pool',
-    formSub: 'Tinggalkan data diri dan bidang minat Anda agar tim HR kami dapat menghubungi lebih dulu ketika posisi yang sesuai tersedia.',
+    formSub: 'Tinggalkan kontak dan tautan CV Anda agar tim HR kami dapat menghubungi saat ada posisi yang sesuai.',
     lblName: 'Nama Lengkap',
     lblEmail: 'Alamat Email',
-    lblPhone: 'WhatsApp / Telepon',
-    lblDiv: 'Bidang Minat',
-    lblLink: 'Tautan CV / LinkedIn / Portofolio (Opsional)',
-    lblNotes: 'Ringkasan Pengalaman Singkat',
+    lblPhone: 'WhatsApp',
+    lblRole: 'Posisi / Bidang yang Diminati',
+    rolePh: 'mis. Produksi, QA/QC, Teknik, Admin, Sales...',
+    lblLink: 'Tautan CV / LinkedIn',
     submitBtn: 'Kirim ke Talent Pool',
+    prismTitle: 'Dibangun di atas presisi rekayasa sejak 1991.',
+    prismSub: 'Jelajahi 35 koleksi flatware bella cuisine atau pelajari lebih lanjut pabrik otomasi 123 mesin kami di Cikarang.',
+    prismBtn: 'Jelajahi Katalog Flatware',
+    prismBtn2: 'Baca Panduan Teknis',
   },
 };
 
 let currentLang = 'en';
-
-function renderDivisions() {
-  const grid = document.getElementById('careerDivisionsGrid');
-  if (!grid) return;
-  grid.innerHTML = CAREER_DIVISIONS.map(
-    (d) => `
-      <div class="division-item">
-        <h3 class="heading-4">${currentLang === 'id' ? d.idTitle : d.enTitle}</h3>
-        <p>${currentLang === 'id' ? d.idDesc : d.enDesc}</p>
-      </div>
-    `
-  ).join('');
-}
 
 function applyLang(lang) {
   currentLang = I18N[lang] ? lang : 'en';
@@ -84,10 +71,11 @@ function applyLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   });
+  const roleInput = document.getElementById('cRole');
+  if (roleInput && dict.rolePh) roleInput.placeholder = dict.rolePh;
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
   });
-  renderDivisions();
 }
 
 document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -98,13 +86,24 @@ const form = document.getElementById('talentPoolForm');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const fd = new FormData(form);
+  const name = fd.get('name');
+  const email = fd.get('email');
+  const phone = fd.get('phone');
+  const role = fd.get('role');
+  const cvLink = fd.get('cvLink');
+
+  const subject = encodeURIComponent(`[Talent Pool] ${name} — ${role}`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nWhatsApp: ${phone}\nPosition / Field of Interest: ${role}\nCV / LinkedIn: ${cvLink}\n`
+  );
+  const mailtoUrl = `mailto:${COMPANY.email}?subject=${subject}&body=${body}`;
+  window.location.href = mailtoUrl;
+
   const fb = document.getElementById('talentFeedback');
   fb.hidden = false;
-  fb.textContent =
+  fb.innerHTML =
     currentLang === 'id'
-      ? `Terima kasih, ${fd.get('name')}. Profil Anda untuk bidang ${fd.get('division')} telah tercatat di Talent Pool PT Daelim Indonesia (${COMPANY.email}).`
-      : `Thank you, ${fd.get('name')}. Your profile for ${fd.get('division')} has been recorded in PT Daelim Indonesia’s Talent Pool (${COMPANY.email}).`;
+      ? `Draft email ke <strong>${COMPANY.email}</strong> telah dibuka untuk profil Anda (${name} — ${role}). Jika aplikasi email tidak terbuka otomatis, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">klik di sini untuk mengirim</a>.`
+      : `Your email draft to <strong>${COMPANY.email}</strong> has been prepared (${name} — ${role}). If your email app did not open, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">click here to send</a>.`;
   form.reset();
 });
-
-renderDivisions();

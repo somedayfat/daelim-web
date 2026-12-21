@@ -17,8 +17,8 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=202714" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=202720" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,24 +44,28 @@
   </script>
 </head>
 <body>
-  <header class="site-header is-solid" id="siteHeader">
+  <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a href="/" class="brand-link" aria-label="PT Daelim Indonesia Home">
         <img src="/assets/daelim-logo.png" alt="DAELIM" class="brand-logo" />
       </a>
       <nav class="main-nav" aria-label="Main">
-        <a href="/products" class="nav-link">Catalog</a>
-        <a href="/#capabilities" class="nav-link">Manufacturing</a>
-        <a href="/insights" class="nav-link is-current">Insights</a>
-        <a href="/careers" class="nav-link">Careers</a>
-        <a href="/#contact" class="nav-link">Contact</a>
+        <a href="/products" class="nav-link" data-i18n="navCatalog">Katalog</a>
+        <a href="/#capabilities" class="nav-link" data-i18n="navManufacturing">Manufaktur</a>
+        <a href="/insights" class="nav-link is-current" data-i18n="navInsights">Insights</a>
+        <a href="/careers" class="nav-link" data-i18n="navCareers">Karier</a>
+        <a href="/#contact" class="nav-link" data-i18n="navLocations">Kontak</a>
       </nav>
       <div class="header-right">
-        <a href="https://wa.me/6285121515217?text=Halo%20Sales%20PT%20Daelim%20Indonesia%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20sendok%20stainless." target="_blank" rel="noopener noreferrer" class="btn btn-outline-on-dark header-contact-btn">
-          <span>Contact Sales</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-hub-lang="en">EN</button>
+          <button type="button" class="lang-btn is-active" data-hub-lang="id">ID</button>
+        </div>
+        <a href="https://wa.me/6285121515217?text=Halo%20Sales%20PT%20Daelim%20Indonesia%2C%20saya%20ingin%20bertanya%20mengenai%20produk%20sendok%20stainless." target="_blank" rel="noopener noreferrer" class="btn header-contact-btn">
+          <span data-i18n="navContact">Hubungi Sales</span>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -76,12 +80,12 @@
         </button>
       </div>
       <nav class="mobile-drawer-nav" aria-label="Mobile Navigation">
-        <a href="/">Home</a>
-        <a href="/products">Catalog</a>
-        <a href="/#capabilities">Manufacturing</a>
+        <a href="/">Beranda</a>
+        <a href="/products">Katalog</a>
+        <a href="/#capabilities">Manufaktur</a>
         <a href="/insights">Insights</a>
-        <a href="/careers">Careers</a>
-        <a href="/#contact">Contact</a>
+        <a href="/careers">Karier</a>
+        <a href="/#contact">Kontak</a>
       </nav>
       <div class="mobile-drawer-foot">
         <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer">WhatsApp +62 851-2151-5217</a>
@@ -92,103 +96,175 @@
   </div>
 
   <main>
-    <section class="products-hero">
-      <div class="container-1600">
-        <h1 class="products-hero-title text-white">Insights &amp; Panduan Teknis Flatware</h1>
-        <p class="body-copy text-white-90 products-hero-sub">
-          Referensi manufaktur resmi dari PT Daelim Indonesia (Plant Jababeka, Cikarang) seputar pengadaan langsung pabrik sendok stainless steel, metalurgi SUS 304/430/420, sertifikasi SNI 8753:2020, serta standar flatware hotel bintang 5 dan PVD Coating.
+    <section class="hub-hero">
+      <div class="container-1600 hub-hero-inner">
+        <h1 class="display-hub-h1" data-i18n="hubTitle">Insights &amp; Panduan Teknis Flatware</h1>
+        <p class="hub-hero-sub" data-i18n="hubSub">
+          Referensi manufaktur resmi PT Daelim Indonesia seputar pengadaan langsung pabrik sendok stainless steel, metalurgi SUS 304/430/420, sertifikasi SNI 8753:2020, serta standar hotel bintang 5 dan PVD Coating.
         </p>
       </div>
     </section>
 
-    <section class="row-white row-insights-hub" style="padding-top:44px;">
+    <section class="row-white row-insights-hub">
       <div class="container-1600">
-        <div class="insights-grid">
-          <article class="insight-card">
+        <div class="hub-filter-bar">
+          <div class="hub-tabs" role="tablist" aria-label="Kategori Insights">
+            <button type="button" class="rw-tab-btn is-active" role="tab" aria-selected="true" data-hub-cat="all" data-i18n="tabAll">Semua Panduan</button>
+            <button type="button" class="rw-tab-btn" role="tab" aria-selected="false" data-hub-cat="manufacturing" data-i18n="tabMfg">Manufaktur &amp; OEM</button>
+            <button type="button" class="rw-tab-btn" role="tab" aria-selected="false" data-hub-cat="metallurgy" data-i18n="tabMetal">Metalurgi &amp; SNI</button>
+            <button type="button" class="rw-tab-btn" role="tab" aria-selected="false" data-hub-cat="hospitality" data-i18n="tabHosp">Hospitality &amp; PVD</button>
+          </div>
+          <div class="hub-search-wrap">
+            <input type="search" id="hubSearchInput" class="hub-search-input" placeholder="Cari topik (mis. SUS 304, PVD, SNI)..." aria-label="Cari artikel teknis" />
+          </div>
+        </div>
+
+        <!-- Clean 3-Column Borderless Runway Editorial Grid (Zero Duplicate Cards) -->
+        <div class="insights-grid" id="hubArticlesGrid">
+          <article class="insight-card" data-article-cat="manufacturing">
             <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="insight-card-img-link">
               <img src="/assets/images/daelim-signage-facade.jpg" alt="Fasad logo arsitektural pabrik PT Daelim Indonesia di Jababeka Cikarang" width="1440" height="960" loading="eager" fetchpriority="high" decoding="async" />
             </a>
             <div class="insight-card-body">
-              <div class="insight-meta">Manufaktur &amp; OEM · Diperbarui Des 2026</div>
+              <div class="insight-meta"><strong>Manufaktur &amp; OEM</strong> · 5 menit baca · Des 2026</div>
               <h2 class="heading-3">
                 <a href="/insights/pabrik-sendok-stainless-steel-indonesia">Pabrik &amp; Jual Sendok Stainless Steel Indonesia: Panduan Pengadaan Langsung dari Cikarang</a>
               </h2>
-              <p>Mengapa hotel bintang 5, jaringan retail, dan merek tableware global memilih manufaktur langsung dari pabrik berkapasitas 60 juta pcs/tahun yang bersertifikat ISO 9001:2015 &amp; SNI 8753:2020.</p>
-              <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="insight-read-link">Baca panduan lengkap →</a>
+              <p>Data kapasitas 60 juta pcs/tahun, rincian 123 unit mesin otomatis &amp; manual, serta kepatuhan ISO 9001:2015 &amp; SNI 8753:2020 untuk buyer OEM dan hotel.</p>
+              <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="insight-read-link">Baca panduan →</a>
             </div>
           </article>
 
-          <article class="insight-card">
+          <article class="insight-card" data-article-cat="metallurgy">
             <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="insight-card-img-link">
               <img src="/assets/images/hero-mirror-flatware.jpg" alt="Perbandingan material sendok stainless steel SUS 304, 430, dan 420" width="1280" height="854" loading="lazy" decoding="async" />
             </a>
             <div class="insight-card-body">
-              <div class="insight-meta">Metalurgi &amp; SNI · Diperbarui Des 2026</div>
+              <div class="insight-meta"><strong>Metalurgi &amp; SNI</strong> · 4 menit baca · Des 2026</div>
               <h2 class="heading-3">
                 <a href="/insights/perbedaan-stainless-304-430-420-sendok">Perbedaan Stainless Steel 304, 430, dan 420 pada Sendok &amp; Garpu (Standar SNI 8753:2020)</a>
               </h2>
-              <p>Tabel perbandingan teknis komposisi kromium-nikel, uji magnet, ketahanan korosi mesin pencuci piring komersial, serta rincian 8 produk tersertifikasi SNI 8753:2020.</p>
-              <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="insight-read-link">Baca panduan lengkap →</a>
+              <p>Tabel perbandingan teknis kromium-nikel, fakta uji magnet di dapur hotel, ketahanan dishwasher komersial, dan 8 item resmi SNI 8753:2020.</p>
+              <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="insight-read-link">Baca panduan →</a>
             </div>
           </article>
 
-          <article class="insight-card">
+          <article class="insight-card" data-article-cat="hospitality">
             <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="insight-card-img-link">
               <img src="/assets/images/hero-pvd-gold.jpg" alt="Sendok stainless steel hotel bintang 5 dengan PVD Gold Coating" width="1280" height="854" loading="lazy" decoding="async" />
             </a>
             <div class="insight-card-body">
-              <div class="insight-meta">Hospitality &amp; Finishing · Diperbarui Des 2026</div>
+              <div class="insight-meta"><strong>Hospitality &amp; PVD</strong> · 4 menit baca · Des 2026</div>
               <h2 class="heading-3">
                 <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating">Panduan Memilih Sendok Hotel Bintang 5, Finishing Mirror/Brushed &amp; PVD Coating</a>
               </h2>
-              <p>Cara menentukan kelas 5 Stars, 4 Stars, atau 3 Stars untuk operasional F&amp;B, memahami 4 jenis poles mekanis, dan keunggulan PVD Gold, Rose Gold, Black, dan Champagne.</p>
-              <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="insight-read-link">Baca panduan lengkap →</a>
+              <p>Panduan memilih kategori 5 Stars, 4 Stars, atau 3 Stars untuk F&amp;B, memahami 4 jenis poles mekanis, dan PVD Gold, Rose Gold, Black, serta Champagne.</p>
+              <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="insight-read-link">Baca panduan →</a>
             </div>
           </article>
+        </div>
+
+        <p id="hubEmptyState" style="color:var(--rw-muted);margin-top:24px;" hidden>
+          Tidak ada panduan yang cocok dengan pencarian Anda. Coba kata kunci seperti "SUS 304", "PVD", "SNI", atau "Cikarang".
+        </p>
+      </div>
+    </section>
+
+    <!-- Signature Diagonal Prism CTA Divider Band -->
+    <section class="cta-prism-band" aria-label="Hubungi Sales">
+      <div class="container-1600 cta-prism-inner">
+        <div class="cta-prism-copy">
+          <h2 class="cta-prism-title" data-i18n="prismTitle">Melangkah maju dengan kepastian.</h2>
+          <p class="cta-prism-sub" data-i18n="prismSub">
+            Minta sampel langsung pabrik, salinan sertifikat SNI 8753:2020, atau jadwal produksi OEM bersama tim Cikarang kami.
+          </p>
+        </div>
+        <div class="cta-prism-actions">
+          <a href="https://wa.me/6285121515217?text=Halo%20Sales%20PT%20Daelim%20Indonesia%2C%20saya%20ingin%20berkonsultasi%20mengenai%20pengadaan%20flatware." target="_blank" rel="noopener noreferrer" class="btn-prism-white">
+            <span data-i18n="prismBtn">Hubungi sales</span>
+          </a>
+          <a href="/products" class="btn btn-outline-on-dark">
+            <span data-i18n="prismBtn2">Lihat 35 Model Katalog</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container-1600 footer-wrap">
-      <div class="footer-top">
+    <div class="container-1600">
+      <div class="footer-grid-4">
         <div class="footer-brand-col">
           <a href="/" class="footer-logo-link" aria-label="PT Daelim Indonesia">
             <img src="/assets/daelim-logo.png" alt="DAELIM" class="footer-logo" />
           </a>
           <p class="footer-tagline">Precision flatware manufacturing for the world’s finest tables.</p>
-          <span class="footer-address">Jl. Jababeka Raya No.6, Cikarang Utara, Bekasi 17530</span>
+          <span class="footer-address">Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8), Wangunharja, Cikarang Utara, Bekasi 17530</span>
         </div>
-        <div class="footer-icon-links">
-          <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer" class="icon-contact-link" aria-label="WhatsApp PT Daelim Indonesia">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
-            <span>+62 851-2151-5217</span>
-          </a>
-          <a href="mailto:marketing@daelim.co.id" class="icon-contact-link" aria-label="Email marketing@daelim.co.id">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>marketing@daelim.co.id</span>
-          </a>
-          <a href="https://www.linkedin.com/company/pt-daelim-indonesia" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="LinkedIn PT Daelim Indonesia" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/daelimlivingstore" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="Instagram @daelimlivingstore" title="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
+
+        <div>
+          <h3 class="footer-col-title">Katalog &amp; Solusi</h3>
+          <ul class="footer-link-list">
+            <li><a href="/products" class="footer-link">Semua 35 Model Flatware</a></li>
+            <li><a href="/products?tier=5stars" class="footer-link">5 Stars — Fine Dining</a></li>
+            <li><a href="/products?tier=4stars" class="footer-link">4 Stars — Hospitality</a></li>
+            <li><a href="/products?tier=3stars" class="footer-link">3 Stars — Komersial</a></li>
+            <li><a href="/#finishes" class="footer-link">Finishes &amp; PVD Coating</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Pustaka &amp; Perusahaan</h3>
+          <ul class="footer-link-list">
+            <li><a href="/#capabilities" class="footer-link">Kapasitas &amp; 123 Mesin</a></li>
+            <li><a href="/#certifications" class="footer-link">ISO 9001:2015 &amp; SNI 8753:2020</a></li>
+            <li><a href="/insights" class="footer-link">Insights &amp; Panduan Teknis</a></li>
+            <li><a href="/careers" class="footer-link">Karier &amp; Talent Pool</a></li>
+            <li><a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="footer-link">PT Daelim Dobidos Indonesia ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Kontak Langsung</h3>
+          <ul class="footer-link-list">
+            <li>
+              <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer" class="icon-contact-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
+                <span>+62 851-2151-5217</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:marketing@daelim.co.id" class="icon-contact-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>marketing@daelim.co.id</span>
+              </a>
+            </li>
+            <li><a href="/#contact" class="footer-link">Plant Cikarang &amp; Showroom Jakarta</a></li>
+          </ul>
         </div>
       </div>
 
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/" class="footer-link">Home</a>
-        <a href="/products" class="footer-link">Flatware Catalog</a>
-        <a href="/#finishes" class="footer-link">Finishes &amp; PVD</a>
-        <a href="/insights" class="footer-link">Insights</a>
-        <a href="/careers" class="footer-link">Careers</a>
-        <a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="footer-link">PT Daelim Dobidos Indonesia</a>
-        <span class="footer-copy">© PT DAELIM INDONESIA 2026–2027</span>
-      </nav>
+      <div class="footer-bottom-bar">
+        <div class="footer-legal-strip">
+          <span>© PT DAELIM INDONESIA 2026–2027</span>
+          <span>/</span>
+          <span>ISO 9001:2015</span>
+          <span>/</span>
+          <span>SNI 8753:2020</span>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/pt-daelim-indonesia" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="LinkedIn PT Daelim Indonesia" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/daelimlivingstore" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="Instagram @daelimlivingstore" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </footer>
-  <script src="/mobile-nav.js?v=202714" defer></script>
+
+  <script src="/mobile-nav.js?v=202720" defer></script>
+  <script src="/insights.js?v=202720" defer></script>
 </body>
 </html>

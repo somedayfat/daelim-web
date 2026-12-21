@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=202714" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=202720" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -105,7 +105,7 @@
   </script>
 </head>
 <body>
-  <header class="site-header" id="siteHeader">
+  <header class="site-header is-home-hero" id="siteHeader">
     <div class="header-inner">
       <a href="#top" class="brand-link" aria-label="PT Daelim Indonesia">
         <img src="/assets/daelim-logo.png" alt="DAELIM" class="brand-logo" />
@@ -124,11 +124,11 @@
           <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="id">ID</button>
         </div>
-        <button type="button" class="btn btn-outline-on-dark header-contact-btn" data-open-modal="rfq">
+        <button type="button" class="btn header-contact-btn" data-open-modal="rfq">
           <span data-i18n="navContact">Contact Sales</span>
         </button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -159,6 +159,7 @@
   </div>
 
   <main id="top">
+    <!-- Fullscreen Edge-to-Edge Hero Slideshow -->
     <section class="row-hero" id="heroSection">
       <div class="hero-slideshow" id="heroSlideshow" aria-hidden="true">
         <div class="hero-slide is-active" data-slide-idx="0">
@@ -191,24 +192,24 @@
           </p>
 
           <div class="hero-btn-group">
-            <a href="/products" class="btn btn-white"><span data-i18n="heroBtn1">View Flatware Catalog</span></a>
+            <a href="/products" class="btn btn-white"><span data-i18n="heroBtn1">View Flatware Catalog →</span></a>
             <button type="button" class="btn btn-outline-on-dark" data-open-modal="rfq"><span data-i18n="heroBtn3">Contact Sales</span></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quiet Partner Logo Marquee (57 Official PNG Logos from Company Profile 2026) -->
+    <!-- Quiet Partner Logo Marquee (57 Official PNG Logos) -->
     <section class="row-marquee" aria-label="Global and Indonesian Partners">
       <div class="container-1600 marquee-header">
-        <p class="marquee-caption" data-i18n="marqueeCaption">Global &amp; Indonesian Partners</p>
+        <p class="marquee-caption" data-i18n="marqueeCaption">Trusted by 57 Global &amp; Indonesian Hospitality, Retail, and OEM Partners</p>
       </div>
       <div class="marquee-viewport">
         <div class="marquee-track" id="marqueeTrack"></div>
       </div>
     </section>
 
-    <!-- Flatware Collections Directory (Links to Dedicated /products Catalog Page) -->
+    <!-- Runway 3-Column Flatware Pillars (Unobstructed Steel Photography + Compact Actions) -->
     <section class="row-white row-collections" id="catalog">
       <div class="container-1600">
         <div class="collections-head">
@@ -223,7 +224,7 @@
               35 stainless steel cutlery patterns under our proprietary bella cuisine brand — manufactured at our Cikarang plant across 5-Star, 4-Star, and 3-Star hospitality tiers.
             </p>
           </div>
-          <a href="/products" class="btn"><span data-i18n="viewCatalogBtn">View All 35 Flatware Models</span></a>
+          <a href="/products" class="btn"><span data-i18n="viewCatalogBtn">View All 35 Models</span></a>
         </div>
 
         <div class="tier-grid">
@@ -278,7 +279,22 @@
       </div>
     </section>
 
-    <!-- Surface Finishes, PVD Coating & Powder Coating (Editorial Spec Ledger + Real Photography) -->
+    <!-- Runway Horizontal Tabbed Sector Showcase -->
+    <section class="row-white row-sectors" id="sectors">
+      <div class="container-1600">
+        <div class="sectors-head">
+          <h2 class="heading-2" data-i18n="sectorsHeading">Manufacturing depth tailored to your sector</h2>
+          <p class="body-copy sectors-sub" data-i18n="sectorsSub">
+            From high-volume private-label containers to 5-star hotel rollouts and SNI-certified retail programs under bella cuisine.
+          </p>
+        </div>
+
+        <div class="rw-tabs-bar" id="sectorTabNav" role="tablist" aria-label="Industry Sectors"></div>
+        <div class="vtabs-panel" id="sectorTabPanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Surface Finishes, Interactive Commercial Cutlery Motion Studio & Runway Motion-Gradient Lab -->
     <section class="row-ice row-finishes" id="finishes">
       <div class="container-1600">
         <div class="finishes-head">
@@ -286,6 +302,55 @@
           <p class="body-copy finishes-sub" data-i18n="finishesSub">
             Four mechanical polishing standards paired with vacuum Physical Vapor Deposition (PVD) chambers producing 308,000–330,000 pieces per month and scratch-resistant powder coating.
           </p>
+        </div>
+
+        <!-- Interactive Commercial-Style Spoon, Fork & Knife Motion Detailing Studio -->
+        <div id="flatwareStudio"></div>
+
+        <!-- Runway-Inspired Inset Dark Atmospheric Motion-Gradient Card (Surface & PVD Lab) -->
+        <div class="rw-motion-card">
+          <div class="rw-motion-bg" aria-hidden="true">
+            <div class="rw-motion-orb rw-motion-orb-1"></div>
+            <div class="rw-motion-orb rw-motion-orb-2"></div>
+            <div class="rw-motion-orb rw-motion-orb-3"></div>
+          </div>
+          <div class="rw-motion-grid">
+            <div>
+              <div class="rw-motion-eyebrow" data-i18n="labEyebrow">Daelim Surface &amp; PVD Engineering</div>
+              <p class="rw-motion-lead" data-i18n="labLead">
+                Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.
+              </p>
+              <button type="button" class="btn btn-outline-on-dark btn-sm" data-open-modal="finishes">
+                <span data-i18n="labBtn">Inspect full specifications</span>
+              </button>
+            </div>
+
+            <div class="rw-motion-stack">
+              <button type="button" class="rw-motion-row" data-open-modal="finishes">
+                <div class="rw-motion-row-top">
+                  <strong>4 Mechanical Polishing Standards</strong>
+                  <span aria-hidden="true">↗</span>
+                </div>
+                <p>Mirror, Brushed, Antique, and Sand Blasted finishes calibrated across 8 robotic buffing &amp; 6 final polishing lines.</p>
+              </button>
+
+              <button type="button" class="rw-motion-row" data-open-modal="finishes">
+                <div class="rw-motion-row-top">
+                  <strong>Vacuum PVD Coating · 308K–330K pcs/mo</strong>
+                  <span aria-hidden="true">↗</span>
+                </div>
+                <p>Titanium-bonded PVD Gold, Rose Gold, Black, and Champagne finishes built for 5-star hotels and banquet service.</p>
+              </button>
+
+              <button type="button" class="rw-motion-row" data-open-modal="finishes">
+                <div class="rw-motion-row-top">
+                  <strong>Powder Coating + PVD Combination</strong>
+                  <span aria-hidden="true">↗</span>
+                </div>
+                <p>Scratch-resistant handle powder coating paired with vacuum PVD to create distinctive two-tone hospitality collections.</p>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="finish-grid" id="finishGrid"></div>
@@ -317,23 +382,6 @@
               </p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Vertical Tabbed Sector Showcase (3 Non-Overlapping Buyer Pillars) -->
-    <section class="row-white row-sectors" id="sectors">
-      <div class="container-1600">
-        <div class="sectors-head">
-          <h2 class="heading-2" data-i18n="sectorsHeading">Manufacturing depth tailored to your sector</h2>
-          <p class="body-copy sectors-sub" data-i18n="sectorsSub">
-            From high-volume private-label containers to 5-star hotel rollouts and SNI-certified retail programs under bella cuisine.
-          </p>
-        </div>
-
-        <div class="vtabs-layout">
-          <div class="vtabs-nav" id="sectorTabNav" role="tablist" aria-label="Industry Sectors"></div>
-          <div class="vtabs-panel" id="sectorTabPanel" role="tabpanel"></div>
         </div>
       </div>
     </section>
@@ -372,7 +420,7 @@
       </div>
     </section>
 
-    <!-- Deep Navy (#0E115E) — 60M Capacity Ledger + Inline ISO/SNI Proof + 57 Official Partners + Heritage -->
+    <!-- Deep Navy (#0E115E) — 60M Capacity Ledger + Inline ISO/SNI Proof + 57 Partners + Heritage -->
     <section class="row-navy row-evidence" id="evidence">
       <div class="container-1600">
         <div class="evidence-header">
@@ -384,25 +432,25 @@
         <div class="ledger-list">
           <article class="ledger-row">
             <a href="#machineLedgerDrawer" class="ledger-title" data-open-ledger="all">
-              Spoon &amp; Fork (S/F) Stamped and Automated Production — 4,028,000 pcs/month capacity (21.1% utilized)
+              Spoon &amp; Fork (S/F) Stamped and Automated Production — 4,028,000 pcs/month capacity (21.1% utilized) ↗
             </a>
             <div class="ledger-date tabular">48,336,000 pcs / yr</div>
           </article>
           <article class="ledger-row">
             <a href="#machineLedgerDrawer" class="ledger-title" data-open-ledger="manual">
-              Knife Stamped and Hot Forged Production — 972,000 pcs/month capacity (20.5% utilized)
+              Knife Stamped and Hot Forged Production — 972,000 pcs/month capacity (20.5% utilized) ↗
             </a>
             <div class="ledger-date tabular">11,664,000 pcs / yr</div>
           </article>
           <article class="ledger-row">
             <a href="#machineLedgerDrawer" class="ledger-title" data-open-ledger="auto">
-              Automated Blanking (37–39 cycles/min), Robotic Buffing (8 units), Coining (24 cycles/min) &amp; Final Polishing
+              Automated Blanking (37–39 cycles/min), Robotic Buffing (8 units), Coining (24 cycles/min) &amp; Final Polishing ↗
             </a>
             <div class="ledger-date tabular">51 Auto / 72 Manual</div>
           </article>
           <article class="ledger-row">
             <a href="#finishes" class="ledger-title" data-open-modal="finishes">
-              PVD Coating in Gold, Rose Gold, Black &amp; Champagne plus Two-Tone Powder Coating
+              PVD Coating in Gold, Rose Gold, Black &amp; Champagne plus Two-Tone Powder Coating ↗
             </a>
             <div class="ledger-date tabular">308K – 330K / mo</div>
           </article>
@@ -442,7 +490,6 @@
           </div>
         </div>
 
-        <!-- Inline Quality & Compliance Proof (ISO 9001:2015 & SNI 8753:2020) -->
         <div class="cert-band" id="certifications">
           <div class="cert-band-head">
             <h3 class="heading-2 text-white" data-i18n="certHeading">Quality assurance &amp; certified compliance</h3>
@@ -453,28 +500,38 @@
           </div>
 
           <div class="cert-grid">
-            <article class="cert-card">
-              <div class="cert-card-top">
-                <h4>ISO 9001:2015 — Quality Management System</h4>
-                <span class="cert-no tabular">SIS111061Q021</span>
+            <article class="cert-card cert-card-seal-layout">
+              <div class="cert-seal-wrap">
+                <img src="/assets/cert-iso-9001.svg" alt="ISO 9001:2015 Certified — SIS Certifications IAS IAF" class="cert-seal-img" width="180" height="216" loading="lazy" />
               </div>
-              <ul class="cert-meta-list">
-                <li><strong>Accreditation:</strong> SIS Certifications (IAS &amp; IAF · Code 17)</li>
-                <li><strong>Scope:</strong> Manufacture of Cutlery Products — Knives, Spoons, and Forks from Stainless Steel</li>
-                <li><strong>Validity:</strong> 05 June 2024 – 04 June 2027</li>
-              </ul>
+              <div>
+                <div class="cert-card-top">
+                  <h4>ISO 9001:2015 — Quality Management System</h4>
+                  <span class="cert-no tabular">SIS111061Q021</span>
+                </div>
+                <ul class="cert-meta-list">
+                  <li><strong>Accreditation:</strong> SIS Certifications (IAS &amp; IAF · Code 17)</li>
+                  <li><strong>Scope:</strong> Manufacture of Cutlery Products — Knives, Spoons, and Forks from Stainless Steel</li>
+                  <li><strong>Validity:</strong> 05 June 2024 – 04 June 2027</li>
+                </ul>
+              </div>
             </article>
 
-            <article class="cert-card">
-              <div class="cert-card-top">
-                <h4>SNI 8753:2020 — Certificate of Conformity</h4>
-                <span class="cert-no tabular">PRO-6226040028</span>
+            <article class="cert-card cert-card-seal-layout">
+              <div class="cert-seal-wrap">
+                <img src="/assets/cert-sni-8753.svg" alt="SNI 8753:2020 Certified — KAN PT IAPMO Group — bella cuisine" class="cert-seal-img" width="216" height="216" loading="lazy" />
               </div>
-              <ul class="cert-meta-list">
-                <li><strong>Certification Body:</strong> PT IAPMO Group Indonesia (KAN LSPr-054-IDN)</li>
-                <li><strong>Registered Brand:</strong> bella cuisine · 8 certified items across SUS 304, SUS 430 &amp; SUS 420</li>
-                <li><strong>Validity:</strong> 02 April 2026 – 01 April 2031</li>
-              </ul>
+              <div>
+                <div class="cert-card-top">
+                  <h4>SNI 8753:2020 — Certificate of Conformity</h4>
+                  <span class="cert-no tabular">PRO-6226040028</span>
+                </div>
+                <ul class="cert-meta-list">
+                  <li><strong>Certification Body:</strong> PT IAPMO Group Indonesia (KAN LSPr-054-IDN)</li>
+                  <li><strong>Registered Brand:</strong> bella cuisine · 8 certified items across SUS 304, SUS 430 &amp; SUS 420</li>
+                  <li><strong>Validity:</strong> 02 April 2026 – 01 April 2031</li>
+                </ul>
+              </div>
             </article>
           </div>
         </div>
@@ -497,8 +554,28 @@
       </div>
     </section>
 
-    <!-- Insights & Technical Guides (SEO & GEO Authority Hub — Bilingual UI) -->
-    <section class="row-ice row-insights-preview" id="insights">
+    <!-- SIGNATURE DIAGONAL PRISM CTA DIVIDER BAND (Deep Navy -> Prism CTA -> Pure White) -->
+    <section class="cta-prism-band" aria-label="Contact PT Daelim Indonesia Sales">
+      <div class="container-1600 cta-prism-inner">
+        <div class="cta-prism-copy">
+          <h2 class="cta-prism-title" data-i18n="prismTitle">Move forward with confidence.</h2>
+          <p class="cta-prism-sub" data-i18n="prismSub">
+            Partner directly with our Cikarang plant for 5-Star hospitality rollouts, private-label OEM manufacturing, and SNI 8753:2020 certified retail flatware.
+          </p>
+        </div>
+        <div class="cta-prism-actions">
+          <button type="button" class="btn-prism-white" data-open-modal="rfq">
+            <span data-i18n="prismBtn">Contact us</span>
+          </button>
+          <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20inquire%20about%20flatware%20manufacturing." target="_blank" rel="noopener noreferrer" class="btn btn-outline-on-dark">
+            <span data-i18n="prismWa">WhatsApp Sales</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights & Technical Guides (Runway 2x2 Horizontal Editorial Grid — Image 2 Bottom) -->
+    <section class="row-white row-insights-preview" id="insights">
       <div class="container-1600">
         <div class="collections-head">
           <div>
@@ -507,50 +584,62 @@
               Technical references from our Cikarang plant covering stainless steel grades (SUS 304, 430, 420), SNI 8753:2020 compliance, PVD coating, and factory-direct flatware procurement.
             </p>
           </div>
-          <a href="/insights" class="btn btn-outline-dark"><span data-i18n="insightsAllBtn">View All Insights</span></a>
+          <a href="/insights" class="btn btn-secondary"><span data-i18n="insightsAllBtn">View All Insights</span></a>
         </div>
 
-        <div class="insights-grid">
-          <article class="insight-card">
-            <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="insight-card-img-link">
+        <div class="rw-latest-grid">
+          <article class="rw-latest-card">
+            <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="rw-latest-media">
               <img src="/assets/images/daelim-signage-facade.jpg" alt="Fasad logo arsitektural pabrik PT Daelim Indonesia di Jababeka Cikarang" width="1440" height="960" loading="lazy" decoding="async" />
             </a>
-            <div class="insight-card-body">
-              <div class="insight-meta" data-i18n="ins1Meta">Manufacturing &amp; OEM</div>
-              <h3 class="heading-4"><a href="/insights/pabrik-sendok-stainless-steel-indonesia" data-i18n="ins1Title">Direct Cikarang Flatware Factory Procurement</a></h3>
+            <div class="rw-latest-body">
+              <div class="insight-meta"><strong data-i18n="ins1Meta">Manufacturing &amp; OEM</strong> · 5 min read</div>
+              <h3><a href="/insights/pabrik-sendok-stainless-steel-indonesia" data-i18n="ins1Title">Direct Cikarang Flatware Factory Procurement</a></h3>
               <p data-i18n="ins1Desc">60M pcs/year capacity, 123 operating machines, and ISO 9001:2015 &amp; SNI 8753:2020 standards for OEM, hotel, and retail buyers.</p>
-              <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="insight-read-link" data-i18n="insRead">Read guide →</a>
+              <a href="/insights/pabrik-sendok-stainless-steel-indonesia" class="rw-latest-link" data-i18n="insRead">Read guide ›</a>
             </div>
           </article>
 
-          <article class="insight-card">
-            <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="insight-card-img-link">
-              <img src="/assets/images/hero-mirror-flatware.jpg" alt="Perbedaan material sendok stainless SUS 304, 430, dan 420" width="1280" height="854" loading="lazy" decoding="async" />
+          <article class="rw-latest-card">
+            <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="rw-latest-media">
+              <img src="/assets/images/hero-mirror-flatware.jpg" alt="Perbandingan material sendok stainless SUS 304, 430, dan 420" width="1280" height="854" loading="lazy" decoding="async" />
             </a>
-            <div class="insight-card-body">
-              <div class="insight-meta" data-i18n="ins2Meta">Metallurgy &amp; SNI 8753:2020</div>
-              <h3 class="heading-4"><a href="/insights/perbedaan-stainless-304-430-420-sendok" data-i18n="ins2Title">Stainless Steel 304 vs 430 vs 420 Guide</a></h3>
+            <div class="rw-latest-body">
+              <div class="insight-meta"><strong data-i18n="ins2Meta">Metallurgy &amp; SNI 8753:2020</strong> · 4 min read</div>
+              <h3><a href="/insights/perbedaan-stainless-304-430-420-sendok" data-i18n="ins2Title">Stainless Steel 304 vs 430 vs 420 Guide</a></h3>
               <p data-i18n="ins2Desc">Technical breakdown of 18/10 vs 18/0 composition, magnetic test facts, commercial dishwasher resistance, and SNI 8753:2020 scope.</p>
-              <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="insight-read-link" data-i18n="insRead">Read guide →</a>
+              <a href="/insights/perbedaan-stainless-304-430-420-sendok" class="rw-latest-link" data-i18n="insRead">Read guide ›</a>
             </div>
           </article>
 
-          <article class="insight-card">
-            <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="insight-card-img-link">
+          <article class="rw-latest-card">
+            <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="rw-latest-media">
               <img src="/assets/images/hero-pvd-gold.jpg" alt="Sendok hotel bintang 5 dan PVD Gold Coating PT Daelim Indonesia" width="1280" height="854" loading="lazy" decoding="async" />
             </a>
-            <div class="insight-card-body">
-              <div class="insight-meta" data-i18n="ins3Meta">Hospitality &amp; PVD Coating</div>
-              <h3 class="heading-4"><a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" data-i18n="ins3Title">5-Star Hotel Flatware &amp; PVD Coating</a></h3>
+            <div class="rw-latest-body">
+              <div class="insight-meta"><strong data-i18n="ins3Meta">Hospitality &amp; PVD Coating</strong> · 4 min read</div>
+              <h3><a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" data-i18n="ins3Title">5-Star Hotel Flatware &amp; PVD Coating</a></h3>
               <p data-i18n="ins3Desc">Comparing 5-Star, 4-Star, and 3-Star bella cuisine collections alongside 330K pcs/month PVD Gold, Rose Gold, Black, and Champagne lines.</p>
-              <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="insight-read-link" data-i18n="insRead">Read guide →</a>
+              <a href="/insights/panduan-sendok-hotel-bintang-5-pvd-coating" class="rw-latest-link" data-i18n="insRead">Read guide ›</a>
+            </div>
+          </article>
+
+          <article class="rw-latest-card">
+            <a href="/products" class="rw-latest-media">
+              <img src="/assets/catalog/5stars/01-batavia.jpg" alt="bella cuisine 35 official stainless steel flatware collections" width="960" height="640" loading="lazy" decoding="async" />
+            </a>
+            <div class="rw-latest-body">
+              <div class="insight-meta"><strong data-i18n="ins4Meta">bella cuisine · Official Catalog</strong> · 35 models</div>
+              <h3><a href="/products" data-i18n="ins4Title">Explore All 35 Certified Flatware Patterns</a></h3>
+              <p data-i18n="ins4Desc">Filter 19 5-Star, 10 4-Star, and 6 3-Star stainless steel cutlery sets manufactured directly in Cikarang.</p>
+              <a href="/products" class="rw-latest-link" data-i18n="ins4Link">Open catalog ›</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Architectural Plant Photography & Corporate Locations / Direct Sales Inquiry -->
+    <!-- Architectural Plant Photography & Corporate Locations -->
     <section class="row-white row-facilities" id="contact">
       <div class="container-1600 facilities-grid">
         <div class="facilities-media">
@@ -590,7 +679,7 @@
               <p>PT Daelim Dobidos Indonesia — Capital Cove Business Loft Unit 29 &amp; 30, Jl. Boulevard BSD Timur, Tangerang Selatan 15310</p>
               <div class="office-contact-line">
                 <a href="tel:+6281122233001">+62 811-2223-3001</a>
-                <span>cs@daelim.id</span>
+                <a href="mailto:cs@daelim.id">cs@daelim.id</a>
               </div>
             </div>
 
@@ -598,15 +687,14 @@
               <h3>Jakarta Showroom</h3>
               <p>Harvia Place Lt. 1 &amp; 2, Jl. Panglima Polim Raya No. 86, Kebayoran Baru, Jakarta Selatan 12160</p>
               <div class="office-contact-line">
-                <span>Monday – Saturday</span>
-                <a href="https://daelim.id" target="_blank" rel="noopener noreferrer">daelim.id</a>
+                <a href="https://daelim.id" target="_blank" rel="noopener noreferrer">daelim.id ↗</a>
               </div>
             </div>
           </div>
 
           <div class="facilities-actions">
             <button type="button" class="btn" data-open-modal="rfq"><span data-i18n="facCta1">Contact Sales</span></button>
-            <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20inquire%20about%20flatware%20manufacturing." target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark"><span>WhatsApp Sales</span></a>
+            <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20inquire%20about%20flatware%20manufacturing." target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>WhatsApp Sales</span></a>
           </div>
         </div>
       </div>
@@ -614,43 +702,83 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container-1600 footer-wrap">
-      <div class="footer-top">
+    <div class="container-1600">
+      <div class="footer-grid-4">
         <div class="footer-brand-col">
           <a href="#top" class="footer-logo-link" aria-label="PT Daelim Indonesia">
             <img src="/assets/daelim-logo.png" alt="DAELIM" class="footer-logo" />
           </a>
           <p class="footer-tagline">Precision flatware manufacturing for the world’s finest tables.</p>
-          <span class="footer-address">Jl. Jababeka Raya No.6, Cikarang Utara, Bekasi 17530</span>
+          <span class="footer-address">Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8), Wangunharja, Cikarang Utara, Bekasi 17530</span>
+          <div class="footer-cert-seals" aria-label="Official Certifications">
+            <button type="button" class="footer-cert-seal-btn" data-open-modal="certifications" title="ISO 9001:2015 Certified — SIS111061Q021">
+              <img src="/assets/cert-iso-9001.svg" alt="ISO 9001:2015 Certified" class="footer-cert-seal-img" width="180" height="216" loading="lazy" />
+            </button>
+            <button type="button" class="footer-cert-seal-btn" data-open-modal="certifications" title="SNI 8753:2020 Certified — PRO-6226040028">
+              <img src="/assets/cert-sni-8753.svg" alt="SNI 8753:2020 Certified" class="footer-cert-seal-img" width="216" height="216" loading="lazy" />
+            </button>
+          </div>
         </div>
-        <div class="footer-icon-links">
-          <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer" class="icon-contact-link" aria-label="WhatsApp PT Daelim Indonesia">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
-            <span>+62 851-2151-5217</span>
-          </a>
-          <a href="mailto:marketing@daelim.co.id" class="icon-contact-link" aria-label="Email marketing@daelim.co.id">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>marketing@daelim.co.id</span>
-          </a>
-          <a href="https://www.linkedin.com/company/pt-daelim-indonesia" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="LinkedIn PT Daelim Indonesia" title="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/daelimlivingstore" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="Instagram @daelimlivingstore" title="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
+
+        <div>
+          <h3 class="footer-col-title">Catalog</h3>
+          <ul class="footer-link-list">
+            <li><a href="/products" class="footer-link">All 35 Flatware Models</a></li>
+            <li><a href="/products?tier=5stars" class="footer-link">5-Star Fine Dining</a></li>
+            <li><a href="/products?tier=4stars" class="footer-link">4-Star Hospitality</a></li>
+            <li><a href="/products?tier=3stars" class="footer-link">3-Star Commercial</a></li>
+            <li><a href="#finishes" class="footer-link">Finishes &amp; PVD Coating</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Company &amp; Resources</h3>
+          <ul class="footer-link-list">
+            <li><a href="#capabilities" class="footer-link">60M Capacity &amp; 123 Machines</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-modal="certifications">ISO 9001 &amp; SNI 8753 Compliance</button></li>
+            <li><a href="/insights" class="footer-link">Insights &amp; Buyer Guides</a></li>
+            <li><a href="/careers" class="footer-link">Careers &amp; Talent Pool</a></li>
+            <li><a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="footer-link">PT Daelim Dobidos Indonesia ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Direct Sales</h3>
+          <ul class="footer-link-list">
+            <li>
+              <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer" class="icon-contact-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
+                <span>+62 851-2151-5217</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:marketing@daelim.co.id" class="icon-contact-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>marketing@daelim.co.id</span>
+              </a>
+            </li>
+            <li><button type="button" class="footer-link-btn" data-open-modal="rfq">Request OEM / Hotel Quote</button></li>
+          </ul>
         </div>
       </div>
 
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="/products" class="footer-link">Flatware Catalog</a>
-        <a href="#finishes" class="footer-link">Finishes &amp; PVD</a>
-        <a href="/insights" class="footer-link">Insights</a>
-        <a href="/careers" class="footer-link">Careers</a>
-        <button type="button" class="footer-link-btn" data-open-modal="rfq">Contact Sales</button>
-        <button type="button" class="footer-link-btn" data-open-modal="certifications">ISO &amp; SNI Compliance</button>
-        <a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="footer-link">PT Daelim Dobidos Indonesia</a>
-        <span class="footer-copy">© PT DAELIM INDONESIA 2026–2027</span>
-      </nav>
+      <div class="footer-bottom-bar">
+        <div class="footer-legal-strip">
+          <span>© PT DAELIM INDONESIA 2026–2027</span>
+          <span>/</span>
+          <span>ISO 9001:2015</span>
+          <span>/</span>
+          <span>SNI 8753:2020</span>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/company/pt-daelim-indonesia" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="LinkedIn PT Daelim Indonesia" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/daelimlivingstore" target="_blank" rel="noopener noreferrer" class="icon-social-btn" aria-label="Instagram @daelimlivingstore" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -659,14 +787,14 @@
       <div class="modal-header">
         <h3 class="heading-3" id="modalTitle">Details</h3>
         <button type="button" class="modal-close" id="modalClose" aria-label="Close">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <script src="/mobile-nav.js?v=202714" defer></script>
-  <script type="module" src="/app.js?v=202714"></script>
+  <script src="/mobile-nav.js?v=202720" defer></script>
+  <script type="module" src="/app.js?v=202720"></script>
 </body>
 </html>

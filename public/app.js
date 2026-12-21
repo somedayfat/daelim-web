@@ -6,11 +6,13 @@ import {
   SURFACE_FINISHES,
   PVD_COLORS,
   SNI_PRODUCTS,
-} from './data.js?v=202714';
+} from './data.js?v=202720';
 
 import {
   PARTNER_LOGOS,
-} from './catalog-data.js?v=202714';
+} from './catalog-data.js?v=202720';
+
+import { initFlatwareStudio } from './flatware-studio.js?v=202720';
 
 const I18N = {
   en: {
@@ -20,18 +22,19 @@ const I18N = {
     navCareers: 'Careers',
     navLocations: 'Contact',
     navContact: 'Contact Sales',
+    heroKicker: 'Cikarang Plant · ISO 9001:2015 & SNI 8753:2020 · 60M pcs/yr',
     heroH1: 'Flatware, perfected.',
     heroBold: 'PT Daelim Indonesia manufactures stainless steel flatware at global scale through automation, robotics, and certified quality control.',
     heroSub: 'From our Jababeka plant in Cikarang, 51 automated and robotic lines work alongside 72 precision stations, delivering 60 million pieces of annual capacity for tableware brands, retail chains, and 5-star hotels across the USA, Europe, and Asia.',
-    heroBtn1: 'View Flatware Catalog',
+    heroBtn1: 'View Flatware Catalog →',
     heroBtn3: 'Contact Sales',
-    marqueeCaption: 'Global & Indonesian Partners',
+    marqueeCaption: 'Trusted by 57 Global & Indonesian Hospitality, Retail, and OEM Partners',
     bellaBrandNote: 'Official Flatware Brand · SNI 8753:2020',
     catalogHeading: 'Flatware Collections',
     catalogSub: '35 stainless steel cutlery patterns under our proprietary bella cuisine brand — manufactured at our Cikarang plant across 5-Star, 4-Star, and 3-Star hospitality tiers.',
-    viewCatalogBtn: 'View All 35 Flatware Models',
+    viewCatalogBtn: 'View All 35 Models',
     tier5Title: '5-Star Fine Dining',
-    tier5Desc: 'Heavy-gauge SUS 304 (18/10) patterns including Batavia, Bolton, Cassiopeia, Claire, and Karina for luxury hotels and resorts.',
+    tier5Desc: 'Heavy-gauge patterns including Batavia, Bolton, Cassiopeia, Claire, and Karina engineered for luxury hotels and resorts.',
     tier4Title: '4-Star Hospitality',
     tier4Desc: 'Balanced ergonomics and mirror luster across Beatrix, Camille, Celeste, Eira, Sienna, and Zoya for daily upscale service.',
     tier3Title: '3-Star Commercial',
@@ -56,6 +59,10 @@ const I18N = {
     certInspectBtn: 'Inspect 8 certified SNI 8753:2020 items',
     partnersHeading: 'Global and Indonesian partners we’ve worked with',
     heritageHeading: 'Manufacturing heritage since 1970',
+    prismTitle: 'Move forward with confidence.',
+    prismSub: 'Partner directly with our Cikarang plant for 5-Star hospitality rollouts, private-label OEM manufacturing, and SNI 8753:2020 certified retail flatware.',
+    prismBtn: 'Contact us',
+    prismWa: 'WhatsApp Sales',
     insightsHeading: 'Manufacturing Insights & Buyer Guides',
     insightsSub: 'Technical references from our Cikarang plant covering stainless steel grades (SUS 304, 430, 420), SNI 8753:2020 compliance, PVD coating, and factory-direct flatware procurement.',
     insightsAllBtn: 'View All Insights',
@@ -68,7 +75,14 @@ const I18N = {
     ins3Meta: 'Hospitality & PVD Coating',
     ins3Title: '5-Star Hotel Flatware & PVD Coating',
     ins3Desc: 'Comparing 5-Star, 4-Star, and 3-Star bella cuisine collections alongside 330K pcs/month PVD Gold, Rose Gold, Black, and Champagne lines.',
-    insRead: 'Read guide →',
+    ins4Meta: 'bella cuisine · Official Catalog',
+    ins4Title: 'Explore All 35 Certified Flatware Patterns',
+    ins4Desc: 'Filter 19 5-Star, 10 4-Star, and 6 3-Star stainless steel cutlery sets manufactured directly in Cikarang.',
+    ins4Link: 'Open catalog ›',
+    insRead: 'Read guide ›',
+    labEyebrow: 'Daelim Surface & PVD Engineering',
+    labLead: 'Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.',
+    labBtn: 'Inspect full specifications',
     facHeading: 'Direct from our Cikarang plant to your table',
     facSub: 'Speak directly with our sales and production teams for private-label manufacturing, hospitality rollouts, custom molds, or factory visits.',
     facCta1: 'Contact Sales',
@@ -80,16 +94,17 @@ const I18N = {
     navCareers: 'Karier',
     navLocations: 'Kontak',
     navContact: 'Hubungi Sales',
+    heroKicker: 'Plant Cikarang · ISO 9001:2015 & SNI 8753:2020 · 60 Juta pcs/thn',
     heroH1: 'Flatware, sempurna.',
     heroBold: 'PT Daelim Indonesia memproduksi flatware baja tahan karat berskala global melalui otomasi, robotik, dan kendali mutu tersertifikasi.',
     heroSub: 'Dari pabrik Jababeka Cikarang, 51 lini otomatis dan robotik beroperasi bersama 72 stasiun presisi, menghadirkan kapasitas 60 juta pcs per tahun bagi merek tableware, jaringan retail, dan hotel bintang 5 di USA, Eropa, dan Asia.',
-    heroBtn1: 'Lihat Katalog Flatware',
+    heroBtn1: 'Lihat Katalog Flatware →',
     heroBtn3: 'Hubungi Sales',
-    marqueeCaption: 'Mitra Global & Indonesia',
+    marqueeCaption: 'Dipercaya 57 Mitra Hospitality, Retail, dan OEM Global & Indonesia',
     bellaBrandNote: 'Merek Flatware Resmi · SNI 8753:2020',
     catalogHeading: 'Koleksi Flatware',
     catalogSub: '35 pola sendok, garpu, dan pisau stainless steel merek bella cuisine produksi pabrik Cikarang kami — tersedia dalam kategori 5 Stars, 4 Stars, dan 3 Stars.',
-    viewCatalogBtn: 'Lihat Semua 35 Model Flatware',
+    viewCatalogBtn: 'Lihat Semua 35 Model',
     tier5Title: '5 Stars — Fine Dining',
     tier5Desc: 'Pola SUS 304 (18/10) seperti Batavia, Bolton, Cassiopeia, Claire, dan Karina untuk hotel bintang 5 dan resor mewah.',
     tier4Title: '4 Stars — Hospitality',
@@ -116,6 +131,10 @@ const I18N = {
     certInspectBtn: 'Lihat 8 item resmi bersertifikat SNI 8753:2020',
     partnersHeading: 'Mitra global dan Indonesia yang bekerja sama dengan kami',
     heritageHeading: 'Perjalanan manufaktur sejak 1970',
+    prismTitle: 'Melangkah maju dengan kepastian.',
+    prismSub: 'Bermitra langsung dengan pabrik Cikarang kami untuk pengadaan hotel bintang 5, manufaktur OEM, serta koleksi retail bersertifikat SNI 8753:2020.',
+    prismBtn: 'Hubungi kami',
+    prismWa: 'WhatsApp Sales',
     insightsHeading: 'Insights & Panduan Teknis Pabrik',
     insightsSub: 'Referensi resmi dari pabrik Cikarang seputar material stainless (SUS 304, 430, 420), standar SNI 8753:2020, PVD coating, dan pengadaan sendok langsung pabrik.',
     insightsAllBtn: 'Lihat Semua Artikel',
@@ -128,7 +147,14 @@ const I18N = {
     ins3Meta: 'Hospitality & PVD Coating',
     ins3Title: 'Panduan Sendok Hotel Bintang 5 & PVD',
     ins3Desc: 'Perbandingan seri bella cuisine 5 Stars, 4 Stars, dan 3 Stars serta kapasitas PVD Gold, Rose Gold, Black & Champagne 330K pcs/bulan.',
-    insRead: 'Baca selengkapnya →',
+    ins4Meta: 'bella cuisine · Katalog Resmi',
+    ins4Title: 'Jelajahi 35 Pola Flatware Tersertifikasi',
+    ins4Desc: 'Saring 19 model 5 Stars, 10 model 4 Stars, dan 6 model 3 Stars yang diproduksi langsung di pabrik Cikarang.',
+    ins4Link: 'Buka katalog ›',
+    insRead: 'Baca panduan ›',
+    labEyebrow: 'Rekayasa Permukaan & PVD Daelim',
+    labLead: 'Pemolesan robotik presisi dan chamber vakum PVD untuk kilau cermin, konsistensi warna molekuler, dan ketahanan mesin pencuci piring komersial di setiap batch.',
+    labBtn: 'Lihat spesifikasi lengkap',
     facHeading: 'Langsung dari pabrik Cikarang ke meja Anda',
     facSub: 'Terhubung langsung dengan tim sales dan produksi kami untuk kebutuhan manufaktur OEM, pengadaan hotel, cetakan khusus, maupun kunjungan pabrik.',
     facCta1: 'Hubungi Sales',
@@ -234,7 +260,7 @@ function renderSectors() {
 
   nav.innerHTML = SECTOR_TABS.map(
     (t) => `
-      <button type="button" class="vtab-btn ${t.id === current.id ? 'is-active' : ''}" role="tab" aria-selected="${t.id === current.id}" data-sector-id="${t.id}">
+      <button type="button" class="rw-tab-btn ${t.id === current.id ? 'is-active' : ''}" role="tab" aria-selected="${t.id === current.id}" data-sector-id="${t.id}">
         ${t.label}
       </button>
     `
@@ -405,19 +431,25 @@ function openModal(type, prefill = '') {
     title.textContent = 'ISO 9001:2015 & SNI 8753:2020 Compliance';
     body.innerHTML = `
       <div class="modal-grid-2">
-        <div class="modal-card">
-          <h4>ISO 9001:2015 (Quality Management System)</h4>
-          <p><strong>Certificate No.:</strong> SIS111061Q021 (IAF Code 17)<br/>
-          <strong>Accreditation:</strong> SIS Certifications (IAS &amp; IAF)<br/>
-          <strong>Scope:</strong> Manufacture of Cutlery Products, such as Knives, Spoons, and Forks from Stainless Steel<br/>
-          <strong>Validity:</strong> 05 June 2024 – 04 June 2027</p>
+        <div class="modal-card" style="display:grid;grid-template-columns:68px 1fr;gap:16px;align-items:start;">
+          <img src="/assets/cert-iso-9001.svg" alt="ISO 9001:2015 Certified" style="width:68px;height:auto;" />
+          <div>
+            <h4>ISO 9001:2015 (Quality Management)</h4>
+            <p><strong>Certificate No.:</strong> SIS111061Q021 (IAF Code 17)<br/>
+            <strong>Accreditation:</strong> SIS Certifications (IAS &amp; IAF)<br/>
+            <strong>Scope:</strong> Manufacture of Cutlery Products (Knives, Spoons, Forks)<br/>
+            <strong>Validity:</strong> 05 June 2024 – 04 June 2027</p>
+          </div>
         </div>
-        <div class="modal-card">
-          <h4>SNI 8753:2020 — Certificate of Conformity</h4>
-          <p><strong>Registration No.:</strong> PRO-6226040028 (KAN LSPr-054-IDN)<br/>
-          <strong>Issuer:</strong> PT IAPMO Group Indonesia<br/>
-          <strong>Brand:</strong> bella cuisine · API/NIB: 8120011052187<br/>
-          <strong>Validity:</strong> 02 April 2026 – 01 April 2031</p>
+        <div class="modal-card" style="display:grid;grid-template-columns:68px 1fr;gap:16px;align-items:start;">
+          <img src="/assets/cert-sni-8753.svg" alt="SNI 8753:2020 Certified" style="width:68px;height:auto;" />
+          <div>
+            <h4>SNI 8753:2020 — Conformity</h4>
+            <p><strong>Registration No.:</strong> PRO-6226040028 (KAN LSPr-054-IDN)<br/>
+            <strong>Issuer:</strong> PT IAPMO Group Indonesia<br/>
+            <strong>Brand:</strong> bella cuisine · API/NIB: 8120011052187<br/>
+            <strong>Validity:</strong> 02 April 2026 – 01 April 2031</p>
+          </div>
         </div>
       </div>
       <h4>Appendix 1 of 1 — Certified Products (SNI 8753:2020)</h4>
@@ -436,34 +468,17 @@ function openModal(type, prefill = '') {
         : 'Hello PT Daelim Indonesia Sales, I would like to inquire about stainless steel flatware.'
     );
     body.innerHTML = `
-      <p style="margin-top:0;color:#525e70;">Jl. Jababeka Raya No.6, Cikarang Utara, Bekasi 17530 · WhatsApp: <strong><a href="${COMPANY.whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:#0a51bf;">${COMPANY.whatsappDisplay}</a></strong> · Email: <strong><a href="mailto:${COMPANY.email}" style="color:#0a51bf;">${COMPANY.email}</a></strong></p>
+      <p style="margin-top:0;color:#6b7280;font-size:14px;">WhatsApp: <strong><a href="${COMPANY.whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:#0a51bf;">${COMPANY.whatsappDisplay}</a></strong> · Email: <strong><a href="mailto:${COMPANY.email}" style="color:#0a51bf;">${COMPANY.email}</a></strong></p>
       <form class="modal-form" id="modalRfqForm">
         <div class="modal-grid-2" style="margin-bottom:0;">
-          <div><label for="mName">Full Name &amp; Role</label><input id="mName" name="name" autocomplete="name" required placeholder="e.g. Procurement Director" /></div>
-          <div><label for="mComp">Company &amp; Country</label><input id="mComp" name="company" autocomplete="organization" required placeholder="e.g. Hospitality Group (USA / EU / ID)" /></div>
+          <div><label for="mName">Full Name</label><input id="mName" name="name" autocomplete="name" required placeholder="e.g. Budi Santoso" /></div>
+          <div><label for="mComp">Company</label><input id="mComp" name="company" autocomplete="organization" required placeholder="e.g. Hotel / Distributor / Brand" /></div>
         </div>
-        <div class="modal-grid-2" style="margin-bottom:0;">
-          <div>
-            <label for="mGrade">Stainless Grade</label>
-            <select id="mGrade" name="grade">
-              <option>SUS 304 (18/10) — Bj TK D 304</option>
-              <option>SUS 430 (18/0) — Bj TK D 430</option>
-              <option>SUS 420 (Knife) — Bj TK D 420</option>
-            </select>
-          </div>
-          <div>
-            <label for="mFinish">Finish / Coating</label>
-            <select id="mFinish" name="finish">
-              <option>Mirror / Brushed / Antique / Sand Blasted</option>
-              <option>PVD Coating (Gold / Rose Gold / Black / Champagne)</option>
-              <option>Powder Coating + PVD Combo</option>
-            </select>
-          </div>
-        </div>
-        <div><label for="mNotes">Volume &amp; Specification Notes</label><textarea id="mNotes" name="notes" rows="3" placeholder="Estimated order volume (pcs), star tier (5★ / 4★ / 3★), stamped or hot forged knife, custom molds...">${prefill}</textarea></div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <div><label for="mContact">Email or WhatsApp</label><input id="mContact" name="contact" autocomplete="email" required placeholder="name@company.com or +62 812-xxxx-xxxx" /></div>
+        <div><label for="mNotes">Inquiry Details</label><textarea id="mNotes" name="notes" rows="3" required placeholder="Product tier (5★ / 4★ / 3★), material (SUS 304 / 430), PVD finish, or estimated volume...">${prefill}</textarea></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button type="submit" class="btn"><span>Send Sales Inquiry</span></button>
-          <a href="${COMPANY.whatsappUrl}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark"><span>Chat via WhatsApp</span></a>
+          <a href="${COMPANY.whatsappUrl}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>Chat via WhatsApp</span></a>
         </div>
         <div id="modalFeedback" class="modal-feedback" hidden></div>
       </form>
@@ -472,9 +487,20 @@ function openModal(type, prefill = '') {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
+      const name = fd.get('name');
+      const company = fd.get('company');
+      const contact = fd.get('contact');
+      const notes = fd.get('notes');
+      const subject = encodeURIComponent(`[Sales Inquiry] ${company} — ${name}`);
+      const mailBody = encodeURIComponent(
+        `Name: ${name}\nCompany: ${company}\nContact: ${contact}\n\nInquiry Details:\n${notes}\n`
+      );
+      const mailtoUrl = `mailto:${COMPANY.email}?subject=${subject}&body=${mailBody}`;
+      window.location.href = mailtoUrl;
+
       const fb = document.getElementById('modalFeedback');
       fb.hidden = false;
-      fb.textContent = `Inquiry received — Thank you, ${fd.get('name')} (${fd.get('company')}). Our sales team (${COMPANY.email}) will respond shortly.`;
+      fb.innerHTML = `Email draft prepared for <strong>${COMPANY.email}</strong>. If your email app did not open, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">click here to send</a> or chat via WhatsApp.`;
       form.reset();
     });
   }
@@ -503,9 +529,13 @@ function applyLang(lang) {
 
 function initEvents() {
   const header = document.getElementById('siteHeader');
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('is-fixed', window.scrollY > 120);
-  }, { passive: true });
+  if (header && header.classList.contains('is-home-hero')) {
+    const syncHomeHeader = () => {
+      header.classList.toggle('is-fixed', window.scrollY > 80);
+    };
+    syncHomeHeader();
+    window.addEventListener('scroll', syncHomeHeader, { passive: true });
+  }
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
@@ -597,6 +627,7 @@ function initEvents() {
 setHeroSlide(0);
 startHeroAutoplay();
 renderMarquee();
+initFlatwareStudio();
 renderFinishesShowcase();
 renderSectors();
 renderDotMap();

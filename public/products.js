@@ -1,5 +1,5 @@
-import { COMPANY, SURFACE_FINISHES, PVD_COLORS } from './data.js?v=202714';
-import { DAELIM_CATALOG } from './catalog-data.js?v=202714';
+import { COMPANY, SURFACE_FINISHES, PVD_COLORS } from './data.js?v=202720';
+import { DAELIM_CATALOG } from './catalog-data.js?v=202720';
 
 const TIER_ORDER = ['5stars', '4stars', '3stars'];
 
@@ -99,19 +99,20 @@ function renderGrid() {
   let items = [];
   let label = '';
 
+  const unit = (n) => (n === 1 ? 'model' : 'models');
   if (query.trim()) {
     const q = query.trim().toLowerCase();
     items = getAllItems().filter(
       (it) => it.name.toLowerCase().includes(q) || it.categoryLabel.toLowerCase().includes(q)
     );
-    label = `Search results for "${query.trim()}" (${items.length} models)`;
+    label = `Search results for "${query.trim()}" (${items.length} ${unit(items.length)})`;
   } else if (activeTier === 'all') {
     items = getAllItems();
-    label = `${I18N[currentLang].allLabel} — 5 Stars, 4 Stars & 3 Stars (${items.length} models)`;
+    label = `${I18N[currentLang].allLabel} — 5 Stars, 4 Stars & 3 Stars (${items.length} ${unit(items.length)})`;
   } else {
     const cat = DAELIM_CATALOG[activeTier];
     items = cat ? cat.items : [];
-    label = `${cat.label} Flatware (${items.length} models)`;
+    label = `${cat.label} Flatware (${items.length} ${unit(items.length)})`;
   }
 
   document.getElementById('catalogCountLabel').textContent = label;
@@ -221,34 +222,17 @@ function openModal(type, prefill = '') {
         : 'Hello PT Daelim Indonesia Sales, I would like to request a flatware quotation.'
     );
     body.innerHTML = `
-      <p style="margin-top:0;color:#525e70;">Jl. Jababeka Raya No.6, Cikarang Utara, Bekasi 17530 · WhatsApp: <strong><a href="${COMPANY.whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:#0a51bf;">${COMPANY.whatsappDisplay}</a></strong> · Email: <strong><a href="mailto:${COMPANY.email}" style="color:#0a51bf;">${COMPANY.email}</a></strong></p>
+      <p style="margin-top:0;color:#6b7280;font-size:14px;">WhatsApp: <strong><a href="${COMPANY.whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:#0a51bf;">${COMPANY.whatsappDisplay}</a></strong> · Email: <strong><a href="mailto:${COMPANY.email}" style="color:#0a51bf;">${COMPANY.email}</a></strong></p>
       <form class="modal-form" id="modalRfqForm">
         <div class="modal-grid-2" style="margin-bottom:0;">
-          <div><label for="mName">Full Name &amp; Role</label><input id="mName" name="name" autocomplete="name" required placeholder="e.g. Procurement Director" /></div>
-          <div><label for="mComp">Company &amp; Country</label><input id="mComp" name="company" autocomplete="organization" required placeholder="e.g. Hospitality Group (USA / EU / ID)" /></div>
+          <div><label for="mName">Full Name</label><input id="mName" name="name" autocomplete="name" required placeholder="e.g. Budi Santoso" /></div>
+          <div><label for="mComp">Company</label><input id="mComp" name="company" autocomplete="organization" required placeholder="e.g. Hotel / Distributor / Brand" /></div>
         </div>
-        <div class="modal-grid-2" style="margin-bottom:0;">
-          <div>
-            <label for="mGrade">Stainless Grade</label>
-            <select id="mGrade" name="grade">
-              <option>SUS 304 (18/10) — Bj TK D 304</option>
-              <option>SUS 430 (18/0) — Bj TK D 430</option>
-              <option>SUS 420 (Knife) — Bj TK D 420</option>
-            </select>
-          </div>
-          <div>
-            <label for="mFinish">Finish / Coating</label>
-            <select id="mFinish" name="finish">
-              <option>Mirror / Brushed / Antique / Sand Blasted</option>
-              <option>PVD Coating (Gold / Rose Gold / Black / Champagne)</option>
-              <option>Powder Coating + PVD Combo</option>
-            </select>
-          </div>
-        </div>
-        <div><label for="mNotes">Volume &amp; Specification Notes</label><textarea id="mNotes" name="notes" rows="3" placeholder="Estimated order volume (pcs), star tier, stamped or hot forged knife, custom molds...">${prefill}</textarea></div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <div><label for="mContact">Email or WhatsApp</label><input id="mContact" name="contact" autocomplete="email" required placeholder="name@company.com or +62 812-xxxx-xxxx" /></div>
+        <div><label for="mNotes">Inquiry Details</label><textarea id="mNotes" name="notes" rows="3" required placeholder="Pattern name, stainless grade (SUS 304 / 430), PVD finish, or estimated volume...">${prefill}</textarea></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <button type="submit" class="btn"><span>Send Sales Inquiry</span></button>
-          <a href="${COMPANY.whatsappUrl}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark"><span>Chat via WhatsApp</span></a>
+          <a href="${COMPANY.whatsappUrl}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>Chat via WhatsApp</span></a>
         </div>
         <div id="modalFeedback" class="modal-feedback" hidden></div>
       </form>
@@ -257,9 +241,20 @@ function openModal(type, prefill = '') {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
+      const name = fd.get('name');
+      const company = fd.get('company');
+      const contact = fd.get('contact');
+      const notes = fd.get('notes');
+      const subject = encodeURIComponent(`[Sales Inquiry] ${company} — ${name}`);
+      const mailBody = encodeURIComponent(
+        `Name: ${name}\nCompany: ${company}\nContact: ${contact}\n\nInquiry Details:\n${notes}\n`
+      );
+      const mailtoUrl = `mailto:${COMPANY.email}?subject=${subject}&body=${mailBody}`;
+      window.location.href = mailtoUrl;
+
       const fb = document.getElementById('modalFeedback');
       fb.hidden = false;
-      fb.textContent = `Inquiry received — Thank you, ${fd.get('name')} (${fd.get('company')}). Our sales team (${COMPANY.email}) will respond shortly.`;
+      fb.innerHTML = `Email draft prepared for <strong>${COMPANY.email}</strong>. If your email app did not open, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">click here to send</a> or chat via WhatsApp.`;
       form.reset();
     });
   }

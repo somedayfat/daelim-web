@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" width="216" height="216" role="img" aria-label="SNI 8753:2020 Certified — KAN PT IAPMO Group Indonesia — bella cuisine">
+  <defs>
+    <path id="sniTopArc" d="M 38,108 A 70,70 0 1,1 178,108"/>
+    <path id="sniBottomArc" d="M 183,108 A 75,75 0 0,1 33,108"/>
+    <linearGradient id="sniGoldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B99C6B"/>
+      <stop offset="50%" stop-color="#9E8152"/>
+      <stop offset="100%" stop-color="#C6AC7E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer White Circular Disk & Gold Seal Ring -->
+  <circle cx="108" cy="108" r="98" fill="#FFFFFF" stroke="url(#sniGoldStroke)" stroke-width="4"/>
+  <circle cx="108" cy="108" r="56" fill="#FAF8F4" stroke="url(#sniGoldStroke)" stroke-width="2"/>
+
+  <!-- Curved Top & Bottom Seal Typography -->
+  <text fill="#111318" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.11em">
+    <textPath href="#sniTopArc" startOffset="50%" text-anchor="middle">SNI 8753:2020 CERTIFIED</textPath>
+  </text>
+
+  <text fill="#111318" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.14em">
+    <textPath href="#sniBottomArc" startOffset="50%" text-anchor="middle">KAN · PT IAPMO GROUP</textPath>
+  </text>
+
+  <!-- Subtle Side Dots (Inspired by Circular Seal) -->
+  <g fill="#B39869">
+    <circle cx="31" cy="96" r="2.2"/>
+    <circle cx="29" cy="108" r="2.2"/>
+    <circle cx="31" cy="120" r="2.2"/>
+    <circle cx="185" cy="96" r="2.2"/>
+    <circle cx="187" cy="108" r="2.2"/>
+    <circle cx="185" cy="120" r="2.2"/>
+  </g>
+
+  <!-- Fine Architectural Concentric Arcs Inside Medallion -->
+  <g fill="none" stroke="#C5AE84" stroke-width="1.4" opacity="0.72">
+    <circle cx="108" cy="108" r="46" stroke-dasharray="3 4"/>
+    <path d="M68 88 Q108 72 148 88"/>
+    <path d="M68 128 Q108 144 148 128"/>
+  </g>
+
+  <!-- Center SNI Mark + bella cuisine -->
+  <text x="108" y="106" text-anchor="middle" fill="#0E115E" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="0.06em">SNI</text>
+  <text x="108" y="123" text-anchor="middle" fill="#8C7146" font-family="Plus Jakarta Sans, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.12em">BELLA CUISINE</text>
+  <text x="108" y="136" text-anchor="middle" fill="#6B7280" font-family="Plus Jakarta Sans, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.08em">FOOD GRADE</text>
+</svg>
