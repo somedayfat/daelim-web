@@ -1,5 +1,5 @@
-import { COMPANY, SURFACE_FINISHES, PVD_COLORS } from './data.js?v=202720';
-import { DAELIM_CATALOG } from './catalog-data.js?v=202720';
+import { COMPANY, SURFACE_FINISHES, PVD_COLORS } from './data.js?v=202721';
+import { DAELIM_CATALOG } from './catalog-data.js?v=202721';
 
 const TIER_ORDER = ['5stars', '4stars', '3stars'];
 

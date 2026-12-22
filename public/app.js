@@ -6,13 +6,11 @@ import {
   SURFACE_FINISHES,
   PVD_COLORS,
   SNI_PRODUCTS,
-} from './data.js?v=202720';
+} from './data.js?v=202721';
 
 import {
   PARTNER_LOGOS,
-} from './catalog-data.js?v=202720';
-
-import { initFlatwareStudio } from './flatware-studio.js?v=202720';
+} from './catalog-data.js?v=202721';
 
 const I18N = {
   en: {
@@ -80,9 +78,6 @@ const I18N = {
     ins4Desc: 'Filter 19 5-Star, 10 4-Star, and 6 3-Star stainless steel cutlery sets manufactured directly in Cikarang.',
     ins4Link: 'Open catalog ›',
     insRead: 'Read guide ›',
-    labEyebrow: 'Daelim Surface & PVD Engineering',
-    labLead: 'Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.',
-    labBtn: 'Inspect full specifications',
     facHeading: 'Direct from our Cikarang plant to your table',
     facSub: 'Speak directly with our sales and production teams for private-label manufacturing, hospitality rollouts, custom molds, or factory visits.',
     facCta1: 'Contact Sales',
@@ -152,9 +147,6 @@ const I18N = {
     ins4Desc: 'Saring 19 model 5 Stars, 10 model 4 Stars, dan 6 model 3 Stars yang diproduksi langsung di pabrik Cikarang.',
     ins4Link: 'Buka katalog ›',
     insRead: 'Baca panduan ›',
-    labEyebrow: 'Rekayasa Permukaan & PVD Daelim',
-    labLead: 'Pemolesan robotik presisi dan chamber vakum PVD untuk kilau cermin, konsistensi warna molekuler, dan ketahanan mesin pencuci piring komersial di setiap batch.',
-    labBtn: 'Lihat spesifikasi lengkap',
     facHeading: 'Langsung dari pabrik Cikarang ke meja Anda',
     facSub: 'Terhubung langsung dengan tim sales dan produksi kami untuk kebutuhan manufaktur OEM, pengadaan hotel, cetakan khusus, maupun kunjungan pabrik.',
     facCta1: 'Hubungi Sales',
@@ -627,7 +619,6 @@ function initEvents() {
 setHeroSlide(0);
 startHeroAutoplay();
 renderMarquee();
-initFlatwareStudio();
 renderFinishesShowcase();
 renderSectors();
 renderDotMap();

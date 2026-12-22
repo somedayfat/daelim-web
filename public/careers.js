@@ -1,4 +1,4 @@
-import { COMPANY } from './data.js?v=202720';
+import { COMPANY } from './data.js?v=202721';
 
 const I18N = {
   en: {
@@ -16,6 +16,7 @@ const I18N = {
     emptyTitle: 'There are currently no open positions available.',
     emptyBody: 'All positions at PT Daelim Indonesia (Cikarang Plant) are currently filled.',
     emptyBody2: 'If you would like to be considered for future opportunities, leave your details alongside and our HR team will contact you when a matching role opens.',
+    locKicker: 'Work Location — Cikarang Manufacturing Plant',
     formTitle: 'Join our Talent Pool',
     formSub: 'Leave your contact details and CV link so our HR team can reach out when a suitable role becomes available.',
     lblName: 'Full Name',
@@ -23,7 +24,7 @@ const I18N = {
     lblPhone: 'WhatsApp',
     lblRole: 'Position / Field of Interest',
     rolePh: 'e.g. Production, QA/QC, Engineering, Admin, Sales...',
-    lblLink: 'CV / LinkedIn Link',
+    lblLink: 'CV / LinkedIn Link (Optional)',
     submitBtn: 'Submit to Talent Pool',
     prismTitle: 'Built on engineering precision since 1991.',
     prismSub: 'Explore our 35 bella cuisine flatware collections or learn more about our 123-machine automated plant in Cikarang.',
@@ -45,6 +46,7 @@ const I18N = {
     emptyTitle: 'Saat ini belum ada posisi lowongan yang dibuka.',
     emptyBody: 'Seluruh posisi di PT Daelim Indonesia (Plant Cikarang) saat ini telah terisi.',
     emptyBody2: 'Jika Anda ingin dipertimbangkan untuk peluang mendatang, tinggalkan data Anda di samping dan tim HR kami akan menghubungi saat posisi yang sesuai tersedia.',
+    locKicker: 'Lokasi Kerja — Pabrik Manufaktur Cikarang',
     formTitle: 'Daftar ke Talent Pool',
     formSub: 'Tinggalkan kontak dan tautan CV Anda agar tim HR kami dapat menghubungi saat ada posisi yang sesuai.',
     lblName: 'Nama Lengkap',
@@ -52,7 +54,7 @@ const I18N = {
     lblPhone: 'WhatsApp',
     lblRole: 'Posisi / Bidang yang Diminati',
     rolePh: 'mis. Produksi, QA/QC, Teknik, Admin, Sales...',
-    lblLink: 'Tautan CV / LinkedIn',
+    lblLink: 'Tautan CV / LinkedIn (Opsional)',
     submitBtn: 'Kirim ke Talent Pool',
     prismTitle: 'Dibangun di atas presisi rekayasa sejak 1991.',
     prismSub: 'Jelajahi 35 koleksi flatware bella cuisine atau pelajari lebih lanjut pabrik otomasi 123 mesin kami di Cikarang.',
@@ -90,7 +92,7 @@ form.addEventListener('submit', (e) => {
   const email = fd.get('email');
   const phone = fd.get('phone');
   const role = fd.get('role');
-  const cvLink = fd.get('cvLink');
+  const cvLink = (fd.get('cvLink') || '').toString().trim() || '—';
 
   const subject = encodeURIComponent(`[Talent Pool] ${name} — ${role}`);
   const body = encodeURIComponent(
