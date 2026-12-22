@@ -51,12 +51,12 @@ export const SECTOR_TABS = [
     title: 'Turnkey flatware manufacturing from Cikarang.',
     desc: 'Producing for European, American, and Asian tableware houses including Villeroy & Boch, Fortessa, Amefa, Picard & Wielpütz, Steelite, Oneida, and Crate&Barrel. Full in-house control from 1.5–3.0 mm coil blanking through OEM back-stamping and final polishing.',
     bullets: [
-      '4,028,000 S/F and 972,000 Knives monthly capacity with ~79% headroom available',
+      '4,028,000 S/F and 972,000 Knives monthly capacity at our Cikarang plant',
       'Automated Blanking (37–39 cycles/min) and 8 Robotic Surface Buffing units',
       'Custom tooling for proprietary patterns and private-label back-stamping',
     ],
-    ctaLabel: 'Contact Sales',
-    ctaAction: 'modal:rfq',
+    ctaLabel: 'Explore Manufacturing Scale',
+    ctaAction: 'scroll:#capabilities',
     image: '/assets/images/plant-robotic-grinding.jpg',
   },
   {
@@ -83,8 +83,8 @@ export const SECTOR_TABS = [
       'Covers Spoons, Forks, Knives, Ladles, and Tongs across SUS 304, 430, and 420',
       'Two-tone Powder Coating and PVD options for retail product differentiation',
     ],
-    ctaLabel: 'Inspect SNI 8753 Scope',
-    ctaAction: 'modal:certifications',
+    ctaLabel: 'View Quality Certifications',
+    ctaAction: 'scroll:#certifications',
     image: '/assets/images/daelim-showroom-real.jpg',
   },
 ];

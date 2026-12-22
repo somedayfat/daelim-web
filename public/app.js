@@ -1,16 +1,16 @@
 import {
   COMPANY,
   HISTORY_TIMELINE,
-  OPERATING_MACHINES,
   SECTOR_TABS,
   SURFACE_FINISHES,
   PVD_COLORS,
-  SNI_PRODUCTS,
-} from './data.js?v=202721';
+} from './data.js?v=202727';
 
 import {
   PARTNER_LOGOS,
-} from './catalog-data.js?v=202721';
+} from './catalog-data.js?v=202727';
+
+import { initFlatwareStudio } from './flatware-studio.js?v=202727';
 
 const I18N = {
   en: {
@@ -22,8 +22,7 @@ const I18N = {
     navContact: 'Contact Sales',
     heroKicker: 'Cikarang Plant · ISO 9001:2015 & SNI 8753:2020 · 60M pcs/yr',
     heroH1: 'Flatware, perfected.',
-    heroBold: 'PT Daelim Indonesia manufactures stainless steel flatware at global scale through automation, robotics, and certified quality control.',
-    heroSub: 'From our Jababeka plant in Cikarang, 51 automated and robotic lines work alongside 72 precision stations, delivering 60 million pieces of annual capacity for tableware brands, retail chains, and 5-star hotels across the USA, Europe, and Asia.',
+    heroLead: 'Automated stainless steel flatware manufacturing from Cikarang — 60 million pieces of annual capacity for global brands and 5-star hotels.',
     heroBtn1: 'View Flatware Catalog →',
     heroBtn3: 'Contact Sales',
     marqueeCaption: 'Trusted by 57 Global & Indonesian Hospitality, Retail, and OEM Partners',
@@ -42,6 +41,9 @@ const I18N = {
     tierLink3: 'Browse 3-Star catalog →',
     finishesHeading: 'Surface finishing, PVD coating & powder coating',
     finishesSub: 'Four mechanical polishing standards paired with vacuum Physical Vapor Deposition (PVD) chambers producing 308,000–330,000 pieces per month and scratch-resistant powder coating.',
+    labEyebrow: 'Daelim Surface & PVD Engineering',
+    labLead: 'Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.',
+    labBtn: 'Explore Flatware Catalog',
     pvdTitle: 'PVD Color Collection',
     pvdDesc: 'Vacuum-deposited titanium finishes engineered for color consistency, scratch resistance, and daily commercial dishwashing across every production batch.',
     powderTitle: 'Powder Coating + PVD Combination',
@@ -51,10 +53,7 @@ const I18N = {
     storyTitle: 'Every table shapes the next.',
     storyBody: 'Established in Indonesia in 1991 with full flatware production relocated to Cikarang in 2007, PT Daelim Indonesia combines Korean engineering discipline with automated Indonesian manufacturing scale.',
     capHeading: '60 million pieces annual capacity, ready to scale',
-    capTableBtn: 'View complete 123-machine operating table',
-    capTableHide: 'Hide 123-machine operating table',
     certHeading: 'Quality assurance & certified compliance',
-    certInspectBtn: 'Inspect 8 certified SNI 8753:2020 items',
     partnersHeading: 'Global and Indonesian partners we’ve worked with',
     heritageHeading: 'Manufacturing heritage since 1970',
     prismTitle: 'Move forward with confidence.',
@@ -91,8 +90,7 @@ const I18N = {
     navContact: 'Hubungi Sales',
     heroKicker: 'Plant Cikarang · ISO 9001:2015 & SNI 8753:2020 · 60 Juta pcs/thn',
     heroH1: 'Flatware, sempurna.',
-    heroBold: 'PT Daelim Indonesia memproduksi flatware baja tahan karat berskala global melalui otomasi, robotik, dan kendali mutu tersertifikasi.',
-    heroSub: 'Dari pabrik Jababeka Cikarang, 51 lini otomatis dan robotik beroperasi bersama 72 stasiun presisi, menghadirkan kapasitas 60 juta pcs per tahun bagi merek tableware, jaringan retail, dan hotel bintang 5 di USA, Eropa, dan Asia.',
+    heroLead: 'Manufaktur flatware stainless steel berbasis otomasi dari Cikarang — kapasitas 60 juta pcs per tahun untuk merek global dan hotel bintang 5.',
     heroBtn1: 'Lihat Katalog Flatware →',
     heroBtn3: 'Hubungi Sales',
     marqueeCaption: 'Dipercaya 57 Mitra Hospitality, Retail, dan OEM Global & Indonesia',
@@ -111,6 +109,9 @@ const I18N = {
     tierLink3: 'Lihat katalog 3 Stars →',
     finishesHeading: 'Finishing permukaan, PVD coating & powder coating',
     finishesSub: 'Empat standar poles mekanis presisi dipadukan dengan chamber Physical Vapor Deposition (PVD) berkapasitas 308.000–330.000 pcs per bulan serta powder coating tahan gores.',
+    labEyebrow: 'Rekayasa Permukaan & PVD Daelim',
+    labLead: 'Pemolesan robotik presisi dan chamber vakum PVD untuk kilau cermin, konsistensi warna molekuler, dan ketahanan mesin pencuci piring komersial di setiap batch.',
+    labBtn: 'Lihat Katalog Flatware',
     pvdTitle: 'Koleksi Warna PVD',
     pvdDesc: 'Pelapisan vakum titanium yang dirancang untuk konsistensi warna, ketahanan gores, dan pencucian mesin pencuci piring komersial di setiap batch produksi.',
     powderTitle: 'Kombinasi Powder Coating + PVD',
@@ -120,10 +121,7 @@ const I18N = {
     storyTitle: 'Setiap meja membentuk standar berikutnya.',
     storyBody: 'Berdiri di Indonesia sejak 1991 dengan relokasi penuh produksi flatware ke Cikarang pada 2007, PT Daelim Indonesia memadukan disiplin rekayasa Korea dan skala otomasi Indonesia.',
     capHeading: 'Kapasitas 60 juta pcs per tahun, siap bertumbuh bersama Anda',
-    capTableBtn: 'Buka tabel lengkap 123 mesin operasional',
-    capTableHide: 'Tutup tabel 123 mesin operasional',
     certHeading: 'Kendali mutu & kepatuhan sertifikasi resmi',
-    certInspectBtn: 'Lihat 8 item resmi bersertifikat SNI 8753:2020',
     partnersHeading: 'Mitra global dan Indonesia yang bekerja sama dengan kami',
     heritageHeading: 'Perjalanan manufaktur sejak 1970',
     prismTitle: 'Melangkah maju dengan kepastian.',
@@ -159,7 +157,6 @@ let currentLang = 'en';
 let heroSlideIdx = 0;
 let heroTimer = null;
 let heroInView = true;
-let machineFilter = 'all';
 let activeSectorId = SECTOR_TABS[0].id;
 let activePartnerWall = 'global';
 
@@ -349,31 +346,7 @@ function renderDotMap() {
   svg.innerHTML = markup;
 }
 
-// 6. Operating Machines & Heritage Milestones
-function renderMachines() {
-  const rows = OPERATING_MACHINES.filter((m) => {
-    if (machineFilter === 'auto') return m.auto > 0;
-    if (machineFilter === 'manual') return m.manual > 0;
-    return true;
-  });
-
-  document.getElementById('machineTableBody').innerHTML = rows
-    .map(
-      (m) => `
-        <tr>
-          <td class="tabular">${String(m.no).padStart(2, '0')}</td>
-          <td><strong>${m.process}</strong></td>
-          <td class="num" style="color:${m.auto > 0 ? '#67D4E8' : 'inherit'}; font-weight:${m.auto > 0 ? '700' : '400'}">${m.auto}</td>
-          <td class="num">${m.manual}</td>
-          <td class="num"><strong>${m.total}</strong></td>
-          <td>${m.speed}</td>
-          <td style="color:rgba(255,255,255,0.75)">${m.remark}</td>
-        </tr>
-      `
-    )
-    .join('');
-}
-
+// 6. Heritage Milestones
 function renderMilestones() {
   document.getElementById('milestoneGrid').innerHTML = HISTORY_TIMELINE.map(
     (item) => `
@@ -386,73 +359,13 @@ function renderMilestones() {
   ).join('');
 }
 
-// 7. Modals (Finishes Spec, ISO & SNI Compliance, Sales Inquiry)
+// 7. Sales Inquiry Modal
 function openModal(type, prefill = '') {
   const backdrop = document.getElementById('modalBackdrop');
   const title = document.getElementById('modalTitle');
   const body = document.getElementById('modalBody');
 
-  if (type === 'finishes') {
-    title.textContent = 'Surface Finishes, PVD Coating & Powder Coating';
-    body.innerHTML = `
-      <p style="margin-top:0;color:#525e70;">PT Daelim Indonesia Cikarang Plant — PVD monthly capacity: <strong>308,000 – 330,000 pcs</strong>.</p>
-      <h4 style="margin:20px 0 12px;">Mechanical Surface Finishes</h4>
-      <div class="modal-grid-2">
-        ${SURFACE_FINISHES.map((f) => `<div class="modal-card"><h4>${f.name}</h4><p>${f.desc}</p></div>`).join('')}
-      </div>
-      <h4 style="margin:20px 0 12px;">PVD Color Collection</h4>
-      <div class="pvd-ledger" style="margin-bottom:22px;">
-        ${PVD_COLORS.map(
-          (p) => `
-            <div class="pvd-ledger-row">
-              <div class="pvd-ledger-head">
-                <strong>${p.name}</strong>
-                <span>${p.spec}</span>
-              </div>
-              <p>${p.desc}</p>
-            </div>
-          `
-        ).join('')}
-      </div>
-      <div class="modal-card" style="background:#f6f7f9;">
-        <h4>Powder Coating + PVD Combination</h4>
-        <p>Handle powder coating adds durable protection against scratches and wear. Combined with vacuum PVD coating, it enables two-tone hospitality and retail flatware built for daily commercial service.</p>
-      </div>
-    `;
-  } else if (type === 'certifications') {
-    title.textContent = 'ISO 9001:2015 & SNI 8753:2020 Compliance';
-    body.innerHTML = `
-      <div class="modal-grid-2">
-        <div class="modal-card" style="display:grid;grid-template-columns:68px 1fr;gap:16px;align-items:start;">
-          <img src="/assets/cert-iso-9001.svg" alt="ISO 9001:2015 Certified" style="width:68px;height:auto;" />
-          <div>
-            <h4>ISO 9001:2015 (Quality Management)</h4>
-            <p><strong>Certificate No.:</strong> SIS111061Q021 (IAF Code 17)<br/>
-            <strong>Accreditation:</strong> SIS Certifications (IAS &amp; IAF)<br/>
-            <strong>Scope:</strong> Manufacture of Cutlery Products (Knives, Spoons, Forks)<br/>
-            <strong>Validity:</strong> 05 June 2024 – 04 June 2027</p>
-          </div>
-        </div>
-        <div class="modal-card" style="display:grid;grid-template-columns:68px 1fr;gap:16px;align-items:start;">
-          <img src="/assets/cert-sni-8753.svg" alt="SNI 8753:2020 Certified" style="width:68px;height:auto;" />
-          <div>
-            <h4>SNI 8753:2020 — Conformity</h4>
-            <p><strong>Registration No.:</strong> PRO-6226040028 (KAN LSPr-054-IDN)<br/>
-            <strong>Issuer:</strong> PT IAPMO Group Indonesia<br/>
-            <strong>Brand:</strong> bella cuisine · API/NIB: 8120011052187<br/>
-            <strong>Validity:</strong> 02 April 2026 – 01 April 2031</p>
-          </div>
-        </div>
-      </div>
-      <h4>Appendix 1 of 1 — Certified Products (SNI 8753:2020)</h4>
-      <table class="modal-table">
-        <thead><tr><th>No</th><th>Brand</th><th>Material Grade</th><th>Product</th></tr></thead>
-        <tbody>
-          ${SNI_PRODUCTS.map((s) => `<tr><td>${s.no}</td><td><strong>${s.brand}</strong></td><td>${s.material}</td><td>${s.product}</td></tr>`).join('')}
-        </tbody>
-      </table>
-    `;
-  } else {
+  if (type === 'rfq') {
     title.textContent = 'Contact PT Daelim Indonesia Sales';
     const waText = encodeURIComponent(
       prefill
@@ -567,40 +480,6 @@ function initEvents() {
     }
   }
 
-  const drawer = document.getElementById('machineLedgerDrawer');
-  const toggleBtn2 = document.getElementById('toggleMachineLedgerBtn2');
-  const syncLedgerLabel = () => {
-    const span = toggleBtn2?.querySelector('span');
-    if (span) span.textContent = drawer.hidden ? I18N[currentLang].capTableBtn : I18N[currentLang].capTableHide;
-  };
-  const openLedger = (filter = null) => {
-    if (filter) {
-      machineFilter = filter;
-      document.querySelectorAll('[data-machine-filter]').forEach((p) => {
-        p.classList.toggle('is-active', p.dataset.machineFilter === machineFilter);
-      });
-      renderMachines();
-      drawer.hidden = false;
-    } else {
-      drawer.hidden = !drawer.hidden;
-    }
-    syncLedgerLabel();
-    if (!drawer.hidden) drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  };
-  if (toggleBtn2) toggleBtn2.addEventListener('click', () => openLedger());
-  document.querySelectorAll('[data-open-ledger]').forEach((a) => {
-    a.addEventListener('click', (e) => { e.preventDefault(); openLedger(a.dataset.openLedger); });
-  });
-  document.querySelectorAll('[data-machine-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      machineFilter = btn.dataset.machineFilter;
-      document.querySelectorAll('[data-machine-filter]').forEach((b) => {
-        b.classList.toggle('is-active', b.dataset.machineFilter === machineFilter);
-      });
-      renderMachines();
-    });
-  });
-
   document.querySelectorAll('[data-open-modal]').forEach((el) => {
     el.addEventListener('click', (e) => {
       if (el.tagName === 'A') e.preventDefault();
@@ -619,10 +498,10 @@ function initEvents() {
 setHeroSlide(0);
 startHeroAutoplay();
 renderMarquee();
+initFlatwareStudio();
 renderFinishesShowcase();
 renderSectors();
 renderDotMap();
-renderMachines();
 renderPartnerLogoWall();
 renderMilestones();
 initEvents();

@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=202721" />
+  <link rel="stylesheet" href="/styles.css?v=202727" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -184,16 +184,12 @@
         <h1 class="display-h1 hero-h1" data-i18n="heroH1">Flatware, perfected.</h1>
 
         <div class="hero-copy-col">
-          <p class="body-copy font-bold" data-i18n="heroBold">
-            PT Daelim Indonesia manufactures stainless steel flatware at global scale through automation, robotics, and certified quality control.
-          </p>
-          <p class="body-copy hero-desc" data-i18n="heroSub">
-            From our Jababeka plant in Cikarang, 51 automated and robotic lines work alongside 72 precision stations, delivering 60 million pieces of annual capacity for tableware brands, retail chains, and 5-star hotels across the USA, Europe, and Asia.
+          <p class="body-copy hero-desc" data-i18n="heroLead">
+            Automated stainless steel flatware manufacturing from Cikarang — 60 million pieces of annual capacity for global brands and 5-star hotels.
           </p>
 
           <div class="hero-btn-group">
             <a href="/products" class="btn btn-white"><span data-i18n="heroBtn1">View Flatware Catalog →</span></a>
-            <button type="button" class="btn btn-outline-on-dark" data-open-modal="rfq"><span data-i18n="heroBtn3">Contact Sales</span></button>
           </div>
         </div>
       </div>
@@ -304,6 +300,52 @@
           </p>
         </div>
 
+        <!-- Interactive Commercial-Style Spoon, Fork & Knife Motion Detailing Studio -->
+        <div id="flatwareStudio"></div>
+
+        <!-- Runway-Inspired Inset Dark Atmospheric Motion-Gradient Card (Surface & PVD Lab) -->
+        <div class="rw-motion-card">
+          <div class="rw-motion-bg" aria-hidden="true">
+            <div class="rw-motion-orb rw-motion-orb-1"></div>
+            <div class="rw-motion-orb rw-motion-orb-2"></div>
+            <div class="rw-motion-orb rw-motion-orb-3"></div>
+          </div>
+          <div class="rw-motion-grid">
+            <div>
+              <div class="rw-motion-eyebrow" data-i18n="labEyebrow">Daelim Surface &amp; PVD Engineering</div>
+              <p class="rw-motion-lead" data-i18n="labLead">
+                Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.
+              </p>
+              <a href="/products" class="btn btn-outline-on-dark btn-sm">
+                <span data-i18n="labBtn">Explore Flatware Catalog</span>
+              </a>
+            </div>
+
+            <div class="rw-motion-stack">
+              <div class="rw-motion-row is-static">
+                <div class="rw-motion-row-top">
+                  <strong>4 Mechanical Polishing Standards</strong>
+                </div>
+                <p>Mirror, Brushed, Antique, and Sand Blasted finishes calibrated across 8 robotic buffing &amp; 6 final polishing lines.</p>
+              </div>
+
+              <div class="rw-motion-row is-static">
+                <div class="rw-motion-row-top">
+                  <strong>Vacuum PVD Coating · 308K–330K pcs/mo</strong>
+                </div>
+                <p>Titanium-bonded PVD Gold, Rose Gold, Black, and Champagne finishes built for 5-star hotels and banquet service.</p>
+              </div>
+
+              <div class="rw-motion-row is-static">
+                <div class="rw-motion-row-top">
+                  <strong>Powder Coating + PVD Combination</strong>
+                </div>
+                <p>Scratch-resistant handle powder coating paired with vacuum PVD to create distinctive two-tone hospitality collections.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="finish-grid" id="finishGrid"></div>
 
         <div class="pvd-feature-box">
@@ -382,72 +424,34 @@
 
         <div class="ledger-list">
           <article class="ledger-row">
-            <a href="#machineLedgerDrawer" class="ledger-title" data-open-ledger="all">
-              Spoon &amp; Fork (S/F) Stamped and Automated Production — 4,028,000 pcs/month capacity (21.1% utilized) ↗
-            </a>
+            <div class="ledger-title">
+              Spoon &amp; Fork (S/F) Stamped and Automated Production — 4,028,000 pcs/month capacity
+            </div>
             <div class="ledger-date tabular">48,336,000 pcs / yr</div>
           </article>
           <article class="ledger-row">
-            <a href="#machineLedgerDrawer" class="ledger-title" data-open-ledger="manual">
-              Knife Stamped and Hot Forged Production — 972,000 pcs/month capacity (20.5% utilized) ↗
-            </a>
+            <div class="ledger-title">
+              Knife Stamped and Hot Forged Production — 972,000 pcs/month capacity
+            </div>
             <div class="ledger-date tabular">11,664,000 pcs / yr</div>
           </article>
           <article class="ledger-row">
-            <a href="#machineLedgerDrawer" class="ledger-title" data-open-ledger="auto">
-              Automated Blanking (37–39 cycles/min), Robotic Buffing (8 units), Coining (24 cycles/min) &amp; Final Polishing ↗
-            </a>
+            <div class="ledger-title">
+              Automated Blanking (37–39 cycles/min), Robotic Buffing (8 units), Coining (24 cycles/min) &amp; Final Polishing
+            </div>
             <div class="ledger-date tabular">51 Auto / 72 Manual</div>
           </article>
           <article class="ledger-row">
-            <a href="#finishes" class="ledger-title" data-open-modal="finishes">
-              PVD Coating in Gold, Rose Gold, Black &amp; Champagne plus Two-Tone Powder Coating ↗
-            </a>
+            <div class="ledger-title">
+              PVD Coating in Gold, Rose Gold, Black &amp; Champagne plus Two-Tone Powder Coating
+            </div>
             <div class="ledger-date tabular">308K – 330K / mo</div>
           </article>
-        </div>
-
-        <div class="ledger-more">
-          <button type="button" class="arrow-link bold" id="toggleMachineLedgerBtn2">
-            <span data-i18n="capTableBtn">View complete 123-machine operating table</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-
-        <div class="machine-drawer" id="machineLedgerDrawer" hidden>
-          <div class="machine-drawer-head">
-            <h3 class="heading-5 text-white">Operating Machine Status — 14 Processes (123 Units Total)</h3>
-            <div class="filter-pills">
-              <button type="button" class="filter-pill is-active" data-machine-filter="all">All (14)</button>
-              <button type="button" class="filter-pill" data-machine-filter="auto">Automated / Robot (51)</button>
-              <button type="button" class="filter-pill" data-machine-filter="manual">Manual / Forged (72)</button>
-            </div>
-          </div>
-          <div class="table-scroll">
-            <table class="flatiron-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Process</th>
-                  <th class="num">Auto</th>
-                  <th class="num">Manual</th>
-                  <th class="num">Total</th>
-                  <th>Speed / Spec</th>
-                  <th>Remark</th>
-                </tr>
-              </thead>
-              <tbody id="machineTableBody"></tbody>
-            </table>
-          </div>
         </div>
 
         <div class="cert-band" id="certifications">
           <div class="cert-band-head">
             <h3 class="heading-2 text-white" data-i18n="certHeading">Quality assurance &amp; certified compliance</h3>
-            <button type="button" class="arrow-link" data-open-modal="certifications">
-              <span data-i18n="certInspectBtn">Inspect 8 certified SNI 8753:2020 items</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
           </div>
 
           <div class="cert-grid">
@@ -642,11 +646,6 @@
               </div>
             </div>
           </div>
-
-          <div class="facilities-actions">
-            <button type="button" class="btn" data-open-modal="rfq"><span data-i18n="facCta1">Contact Sales</span></button>
-            <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20inquire%20about%20flatware%20manufacturing." target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>WhatsApp Sales</span></a>
-          </div>
         </div>
       </div>
     </section>
@@ -662,12 +661,12 @@
           <p class="footer-tagline">Precision flatware manufacturing for the world’s finest tables.</p>
           <span class="footer-address">Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8), Wangunharja, Cikarang Utara, Bekasi 17530</span>
           <div class="footer-cert-seals" aria-label="Official Certifications">
-            <button type="button" class="footer-cert-seal-btn" data-open-modal="certifications" title="ISO 9001:2015 Certified — SIS111061Q021">
+            <a href="#certifications" class="footer-cert-seal-link" title="ISO 9001:2015 Certified — SIS111061Q021">
               <img src="/assets/cert-iso-9001.svg" alt="ISO 9001:2015 Certified" class="footer-cert-seal-img" width="180" height="216" loading="lazy" />
-            </button>
-            <button type="button" class="footer-cert-seal-btn" data-open-modal="certifications" title="SNI 8753:2020 Certified — PRO-6226040028">
+            </a>
+            <a href="#certifications" class="footer-cert-seal-link" title="SNI 8753:2020 Certified — PRO-6226040028">
               <img src="/assets/cert-sni-8753.svg" alt="SNI 8753:2020 Certified" class="footer-cert-seal-img" width="216" height="216" loading="lazy" />
-            </button>
+            </a>
           </div>
         </div>
 
@@ -685,8 +684,8 @@
         <div>
           <h3 class="footer-col-title">Company &amp; Resources</h3>
           <ul class="footer-link-list">
-            <li><a href="#capabilities" class="footer-link">60M Capacity &amp; 123 Machines</a></li>
-            <li><button type="button" class="footer-link-btn" data-open-modal="certifications">ISO 9001 &amp; SNI 8753 Compliance</button></li>
+            <li><a href="#capabilities" class="footer-link">Manufacturing Capabilities</a></li>
+            <li><a href="#certifications" class="footer-link">Quality &amp; Certifications</a></li>
             <li><a href="/insights" class="footer-link">Insights &amp; Buyer Guides</a></li>
             <li><a href="/careers" class="footer-link">Careers &amp; Talent Pool</a></li>
             <li><a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="footer-link">PT Daelim Dobidos Indonesia ↗</a></li>
@@ -745,7 +744,7 @@
     </div>
   </div>
 
-  <script src="/mobile-nav.js?v=202721" defer></script>
-  <script type="module" src="/app.js?v=202721"></script>
+  <script src="/mobile-nav.js?v=202727" defer></script>
+  <script type="module" src="/app.js?v=202727"></script>
 </body>
 </html>
