@@ -4,13 +4,14 @@ import {
   SECTOR_TABS,
   SURFACE_FINISHES,
   PVD_COLORS,
-} from './data.js?v=202727';
+} from './data.js?v=202736';
 
 import {
   PARTNER_LOGOS,
-} from './catalog-data.js?v=202727';
+} from './catalog-data.js?v=202736';
 
-import { initFlatwareStudio } from './flatware-studio.js?v=202727';
+import { initFlatwareStudio } from './flatware-studio.js?v=202736';
+import { initGlobalGlobe } from './global-globe.js?v=202736';
 
 const I18N = {
   en: {
@@ -30,10 +31,13 @@ const I18N = {
     catalogHeading: 'Flatware Collections',
     catalogSub: '35 stainless steel cutlery patterns under our proprietary bella cuisine brand — manufactured at our Cikarang plant across 5-Star, 4-Star, and 3-Star hospitality tiers.',
     viewCatalogBtn: 'View All 35 Models',
+    tier5Count: '19 models',
     tier5Title: '5-Star Fine Dining',
-    tier5Desc: 'Heavy-gauge patterns including Batavia, Bolton, Cassiopeia, Claire, and Karina engineered for luxury hotels and resorts.',
+    tier5Desc: 'Heavy-gauge SUS 304 (18/10) patterns including Batavia, Bolton, Cassiopeia, Claire, and Karina for luxury hotels and resorts.',
+    tier4Count: '10 models',
     tier4Title: '4-Star Hospitality',
     tier4Desc: 'Balanced ergonomics and mirror luster across Beatrix, Camille, Celeste, Eira, Sienna, and Zoya for daily upscale service.',
+    tier3Count: '6 models',
     tier3Title: '3-Star Commercial',
     tier3Desc: 'Durable food-grade stainless patterns including Armesh, Bradford, Ivy, Jaime, Jambi, and Umbridge for multi-outlet dining.',
     tierLink: 'Browse 5-Star catalog →',
@@ -44,17 +48,64 @@ const I18N = {
     labEyebrow: 'Daelim Surface & PVD Engineering',
     labLead: 'Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.',
     labBtn: 'Explore Flatware Catalog',
+    labRow1Title: '4 Mechanical Polishing Standards',
+    labRow1Desc: 'Mirror, Brushed, Antique, and Sand Blasted finishes calibrated across 8 robotic buffing & 6 final polishing lines.',
+    labRow2Title: 'Vacuum PVD Coating · 308K–330K pcs/mo',
+    labRow2Desc: 'Titanium-bonded PVD Gold, Rose Gold, Black, and Champagne finishes built for 5-star hotels and banquet service.',
+    labRow3Title: 'Powder Coating + PVD Combination',
+    labRow3Desc: 'Scratch-resistant handle powder coating paired with vacuum PVD to create distinctive two-tone hospitality collections.',
+    pvdEyebrow: 'In-House Vacuum Titanium Chamber · Cikarang',
     pvdTitle: 'PVD Color Collection',
+    pvdCapMeta: '308,000 – 330,000 pcs / month',
     pvdDesc: 'Vacuum-deposited titanium finishes engineered for color consistency, scratch resistance, and daily commercial dishwashing across every production batch.',
+    pvdFig1: 'Hammered PVD Gold 5-piece hospitality set',
+    pvdFig2: 'Vacuum PVD chamber hanging jigs at Cikarang plant',
+    powderTag: 'Two-Tone Architecture',
     powderTitle: 'Powder Coating + PVD Combination',
     powderDesc: 'Handle powder coating adds durable wear protection and tactile contrast. Paired with vacuum PVD coating, it enables two-tone hospitality and retail collections built for long-term service.',
+    powderLink: 'Explore 35 catalog patterns →',
     sectorsHeading: 'Manufacturing depth tailored to your sector',
     sectorsSub: 'From high-volume private-label containers to 5-star hotel rollouts and SNI-certified retail programs under bella cuisine.',
+    globeEyebrow: 'Global Manufacturing Network',
+    globeTitle: 'Four hubs, one manufacturing standard.',
+    globeSub: 'Headquartered in South Korea with our 60M-piece Cikarang flatware plant, China production lines, and New York commercial office.',
+    hubIdName: 'Indonesia',
+    hubIdDesc: 'Cikarang Flatware Plant · BSD Head Office · Jakarta Showroom',
+    hubKrName: 'South Korea',
+    hubKrDesc: 'Seoul Headquarters · Korea Faucet & Bidet Plants',
+    hubUsName: 'USA',
+    hubUsDesc: 'DLTECH New York',
+    hubCnName: 'China',
+    hubCnDesc: 'Guangdong Faucet & Sanitaryware Plants',
     storyTitle: 'Every table shapes the next.',
     storyBody: 'Established in Indonesia in 1991 with full flatware production relocated to Cikarang in 2007, PT Daelim Indonesia combines Korean engineering discipline with automated Indonesian manufacturing scale.',
     capHeading: '60 million pieces annual capacity, ready to scale',
+    capRow1Title: 'Spoon & Fork (S/F) Stamped and Automated Production — 4,028,000 pcs/month capacity',
+    capRow1Val: '48,336,000 pcs / yr',
+    capRow2Title: 'Knife Stamped and Hot Forged Production — 972,000 pcs/month capacity',
+    capRow2Val: '11,664,000 pcs / yr',
+    capRow3Title: 'Automated Blanking (37–39 cycles/min), Robotic Buffing (8 units), Coining (24 cycles/min) & Final Polishing',
+    capRow3Val: '51 Auto / 72 Manual',
+    capRow4Title: 'PVD Coating in Gold, Rose Gold, Black & Champagne plus Two-Tone Powder Coating',
+    capRow4Val: '308K – 330K / mo',
     certHeading: 'Quality assurance & certified compliance',
+    isoTitle: 'ISO 9001:2015 — Quality Management System',
+    isoLbl1: 'Accreditation:',
+    isoVal1: 'SIS Certifications (IAS & IAF · Code 17)',
+    isoLbl2: 'Scope:',
+    isoVal2: 'Manufacture of Cutlery Products — Knives, Spoons, and Forks from Stainless Steel',
+    isoLbl3: 'Validity:',
+    isoVal3: '05 June 2024 – 04 June 2027',
+    sniTitle: 'SNI 8753:2020 — Certificate of Conformity',
+    sniLbl1: 'Certification Body:',
+    sniVal1: 'PT IAPMO Group Indonesia (KAN LSPr-054-IDN)',
+    sniLbl2: 'Registered Brand:',
+    sniVal2: 'bella cuisine · 8 certified items across SUS 304, SUS 430 & SUS 420',
+    sniLbl3: 'Validity:',
+    sniVal3: '02 April 2026 – 01 April 2031',
     partnersHeading: 'Global and Indonesian partners we’ve worked with',
+    partnerGlobalBtn: 'Global Partners (26)',
+    partnerIdBtn: 'Top-Tier Indonesia (31)',
     heritageHeading: 'Manufacturing heritage since 1970',
     prismTitle: 'Move forward with confidence.',
     prismSub: 'Partner directly with our Cikarang plant for 5-Star hospitality rollouts, private-label OEM manufacturing, and SNI 8753:2020 certified retail flatware.',
@@ -63,6 +114,8 @@ const I18N = {
     insightsHeading: 'Manufacturing Insights & Buyer Guides',
     insightsSub: 'Technical references from our Cikarang plant covering stainless steel grades (SUS 304, 430, 420), SNI 8753:2020 compliance, PVD coating, and factory-direct flatware procurement.',
     insightsAllBtn: 'View All Insights',
+    read5Min: '5 min read',
+    read4Min: '4 min read',
     ins1Meta: 'Manufacturing & OEM',
     ins1Title: 'Direct Cikarang Flatware Factory Procurement',
     ins1Desc: '60M pcs/year capacity, 123 operating machines, and ISO 9001:2015 & SNI 8753:2020 standards for OEM, hotel, and retail buyers.',
@@ -72,14 +125,32 @@ const I18N = {
     ins3Meta: 'Hospitality & PVD Coating',
     ins3Title: '5-Star Hotel Flatware & PVD Coating',
     ins3Desc: 'Comparing 5-Star, 4-Star, and 3-Star bella cuisine collections alongside 330K pcs/month PVD Gold, Rose Gold, Black, and Champagne lines.',
-    ins4Meta: 'bella cuisine · Official Catalog',
-    ins4Title: 'Explore All 35 Certified Flatware Patterns',
-    ins4Desc: 'Filter 19 5-Star, 10 4-Star, and 6 3-Star stainless steel cutlery sets manufactured directly in Cikarang.',
-    ins4Link: 'Open catalog ›',
-    insRead: 'Read guide ›',
+    facEyebrow: 'Direct Factory & Showroom Access',
     facHeading: 'Direct from our Cikarang plant to your table',
     facSub: 'Speak directly with our sales and production teams for private-label manufacturing, hospitality rollouts, custom molds, or factory visits.',
     facCta1: 'Contact Sales',
+    facCapMain: 'Jababeka Industrial Estate Block E · Cikarang Flatware Plant',
+    off1Badge: 'Primary Plant & B2B Sales',
+    off1Title: 'Manufacturing Plant & Sales',
+    off2Badge: 'Corporate HQ',
+    off2Title: 'BSD Headquarter & Commercial Office',
+    off3Badge: 'Display Gallery',
+    off3Title: 'Jakarta Showroom',
+    offMapLink: 'Maps ↗',
+    ftTagline: 'Precision flatware manufacturing for the world’s finest tables.',
+    ftColCatalog: 'Catalog',
+    ftAllModels: 'All 35 Flatware Models',
+    ftTier5: '5-Star Fine Dining',
+    ftTier4: '4-Star Hospitality',
+    ftTier3: '3-Star Commercial',
+    ftFinishes: 'Finishes & PVD Coating',
+    ftColCompany: 'Company & Resources',
+    ftCap: 'Manufacturing Capabilities',
+    ftCert: 'Quality & Certifications',
+    ftInsights: 'Insights & Buyer Guides',
+    ftCareers: 'Careers & Talent Pool',
+    ftColSales: 'Direct Sales',
+    ftQuoteBtn: 'Request OEM / Hotel Quote',
   },
   id: {
     navCatalog: 'Katalog',
@@ -98,10 +169,13 @@ const I18N = {
     catalogHeading: 'Koleksi Flatware',
     catalogSub: '35 pola sendok, garpu, dan pisau stainless steel merek bella cuisine produksi pabrik Cikarang kami — tersedia dalam kategori 5 Stars, 4 Stars, dan 3 Stars.',
     viewCatalogBtn: 'Lihat Semua 35 Model',
+    tier5Count: '19 model',
     tier5Title: '5 Stars — Fine Dining',
     tier5Desc: 'Pola SUS 304 (18/10) seperti Batavia, Bolton, Cassiopeia, Claire, dan Karina untuk hotel bintang 5 dan resor mewah.',
+    tier4Count: '10 model',
     tier4Title: '4 Stars — Hospitality',
     tier4Desc: 'Ergonomi seimbang dengan kilau mirror pada seri Beatrix, Camille, Celeste, Eira, Sienna, dan Zoya untuk layanan harian.',
+    tier3Count: '6 model',
     tier3Title: '3 Stars — Komersial',
     tier3Desc: 'Pola stainless food-grade tahan lama termasuk Armesh, Bradford, Ivy, Jaime, Jambi, dan Umbridge untuk jaringan F&B.',
     tierLink: 'Lihat katalog 5 Stars →',
@@ -112,17 +186,64 @@ const I18N = {
     labEyebrow: 'Rekayasa Permukaan & PVD Daelim',
     labLead: 'Pemolesan robotik presisi dan chamber vakum PVD untuk kilau cermin, konsistensi warna molekuler, dan ketahanan mesin pencuci piring komersial di setiap batch.',
     labBtn: 'Lihat Katalog Flatware',
+    labRow1Title: '4 Standar Poles Mekanis',
+    labRow1Desc: 'Finishing Mirror, Brushed, Antique, dan Sand Blasted terkalibrasi melalui 8 lini robotic buffing & 6 lini poles akhir.',
+    labRow2Title: 'Vacuum PVD Coating · 308K–330K pcs/bln',
+    labRow2Desc: 'Lapisan titanium PVD Gold, Rose Gold, Black, dan Champagne untuk standar operasional hotel bintang 5 dan banquet.',
+    labRow3Title: 'Kombinasi Powder Coating + PVD',
+    labRow3Desc: 'Pelapisan powder coating tahan gores pada gagang dipadukan dengan PVD vakum untuk koleksi dua warna yang khas.',
+    pvdEyebrow: 'Chamber Vakum Titanium In-House · Cikarang',
     pvdTitle: 'Koleksi Warna PVD',
+    pvdCapMeta: '308.000 – 330.000 pcs / bulan',
     pvdDesc: 'Pelapisan vakum titanium yang dirancang untuk konsistensi warna, ketahanan gores, dan pencucian mesin pencuci piring komersial di setiap batch produksi.',
+    pvdFig1: 'Set perhotelan 5 bagian PVD Gold motif hammered',
+    pvdFig2: 'Rak gantung chamber vakum PVD di pabrik Cikarang',
+    powderTag: 'Arsitektur Dua Warna',
     powderTitle: 'Kombinasi Powder Coating + PVD',
     powderDesc: 'Powder coating pada gagang memberikan perlindungan terhadap goresan dan kontras visual. Dipadukan dengan PVD vakum, menghadirkan koleksi dua warna tahan lama bagi hotel dan retail.',
+    powderLink: 'Lihat 35 pola katalog →',
     sectorsHeading: 'Kapabilitas manufaktur sesuai sektor bisnis Anda',
     sectorsSub: 'Mulai dari suplai OEM bervolume besar hingga pengadaan hotel bintang 5 dan program retail ber-SNI di bawah merek bella cuisine.',
+    globeEyebrow: 'Jaringan Manufaktur Global',
+    globeTitle: 'Empat pusat operasional, satu standar manufaktur.',
+    globeSub: 'Berkantor pusat di Korea Selatan dengan pabrik flatware 60 juta pcs/tahun di Cikarang, lini produksi Tiongkok, dan kantor komersial New York.',
+    hubIdName: 'Indonesia',
+    hubIdDesc: 'Pabrik Flatware Cikarang · Kantor Pusat BSD · Showroom Jakarta',
+    hubKrName: 'Korea Selatan',
+    hubKrDesc: 'Kantor Pusat Seoul · Pabrik Faucet & Bidet Korea',
+    hubUsName: 'Amerika Serikat',
+    hubUsDesc: 'DLTECH New York',
+    hubCnName: 'Tiongkok',
+    hubCnDesc: 'Pabrik Faucet & Sanitaryware Guangdong',
     storyTitle: 'Setiap meja membentuk standar berikutnya.',
     storyBody: 'Berdiri di Indonesia sejak 1991 dengan relokasi penuh produksi flatware ke Cikarang pada 2007, PT Daelim Indonesia memadukan disiplin rekayasa Korea dan skala otomasi Indonesia.',
     capHeading: 'Kapasitas 60 juta pcs per tahun, siap bertumbuh bersama Anda',
+    capRow1Title: 'Produksi Sendok & Garpu (S/F) Stamped & Otomasi — kapasitas 4.028.000 pcs/bulan',
+    capRow1Val: '48.336.000 pcs / thn',
+    capRow2Title: 'Produksi Pisau Stamped & Hot Forged — kapasitas 972.000 pcs/bulan',
+    capRow2Val: '11.664.000 pcs / thn',
+    capRow3Title: 'Automated Blanking (37–39 siklus/mnt), Robotic Buffing (8 unit), Coining (24 siklus/mnt) & Poles Akhir',
+    capRow3Val: '51 Otomatis / 72 Manual',
+    capRow4Title: 'Pelapisan PVD Gold, Rose Gold, Black & Champagne serta Kombinasi Powder Coating Dua Warna',
+    capRow4Val: '308K – 330K / bln',
     certHeading: 'Kendali mutu & kepatuhan sertifikasi resmi',
+    isoTitle: 'ISO 9001:2015 — Sistem Manajemen Mutu',
+    isoLbl1: 'Akreditasi:',
+    isoVal1: 'SIS Certifications (IAS & IAF · Kode 17)',
+    isoLbl2: 'Ruang Lingkup:',
+    isoVal2: 'Manufaktur Produk Alat Makan — Pisau, Sendok, dan Garpu dari Stainless Steel',
+    isoLbl3: 'Masa Berlaku:',
+    isoVal3: '05 Juni 2024 – 04 Juni 2027',
+    sniTitle: 'SNI 8753:2020 — Sertifikat Kesesuaian',
+    sniLbl1: 'Lembaga Sertifikasi:',
+    sniVal1: 'PT IAPMO Group Indonesia (KAN LSPr-054-IDN)',
+    sniLbl2: 'Merek Terdaftar:',
+    sniVal2: 'bella cuisine · 8 produk tersertifikasi pada SUS 304, SUS 430 & SUS 420',
+    sniLbl3: 'Masa Berlaku:',
+    sniVal3: '02 April 2026 – 01 April 2031',
     partnersHeading: 'Mitra global dan Indonesia yang bekerja sama dengan kami',
+    partnerGlobalBtn: 'Mitra Global (26)',
+    partnerIdBtn: 'Mitra Utama Indonesia (31)',
     heritageHeading: 'Perjalanan manufaktur sejak 1970',
     prismTitle: 'Melangkah maju dengan kepastian.',
     prismSub: 'Bermitra langsung dengan pabrik Cikarang kami untuk pengadaan hotel bintang 5, manufaktur OEM, serta koleksi retail bersertifikat SNI 8753:2020.',
@@ -131,6 +252,8 @@ const I18N = {
     insightsHeading: 'Insights & Panduan Teknis Pabrik',
     insightsSub: 'Referensi resmi dari pabrik Cikarang seputar material stainless (SUS 304, 430, 420), standar SNI 8753:2020, PVD coating, dan pengadaan sendok langsung pabrik.',
     insightsAllBtn: 'Lihat Semua Artikel',
+    read5Min: '5 mnt baca',
+    read4Min: '4 mnt baca',
     ins1Meta: 'Manufaktur & OEM',
     ins1Title: 'Pengadaan Langsung Pabrik Sendok Cikarang',
     ins1Desc: 'Kapasitas 60 juta pcs/tahun, 123 mesin operasional, serta standar ISO 9001:2015 & SNI 8753:2020 untuk OEM, hotel, dan retail.',
@@ -140,14 +263,32 @@ const I18N = {
     ins3Meta: 'Hospitality & PVD Coating',
     ins3Title: 'Panduan Sendok Hotel Bintang 5 & PVD',
     ins3Desc: 'Perbandingan seri bella cuisine 5 Stars, 4 Stars, dan 3 Stars serta kapasitas PVD Gold, Rose Gold, Black & Champagne 330K pcs/bulan.',
-    ins4Meta: 'bella cuisine · Katalog Resmi',
-    ins4Title: 'Jelajahi 35 Pola Flatware Tersertifikasi',
-    ins4Desc: 'Saring 19 model 5 Stars, 10 model 4 Stars, dan 6 model 3 Stars yang diproduksi langsung di pabrik Cikarang.',
-    ins4Link: 'Buka katalog ›',
-    insRead: 'Baca panduan ›',
+    facEyebrow: 'Akses Langsung Pabrik & Showroom',
     facHeading: 'Langsung dari pabrik Cikarang ke meja Anda',
     facSub: 'Terhubung langsung dengan tim sales dan produksi kami untuk kebutuhan manufaktur OEM, pengadaan hotel, cetakan khusus, maupun kunjungan pabrik.',
     facCta1: 'Hubungi Sales',
+    facCapMain: 'Kawasan Industri Jababeka Blok E · Pabrik Flatware Cikarang',
+    off1Badge: 'Pabrik Utama & Sales B2B',
+    off1Title: 'Pabrik Manufaktur & Sales',
+    off2Badge: 'Kantor Pusat',
+    off2Title: 'Kantor Pusat & Komersial BSD',
+    off3Badge: 'Galeri Display',
+    off3Title: 'Showroom Jakarta',
+    offMapLink: 'Peta ↗',
+    ftTagline: 'Manufaktur flatware presisi untuk meja makan terbaik dunia.',
+    ftColCatalog: 'Katalog',
+    ftAllModels: 'Semua 35 Model Flatware',
+    ftTier5: '5 Stars — Fine Dining',
+    ftTier4: '4 Stars — Hospitality',
+    ftTier3: '3 Stars — Komersial',
+    ftFinishes: 'Finishing & PVD Coating',
+    ftColCompany: 'Perusahaan & Pustaka',
+    ftCap: 'Kapabilitas Manufaktur',
+    ftCert: 'Kualitas & Sertifikasi',
+    ftInsights: 'Insights & Panduan Teknis',
+    ftCareers: 'Karier & Talent Pool',
+    ftColSales: 'Kontak Sales',
+    ftQuoteBtn: 'Ajukan Penawaran OEM / Hotel',
   },
 };
 
@@ -159,6 +300,7 @@ let heroTimer = null;
 let heroInView = true;
 let activeSectorId = SECTOR_TABS[0].id;
 let activePartnerWall = 'global';
+let activeStudioFinish = 'mirror';
 
 // 0. Auto-Crossfade Hero Slideshow (No Pagination, Pauses Automatically When Offscreen)
 function setHeroSlide(idx) {
@@ -210,67 +352,139 @@ function renderPartnerLogoWall() {
     .join('');
 }
 
-// 3. Surface Finishes & PVD Spec Ledger (Clean Architectural Typography — Zero Fake Colored Dots)
+// 3. Interactive Surface Finishes & PVD Swatch Cards (Two-Way Synced with #flatwareStudio)
+function syncFinishCardSelection() {
+  document.querySelectorAll('[data-pick-finish]').forEach((card) => {
+    const isAct = card.dataset.pickFinish === activeStudioFinish;
+    card.classList.toggle('is-active', isAct);
+    card.setAttribute('aria-pressed', String(isAct));
+  });
+}
+
+function bindFinishCards(container) {
+  container.querySelectorAll('[data-pick-finish]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fin = btn.dataset.pickFinish;
+      activeStudioFinish = fin;
+      syncFinishCardSelection();
+      window.dispatchEvent(new CustomEvent('daelim:setfinish', { detail: { finish: fin } }));
+      const studioEl = document.getElementById('flatwareStudio');
+      if (studioEl) {
+        const rect = studioEl.getBoundingClientRect();
+        if (rect.top < -120 || rect.bottom < 140) {
+          studioEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+  });
+}
+
 function renderFinishesShowcase() {
+  const isId = currentLang === 'id';
+  const previewLabel = isId ? 'Pratinjau ↗' : 'Preview ↗';
+
   const finishGrid = document.getElementById('finishGrid');
   if (finishGrid) {
-    finishGrid.innerHTML = SURFACE_FINISHES.map(
-      (f) => `
-        <div class="finish-item">
-          <span class="finish-spec-meta">${f.spec}</span>
+    finishGrid.innerHTML = SURFACE_FINISHES.map((f) => {
+      const isAct = f.id === activeStudioFinish;
+      return `
+        <button type="button" class="finish-item ${isAct ? 'is-active' : ''}" data-pick-finish="${f.id}" aria-pressed="${isAct}">
+          <span class="finish-metal-bar is-${f.id}" aria-hidden="true"></span>
+          <div class="finish-item-head">
+            <span class="finish-spec-meta">${isId && f.spec_id ? f.spec_id : f.spec}</span>
+            <span class="finish-preview-hint">${previewLabel}</span>
+          </div>
           <h3 class="heading-4">${f.name}</h3>
-          <p>${f.desc}</p>
-        </div>
-      `
-    ).join('');
+          <p>${isId && f.desc_id ? f.desc_id : f.desc}</p>
+        </button>
+      `;
+    }).join('');
+    bindFinishCards(finishGrid);
   }
 
   const pvdLedger = document.getElementById('pvdLedger');
   if (pvdLedger) {
-    pvdLedger.innerHTML = PVD_COLORS.map(
-      (p) => `
-        <div class="pvd-ledger-row">
-          <div class="pvd-ledger-head">
+    pvdLedger.innerHTML = PVD_COLORS.map((p) => {
+      const isAct = p.id === activeStudioFinish;
+      return `
+        <button type="button" class="pvd-swatch-card ${isAct ? 'is-active' : ''}" data-pick-finish="${p.id}" aria-pressed="${isAct}">
+          <span class="pvd-metal-bar is-${p.id}" aria-hidden="true"></span>
+          <div class="pvd-swatch-top">
             <strong>${p.name}</strong>
-            <span>${p.spec}</span>
+            <span class="finish-preview-hint">${previewLabel}</span>
           </div>
-          <p>${p.desc}</p>
-        </div>
-      `
-    ).join('');
+          <span class="pvd-swatch-spec">${isId && p.spec_id ? p.spec_id : p.spec}</span>
+          <p>${isId && p.desc_id ? p.desc_id : p.desc}</p>
+        </button>
+      `;
+    }).join('');
+    bindFinishCards(pvdLedger);
   }
 }
 
-// 4. Vertical Tabbed Sector Showcase (3 Non-Overlapping Pillars)
+// 4. Architectural 3-Column Sector Showcase
 function renderSectors() {
+  const isId = currentLang === 'id';
   const nav = document.getElementById('sectorTabNav');
   const panel = document.getElementById('sectorTabPanel');
   const current = SECTOR_TABS.find((t) => t.id === activeSectorId) || SECTOR_TABS[0];
 
-  nav.innerHTML = SECTOR_TABS.map(
-    (t) => `
-      <button type="button" class="rw-tab-btn ${t.id === current.id ? 'is-active' : ''}" role="tab" aria-selected="${t.id === current.id}" data-sector-id="${t.id}">
-        ${t.label}
+  nav.innerHTML = SECTOR_TABS.map((t) => {
+    const isAct = t.id === current.id;
+    const tagText = isId && t.tag_id ? t.tag_id : t.tag;
+    const labelText = isId && t.label_id ? t.label_id : t.label;
+    return `
+      <button type="button" class="sector-tab-btn ${isAct ? 'is-active' : ''}" role="tab" aria-selected="${isAct}" data-sector-id="${t.id}">
+        <span class="sector-tab-kicker tabular">${t.num} · ${tagText}</span>
+        <span class="sector-tab-label">${labelText}</span>
       </button>
-    `
-  ).join('');
+    `;
+  }).join('');
+
+  const metrics = current.metrics || [];
+  const titleText = isId && current.title_id ? current.title_id : current.title;
+  const descText = isId && current.desc_id ? current.desc_id : current.desc;
+  const ctaText = isId && current.ctaLabel_id ? current.ctaLabel_id : current.ctaLabel;
+  const talkText = isId ? 'Diskusi Kebutuhan →' : 'Discuss Requirements →';
+  const partnersPrefix = isId ? 'Referensi Mitra' : 'Selected Partners';
 
   panel.innerHTML = `
-    <div>
-      <h3 class="vtab-title">${current.title}</h3>
-      <p class="vtab-desc">${current.desc}</p>
-      <ul class="vtab-bullets">
-        ${current.bullets.map((b) => `<li>${b}</li>`).join('')}
-      </ul>
-      <button type="button" class="btn" id="sectorCtaBtn"><span>${current.ctaLabel}</span></button>
+    <div class="vtab-copy">
+      <div class="vtab-copy-top">
+        <div class="vtab-partners-line">
+          <span class="vtab-partners-tag">${partnersPrefix}</span>
+          <span class="vtab-partners-list">${current.partners}</span>
+        </div>
+        <h3 class="vtab-title">${titleText}</h3>
+        <p class="vtab-desc">${descText}</p>
+      </div>
+
+      <div class="vtab-metrics">
+        ${metrics
+          .map(
+            (m) => `
+              <div class="vtab-metric">
+                <strong class="vtab-metric-val tabular">${isId && m.val_id ? m.val_id : m.val}</strong>
+                <span class="vtab-metric-lbl">${isId && m.label_id ? m.label_id : m.label}</span>
+              </div>
+            `
+          )
+          .join('')}
+      </div>
+
+      <div class="vtab-actions">
+        <button type="button" class="btn" id="sectorCtaBtn"><span>${ctaText}</span></button>
+        <button type="button" class="vtab-secondary-link" data-sector-rfq="${isId && current.label_id ? current.label_id : current.label}">${talkText}</button>
+      </div>
     </div>
-    <div>
-      <img src="${current.image}" alt="${current.label}" class="vtab-img" loading="lazy" decoding="async" />
+    <div class="vtab-media">
+      <img src="${current.image}" alt="${isId && current.label_id ? current.label_id : current.label}" class="vtab-img" loading="lazy" decoding="async" />
     </div>
   `;
 
   nav.querySelectorAll('[data-sector-id]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (activeSectorId === btn.dataset.sectorId) return;
       activeSectorId = btn.dataset.sectorId;
       renderSectors();
     });
@@ -284,76 +498,24 @@ function renderSectors() {
     else if (kind === 'modal') openModal(target);
     else if (kind === 'scroll') document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
   });
+
+  const rfqBtn = panel.querySelector('[data-sector-rfq]');
+  if (rfqBtn) {
+    rfqBtn.addEventListener('click', () => {
+      openModal('rfq', `${isId ? 'Sektor' : 'Sector'}: ${rfqBtn.dataset.sectorRfq}`);
+    });
+  }
 }
 
-// 5. Polygonal Staggered World Dot-Map
-function pointInPoly(x, y, poly) {
-  let inside = false;
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const xi = poly[i][0], yi = poly[i][1];
-    const xj = poly[j][0], yj = poly[j][1];
-    const intersect = (yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-function renderDotMap() {
-  const svg = document.getElementById('globalDotMap');
-  const continents = [
-    [[110,65],[220,45],[360,55],[440,95],[405,155],[340,185],[285,220],[245,225],[215,180],[150,145],[95,110]],
-    [[455,30],[535,28],[550,65],[495,92],[455,68]],
-    [[340,235],[410,235],[490,280],[465,345],[415,405],[380,400],[365,330],[325,275]],
-    [[680,58],[770,45],[880,55],[905,105],[860,152],[785,155],[725,162],[680,145],[665,102]],
-    [[670,175],[775,168],[855,190],[905,245],[865,325],[805,382],[755,375],[730,300],[665,245]],
-    [[895,58],[1080,45],[1270,58],[1415,85],[1385,148],[1320,185],[1260,232],[1185,245],[1115,215],[1045,250],[975,210],[895,185]],
-    [[1315,135],[1375,130],[1385,175],[1330,188]],
-    [[1135,268],[1215,264],[1275,276],[1345,280],[1340,304],[1255,304],[1175,296],[1128,288]],
-    [[1255,318],[1375,312],[1435,348],[1415,398],[1320,396],[1250,368]],
-  ];
-
-  const hubs = [
-    { x: 355, y: 138, label: 'NEW YORK · DLTECH', alignLeft: false },
-    { x: 1245, y: 192, label: 'CHINA PLANTS', alignLeft: true },
-    { x: 1318, y: 152, label: 'SEOUL HQ', alignLeft: true },
-    { x: 1218, y: 288, label: 'CIKARANG PLANT (ID)', main: true, alignLeft: false },
-  ];
-
-  const step = 16;
-  let markup = '';
-  for (let row = 0; row < 25; row++) {
-    const y = 24 + row * step;
-    const offset = row % 2 === 0 ? 0 : step / 2;
-    for (let x = 70 + offset; x < 1510; x += step) {
-      if (!continents.some((poly) => pointInPoly(x, y, poly))) continue;
-      const hash = ((x * 29 + y * 13) % 100) / 100;
-      if (hash < 0.12) continue;
-      const opacity = (0.2 + hash * 0.4).toFixed(2);
-      const r = hash > 0.72 ? 3.2 : 2.4;
-      markup += `<circle cx="${x}" cy="${y}" r="${r}" fill="#83B2F9" opacity="${opacity}" />`;
-    }
-  }
-
-  for (const h of hubs) {
-    const rOuter = h.main ? 18 : 12;
-    const fill = h.main ? '#67D4E8' : '#FFFFFF';
-    markup += `<circle cx="${h.x}" cy="${h.y}" r="${rOuter}" fill="${fill}" opacity="0.22" />`;
-    markup += `<circle cx="${h.x}" cy="${h.y}" r="${h.main ? 6 : 4.5}" fill="${fill}" />`;
-    const tx = h.alignLeft ? h.x - 16 : h.x + 16;
-    const anchor = h.alignLeft ? 'end' : 'start';
-    markup += `<text x="${tx}" y="${h.y + 4}" text-anchor="${anchor}" fill="#FFFFFF" font-size="11.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="0.05em">${h.label}</text>`;
-  }
-  svg.innerHTML = markup;
-}
-
-// 6. Heritage Milestones
+// 5. Heritage Milestones
 function renderMilestones() {
+  const isId = currentLang === 'id';
   document.getElementById('milestoneGrid').innerHTML = HISTORY_TIMELINE.map(
     (item) => `
       <div>
         <div class="ms-year tabular">${item.year}</div>
-        <h4 class="ms-title">${item.title}</h4>
-        <p class="ms-desc">${item.desc}</p>
+        <h4 class="ms-title">${isId && item.title_id ? item.title_id : item.title}</h4>
+        <p class="ms-desc">${isId && item.desc_id ? item.desc_id : item.desc}</p>
       </div>
     `
   ).join('');
@@ -364,26 +526,29 @@ function openModal(type, prefill = '') {
   const backdrop = document.getElementById('modalBackdrop');
   const title = document.getElementById('modalTitle');
   const body = document.getElementById('modalBody');
+  const isId = currentLang === 'id';
 
   if (type === 'rfq') {
-    title.textContent = 'Contact PT Daelim Indonesia Sales';
+    title.textContent = isId ? 'Hubungi Sales PT Daelim Indonesia' : 'Contact PT Daelim Indonesia Sales';
     const waText = encodeURIComponent(
       prefill
-        ? `Hello PT Daelim Indonesia Sales, ${prefill}`
-        : 'Hello PT Daelim Indonesia Sales, I would like to inquire about stainless steel flatware.'
+        ? `${isId ? 'Halo Sales PT Daelim Indonesia,' : 'Hello PT Daelim Indonesia Sales,'} ${prefill}`
+        : isId
+          ? 'Halo Sales PT Daelim Indonesia, saya ingin menanyakan pengadaan flatware stainless steel.'
+          : 'Hello PT Daelim Indonesia Sales, I would like to inquire about stainless steel flatware.'
     );
     body.innerHTML = `
       <p style="margin-top:0;color:#6b7280;font-size:14px;">WhatsApp: <strong><a href="${COMPANY.whatsappUrl}" target="_blank" rel="noopener noreferrer" style="color:#0a51bf;">${COMPANY.whatsappDisplay}</a></strong> · Email: <strong><a href="mailto:${COMPANY.email}" style="color:#0a51bf;">${COMPANY.email}</a></strong></p>
       <form class="modal-form" id="modalRfqForm">
         <div class="modal-grid-2" style="margin-bottom:0;">
-          <div><label for="mName">Full Name</label><input id="mName" name="name" autocomplete="name" required placeholder="e.g. Budi Santoso" /></div>
-          <div><label for="mComp">Company</label><input id="mComp" name="company" autocomplete="organization" required placeholder="e.g. Hotel / Distributor / Brand" /></div>
+          <div><label for="mName">${isId ? 'Nama Lengkap' : 'Full Name'}</label><input id="mName" name="name" autocomplete="name" required placeholder="${isId ? 'mis. Budi Santoso' : 'e.g. Budi Santoso'}" /></div>
+          <div><label for="mComp">${isId ? 'Perusahaan' : 'Company'}</label><input id="mComp" name="company" autocomplete="organization" required placeholder="${isId ? 'mis. Hotel / Distributor / Brand' : 'e.g. Hotel / Distributor / Brand'}" /></div>
         </div>
-        <div><label for="mContact">Email or WhatsApp</label><input id="mContact" name="contact" autocomplete="email" required placeholder="name@company.com or +62 812-xxxx-xxxx" /></div>
-        <div><label for="mNotes">Inquiry Details</label><textarea id="mNotes" name="notes" rows="3" required placeholder="Product tier (5★ / 4★ / 3★), material (SUS 304 / 430), PVD finish, or estimated volume...">${prefill}</textarea></div>
+        <div><label for="mContact">${isId ? 'Email atau WhatsApp' : 'Email or WhatsApp'}</label><input id="mContact" name="contact" autocomplete="email" required placeholder="${isId ? 'nama@perusahaan.com atau +62 812-xxxx-xxxx' : 'name@company.com or +62 812-xxxx-xxxx'}" /></div>
+        <div><label for="mNotes">${isId ? 'Detail Kebutuhan' : 'Inquiry Details'}</label><textarea id="mNotes" name="notes" rows="3" required placeholder="${isId ? 'Kelas produk (5★ / 4★ / 3★), material (SUS 304 / 430), warna PVD, atau estimasi jumlah...' : 'Product tier (5★ / 4★ / 3★), material (SUS 304 / 430), PVD finish, or estimated volume...'}">${prefill}</textarea></div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <button type="submit" class="btn"><span>Send Sales Inquiry</span></button>
-          <a href="${COMPANY.whatsappUrl}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>Chat via WhatsApp</span></a>
+          <button type="submit" class="btn"><span>${isId ? 'Kirim Permintaan Penawaran' : 'Send Sales Inquiry'}</span></button>
+          <a href="${COMPANY.whatsappUrl}?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>${isId ? 'Chat via WhatsApp' : 'Chat via WhatsApp'}</span></a>
         </div>
         <div id="modalFeedback" class="modal-feedback" hidden></div>
       </form>
@@ -405,7 +570,9 @@ function openModal(type, prefill = '') {
 
       const fb = document.getElementById('modalFeedback');
       fb.hidden = false;
-      fb.innerHTML = `Email draft prepared for <strong>${COMPANY.email}</strong>. If your email app did not open, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">click here to send</a> or chat via WhatsApp.`;
+      fb.innerHTML = isId
+        ? `Draf email ke <strong>${COMPANY.email}</strong> telah disiapkan. Jika aplikasi email tidak terbuka otomatis, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">klik di sini untuk mengirim</a> atau hubungi via WhatsApp.`
+        : `Email draft prepared for <strong>${COMPANY.email}</strong>. If your email app did not open, <a href="${mailtoUrl}" style="color:#0a51bf;text-decoration:underline;">click here to send</a> or chat via WhatsApp.`;
       form.reset();
     });
   }
@@ -421,15 +588,31 @@ function closeModal() {
 
 function applyLang(lang) {
   currentLang = I18N[lang] ? lang : 'en';
+  try {
+    localStorage.setItem('daelim_lang', currentLang);
+  } catch {
+    // Ignore storage errors
+  }
   const dict = I18N[currentLang];
   document.documentElement.lang = currentLang;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   });
+  window.addEventListener('daelim:finishchange', (e) => {
+    if (e.detail && e.detail.finish) {
+      activeStudioFinish = e.detail.finish;
+      syncFinishCardSelection();
+    }
+  });
+
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
   });
+  renderFinishesShowcase();
+  renderSectors();
+  renderMilestones();
+  window.dispatchEvent(new CustomEvent('daelim:langchange', { detail: { lang: currentLang } }));
 }
 
 function initEvents() {
@@ -441,6 +624,13 @@ function initEvents() {
     syncHomeHeader();
     window.addEventListener('scroll', syncHomeHeader, { passive: true });
   }
+
+  window.addEventListener('daelim:finishchange', (e) => {
+    if (e.detail && e.detail.finish) {
+      activeStudioFinish = e.detail.finish;
+      syncFinishCardSelection();
+    }
+  });
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
@@ -501,7 +691,13 @@ renderMarquee();
 initFlatwareStudio();
 renderFinishesShowcase();
 renderSectors();
-renderDotMap();
+initGlobalGlobe();
 renderPartnerLogoWall();
 renderMilestones();
 initEvents();
+try {
+  const savedLang = localStorage.getItem('daelim_lang');
+  if (savedLang && I18N[savedLang] && savedLang !== 'en') applyLang(savedLang);
+} catch {
+  // Ignore storage errors
+}

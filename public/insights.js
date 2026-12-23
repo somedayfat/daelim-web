@@ -174,7 +174,7 @@
       searchPh: 'Search topic (e.g. SUS 304, PVD, SNI)...',
       featuredLabel: 'Featured Procurement Guide',
       prismTitle: 'Move forward with confidence.',
-      prismSub: 'Request factory-direct samples, SNI 8753:2020 compliance copies, or OEM production schedules directly from our Cikarang team.',
+      prismSub: 'Partner directly with our Cikarang plant for 5-Star hospitality rollouts, private-label OEM manufacturing, and SNI 8753:2020 certified retail flatware.',
       prismBtn: 'Contact sales',
       prismBtn2: 'Browse 35 Catalog Models',
     },
@@ -195,7 +195,7 @@
       searchPh: 'Cari topik (mis. SUS 304, PVD, SNI)...',
       featuredLabel: 'Panduan Utama Pengadaan',
       prismTitle: 'Melangkah maju dengan kepastian.',
-      prismSub: 'Minta sampel langsung pabrik, salinan sertifikat SNI 8753:2020, atau jadwal produksi OEM bersama tim Cikarang kami.',
+      prismSub: 'Bermitra langsung dengan pabrik Cikarang kami untuk pengadaan hotel bintang 5, manufaktur OEM, serta koleksi flatware retail bersertifikat SNI 8753:2020.',
       prismBtn: 'Hubungi sales',
       prismBtn2: 'Lihat 35 Model Katalog',
     },
@@ -204,17 +204,29 @@
   const langBtns = Array.from(document.querySelectorAll('.lang-btn[data-hub-lang]'));
   if (langBtns.length) {
     const applyHubLang = (lang) => {
-      const dict = HUB_I18N[lang] || HUB_I18N.id;
-      document.documentElement.lang = lang;
+      const next = HUB_I18N[lang] ? lang : 'id';
+      const dict = HUB_I18N[next];
+      try {
+        localStorage.setItem('daelim_lang', next);
+      } catch {
+        // Ignore storage errors
+      }
+      document.documentElement.lang = next;
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
       });
       if (hubSearch && dict.searchPh) hubSearch.placeholder = dict.searchPh;
-      langBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.hubLang === lang));
+      langBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.hubLang === next));
     };
     langBtns.forEach((btn) => {
       btn.addEventListener('click', () => applyHubLang(btn.dataset.hubLang));
     });
+    try {
+      const saved = localStorage.getItem('daelim_lang');
+      if (saved && HUB_I18N[saved]) applyHubLang(saved);
+    } catch {
+      // Ignore storage errors
+    }
   }
 })();
