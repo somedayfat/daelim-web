@@ -95,6 +95,8 @@ export const SECTOR_TABS = [
     ctaLabel: 'Explore Manufacturing Scale',
     ctaLabel_id: 'Lihat Skala Manufaktur',
     ctaAction: 'scroll:#capabilities',
+    badge: '51 Automated Lines · 60M pcs/yr',
+    badge_id: '51 Lini Otomatis · 60 Jt pcs/thn',
     image: '/assets/images/hero-automation-aisle.jpg',
   },
   {
@@ -117,6 +119,8 @@ export const SECTOR_TABS = [
     ctaLabel: 'View bella cuisine Catalog',
     ctaLabel_id: 'Lihat Katalog bella cuisine',
     ctaAction: 'link:/products',
+    badge: '330K PVD pcs/mo · Mirror Grade 1',
+    badge_id: '330K PVD pcs/bln · Mirror Grade 1',
     image: '/assets/images/hero-pvd-gold.jpg',
   },
   {
@@ -139,6 +143,8 @@ export const SECTOR_TABS = [
     ctaLabel: 'View Quality Certifications',
     ctaLabel_id: 'Lihat Sertifikasi Mutu',
     ctaAction: 'scroll:#certifications',
+    badge: 'SNI 8753:2020 · PRO-6226040028',
+    badge_id: 'SNI 8753:2020 · PRO-6226040028',
     image: '/assets/images/daelim-showroom-real.jpg',
   },
 ];

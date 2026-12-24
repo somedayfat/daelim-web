@@ -1,4 +1,4 @@
-import { COMPANY } from './data.js?v=202733';
+import { COMPANY } from './data.js?v=202739';
 
 const I18N = {
   en: {

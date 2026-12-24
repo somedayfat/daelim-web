@@ -1,12 +1,12 @@
-// Minimalist Commercial Flatware Motion Studio
-// Uses 3 studio-isolated photorealistic cutlery photographs (/assets/studio/*.jpg)
-// blended seamlessly via full-stage color-grading + smooth GPU macro camera choreography
+// Minimalist Commercial Flatware Motion Studio — Tight Architectural Gallery Bento
+// Zero empty whitespace, zero slop badges, preserves floating cutlery choreography,
+// macro camera zoom, 3D hover tilt, and live per-silhouette metallic/PVD shaders.
 
 const SHOTS = [
   {
     id: 'trio',
-    label: '01 · Set',
-    label_id: '01 · Set',
+    label: 'Set',
+    label_id: 'Set',
     title: 'Balanced 3-piece silhouette',
     title_id: 'Siluet 3 bagian yang seimbang',
     sub: 'SUS 304 (18/10) spoon & fork paired with a hot-forged SUS 420 dinner knife.',
@@ -14,17 +14,17 @@ const SHOTS = [
   },
   {
     id: 'spoon',
-    label: '02 · Spoon',
-    label_id: '02 · Sendok',
+    label: 'Spoon',
+    label_id: 'Sendok',
     title: 'Concave bowl mirror luster',
     title_id: 'Kilau cermin cekungan sendok',
     sub: 'Robotic buffing and final mirror polishing eliminate ripples inside the spoon bowl.',
-    sub_id: 'Pemolesan robotik dan final mirror polishing menghilangkan gelombang di cekungan sendok.',
+    sub_id: 'Pemolesan robotik dan poles akhir menghilangkan gelombang di cekungan sendok.',
   },
   {
     id: 'fork',
-    label: '03 · Fork',
-    label_id: '03 · Garpu',
+    label: 'Fork',
+    label_id: 'Garpu',
     title: 'Precision inner-tine bevels',
     title_id: 'Presisi sudut sela gigi garpu',
     sub: '5 full-automatic prong grinding lines finish every tine wall for refined mouthfeel.',
@@ -32,8 +32,8 @@ const SHOTS = [
   },
   {
     id: 'knife',
-    label: '04 · Knife',
-    label_id: '04 · Pisau',
+    label: 'Knife',
+    label_id: 'Pisau',
     title: 'Hot-forged bolster & edge',
     title_id: 'Bolster & bilah tempa panas (hot-forged)',
     sub: 'Drop-hammer forged bolster with double-side blade grinding and thermal annealing.',
@@ -42,14 +42,78 @@ const SHOTS = [
 ];
 
 const FINISHES = [
-  { id: 'mirror', label: 'Mirror', group: 'mechanical', note: 'Mirror · High-gloss formal shine', note_id: 'Mirror · Kilau cermin formal' },
-  { id: 'brushed', label: 'Brushed', group: 'mechanical', note: 'Brushed · Directional linear satin matte', note_id: 'Brushed · Tekstur satin linear tahan sidik jari' },
-  { id: 'antique', label: 'Antique', group: 'mechanical', note: 'Antique · Smooth vintage mottled patina', note_id: 'Antique · Permukaan patina klasik minimalis' },
-  { id: 'sandblasted', label: 'Sand Blasted', group: 'mechanical', note: 'Sand Blasted · Uniform micro-matte surface', note_id: 'Sand Blasted · Permukaan micro-matte lembut' },
-  { id: 'gold', label: 'PVD Gold', group: 'pvd', note: 'PVD Gold · Titanium-bonded warm gold', note_id: 'PVD Gold · Lapisan vakum titanium emas hangat' },
-  { id: 'rosegold', label: 'PVD Rose Gold', group: 'pvd', note: 'PVD Rose Gold · Warm copper-gold alloy tone', note_id: 'PVD Rose Gold · Rona tembaga-emas molekuler' },
-  { id: 'black', label: 'PVD Black', group: 'pvd', note: 'PVD Black · Deep obsidian metallic coating', note_id: 'PVD Black · Lapisan metalik hitam obsidian' },
-  { id: 'champagne', label: 'PVD Champagne', group: 'pvd', note: 'PVD Champagne · Soft brushed pale-gold luster', note_id: 'PVD Champagne · Rona emas champagne lembut' },
+  {
+    id: 'mirror',
+    label: 'Mirror',
+    group: 'mechanical',
+    meta: 'High-gloss stainless polish',
+    meta_id: 'Poles kilau cermin penuh',
+    desc: 'Reflective full-luster finish engineered for formal dining, 5-star banquet service, and classic tableware sets.',
+    desc_id: 'Permukaan reflektif berkilau penuh untuk jamuan formal, layanan banquet hotel bintang 5, dan koleksi meja makan klasik.',
+  },
+  {
+    id: 'brushed',
+    label: 'Brushed',
+    group: 'mechanical',
+    meta: 'Directional satin matte',
+    meta_id: 'Tekstur satin matte searah',
+    desc: 'Fine linear grain texture with a contemporary matte sheen that reduces visible fingerprints during service.',
+    desc_id: 'Tekstur serat linear halus dengan tampilan matte modern yang menyamarkan bekas sidik jari saat operasional.',
+  },
+  {
+    id: 'antique',
+    label: 'Antique',
+    group: 'mechanical',
+    meta: 'Refined muted finish',
+    meta_id: 'Nuansa patina redup halus',
+    desc: 'Smooth, toned surface treatment designed for understated, minimalist dining concepts.',
+    desc_id: 'Perlakuan permukaan halus bernuansa klasik yang dirancang untuk konsep ruang makan modern dan minimalis.',
+  },
+  {
+    id: 'sandblasted',
+    label: 'Sand Blasted',
+    group: 'mechanical',
+    meta: 'Uniform micro-matte',
+    meta_id: 'Tekstur micro-matte merata',
+    desc: 'Evenly blasted matte texture delivering tactile warmth and subdued glare under restaurant lighting.',
+    desc_id: 'Tekstur matte lembut dan merata yang nyaman digenggam serta meredam pantulan silau lampu restoran.',
+  },
+  {
+    id: 'gold',
+    label: 'PVD Gold',
+    group: 'pvd',
+    meta: 'Titanium Nitride · 308K–330K pcs/mo',
+    meta_id: 'Titanium Nitrida · 308K–330K pcs/bln',
+    desc: 'Vacuum-deposited gold finish engineered for high-traffic hotel banquets and fine dining.',
+    desc_id: 'Pelapisan emas vakum yang dirancang tahan pakai untuk banquet hotel berfrekuensi tinggi dan fine dining.',
+  },
+  {
+    id: 'rosegold',
+    label: 'PVD Rose Gold',
+    group: 'pvd',
+    meta: 'Copper-Gold Alloy · 308K–330K pcs/mo',
+    meta_id: 'Paduan Tembaga-Emas · 308K–330K pcs/bln',
+    desc: 'Warm rose-metallic hue bonded at the molecular level for lasting color uniformity.',
+    desc_id: 'Nuansa metalik rose-gold hangat yang terikat secara molekuler untuk keseragaman warna jangka panjang.',
+  },
+  {
+    id: 'black',
+    label: 'PVD Black',
+    group: 'pvd',
+    meta: 'Deep Obsidian · 308K–330K pcs/mo',
+    meta_id: 'Hitam Obsidian · 308K–330K pcs/bln',
+    desc: 'Contemporary dark metallic coating offering elevated scratch resistance for modern dining.',
+    desc_id: 'Lapisan metalik gelap kontemporer dengan ketahanan gores tinggi untuk konsep meja makan modern.',
+  },
+  {
+    id: 'champagne',
+    label: 'PVD Champagne',
+    group: 'pvd',
+    meta: 'Soft Champagne · 308K–330K pcs/mo',
+    meta_id: 'Champagne Lembut · 308K–330K pcs/bln',
+    desc: 'Restrained pale-gold tone balancing subtle warmth with everyday commercial durability.',
+    desc_id: 'Rona emas pucat yang lembut, memadukan kesan hangat elegan dengan daya tahan pencucian komersial harian.',
+  },
 ];
 
 const SHOT_INTERVAL_MS = 4800;
@@ -60,6 +124,7 @@ export function initFlatwareStudio() {
 
   let activeShotIdx = 0;
   let activeFinishId = FINISHES[0].id;
+  let userInteracted = false;
   let studioLang = 'en';
   try {
     const saved = localStorage.getItem('daelim_lang');
@@ -73,13 +138,20 @@ export function initFlatwareStudio() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  const isIdInit = studioLang === 'id';
   const mechanicalFinishes = FINISHES.filter((f) => f.group === 'mechanical');
   const pvdFinishes = FINISHES.filter((f) => f.group === 'pvd');
-  const renderFinishBtn = (f, isActive) => `
-                <button type="button" class="cutlery-finish-btn ${isActive ? 'is-active' : ''}" data-finish="${f.id}" aria-pressed="${isActive}">
-                  ${f.label}
-                </button>
-              `;
+
+  const renderSwatchTile = (f) => {
+    const isAct = f.id === activeFinishId;
+    const barClass = f.group === 'pvd' ? `pvd-metal-bar is-${f.id}` : `finish-metal-bar is-${f.id}`;
+    return `
+      <button type="button" class="swatch-tile ${isAct ? 'is-active' : ''}" data-finish="${f.id}" aria-pressed="${isAct}">
+        <span class="swatch-tile-bar ${barClass}" aria-hidden="true"></span>
+        <span class="swatch-tile-name">${f.label}</span>
+      </button>
+    `;
+  };
 
   root.innerHTML = `
     <div class="cutlery-studio" id="cutleryStudio" data-shot="trio" data-finish="mirror">
@@ -140,49 +212,64 @@ export function initFlatwareStudio() {
         </defs>
       </svg>
 
-      <div class="cutlery-stage" id="cutleryStage">
-        <div class="cutlery-camera" id="cutleryCamera">
-          <div class="cutlery-trio">
-            <button type="button" class="cutlery-piece piece-knife" data-pick-shot="3" aria-label="Focus dinner knife">
-              <img src="/assets/studio/knife.png" alt="Mirror-polished stainless steel dinner knife" width="135" height="1248" decoding="async" />
-            </button>
-            <button type="button" class="cutlery-piece piece-fork" data-pick-shot="2" aria-label="Focus dinner fork">
-              <img src="/assets/studio/fork.png" alt="Mirror-polished stainless steel dinner fork" width="167" height="1248" decoding="async" />
-            </button>
-            <button type="button" class="cutlery-piece piece-spoon" data-pick-shot="1" aria-label="Focus dinner spoon">
-              <img src="/assets/studio/spoon.png" alt="Mirror-polished stainless steel dinner spoon" width="232" height="1248" decoding="async" />
-            </button>
+      <div class="cutlery-bento">
+        <div class="cutlery-stage" id="cutleryStage">
+          <div class="cutlery-camera" id="cutleryCamera">
+            <div class="cutlery-trio">
+              <button type="button" class="cutlery-piece piece-knife" data-pick-shot="3" aria-label="Focus dinner knife">
+                <img src="/assets/studio/knife.png" alt="Mirror-polished stainless steel dinner knife" width="135" height="1248" decoding="async" />
+              </button>
+              <button type="button" class="cutlery-piece piece-fork" data-pick-shot="2" aria-label="Focus dinner fork">
+                <img src="/assets/studio/fork.png" alt="Mirror-polished stainless steel dinner fork" width="167" height="1248" decoding="async" />
+              </button>
+              <button type="button" class="cutlery-piece piece-spoon" data-pick-shot="1" aria-label="Focus dinner spoon">
+                <img src="/assets/studio/spoon.png" alt="Mirror-polished stainless steel dinner spoon" width="232" height="1248" decoding="async" />
+              </button>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="cutlery-footer">
-        <div class="cutlery-caption" aria-live="polite">
-          <strong id="cutleryTitle">${studioLang === 'id' ? SHOTS[0].title_id : SHOTS[0].title}</strong>
-          <span id="cutlerySub">${studioLang === 'id' ? SHOTS[0].sub_id : SHOTS[0].sub}</span>
-          <span class="cutlery-finish-note" id="cutleryFinishNote">${studioLang === 'id' ? FINISHES[0].note_id : FINISHES[0].note}</span>
-        </div>
-
-        <div class="cutlery-bar">
-          <div class="cutlery-tabs" role="tablist" aria-label="Cutlery macro shots">
+          <div class="cutlery-shot-dock" role="tablist" aria-label="Cutlery camera angles">
             ${SHOTS.map(
               (s, i) => `
-                <button type="button" class="cutlery-tab ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" data-shot-idx="${i}">
-                  <span class="cutlery-tab-label">${studioLang === 'id' ? s.label_id : s.label}</span>
-                  <span class="cutlery-track" aria-hidden="true">
-                    <span class="cutlery-progress"></span>
-                  </span>
+                <button type="button" class="cutlery-dock-btn ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" data-shot-idx="${i}">
+                  <span class="cutlery-dock-lbl">${isIdInit ? s.label_id : s.label}</span>
+                  <span class="cutlery-dock-bar" aria-hidden="true"><span class="cutlery-progress"></span></span>
                 </button>
               `
             ).join('')}
           </div>
-
-          <div class="cutlery-finishes" role="group" aria-label="Surface finish preview">
-            ${mechanicalFinishes.map((f, i) => renderFinishBtn(f, i === 0)).join('')}
-            <span class="cutlery-finish-sep" aria-hidden="true"></span>
-            ${pvdFinishes.map((f) => renderFinishBtn(f, false)).join('')}
-          </div>
         </div>
+
+        <aside class="cutlery-inspector" aria-label="Surface finish selector">
+          <div class="cutlery-readout" aria-live="polite">
+            <div class="cutlery-readout-head">
+              <h3 class="cutlery-readout-title" id="cutleryReadoutTitle">${FINISHES[0].label}</h3>
+              <span class="cutlery-readout-sub" id="cutleryReadoutMeta">${isIdInit ? FINISHES[0].meta_id : FINISHES[0].meta}</span>
+            </div>
+            <p class="cutlery-readout-desc" id="cutleryReadoutDesc">${isIdInit ? FINISHES[0].desc_id : FINISHES[0].desc}</p>
+          </div>
+
+          <div class="cutlery-swatch-sections">
+            <div class="cutlery-swatch-group">
+              <div class="cutlery-panel-heading" id="cutleryMechHeading">${isIdInit ? 'Poles Mekanis' : 'Mechanical Polishing'}</div>
+              <div class="swatch-grid">
+                ${mechanicalFinishes.map(renderSwatchTile).join('')}
+              </div>
+            </div>
+
+            <div class="cutlery-swatch-group">
+              <div class="cutlery-panel-heading" id="cutleryPvdHeading">${isIdInit ? 'Pelapisan Vakum PVD' : 'Vacuum PVD Coating'}</div>
+              <div class="swatch-grid">
+                ${pvdFinishes.map(renderSwatchTile).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="cutlery-shot-note" aria-live="polite">
+            <strong id="cutleryTitle">${isIdInit ? SHOTS[0].title_id : SHOTS[0].title}</strong>
+            <span id="cutlerySub">${isIdInit ? SHOTS[0].sub_id : SHOTS[0].sub}</span>
+          </div>
+        </aside>
       </div>
     </div>
   `;
@@ -192,28 +279,45 @@ export function initFlatwareStudio() {
   const camera = document.getElementById('cutleryCamera');
   const titleEl = document.getElementById('cutleryTitle');
   const subEl = document.getElementById('cutlerySub');
-  const finishNoteEl = document.getElementById('cutleryFinishNote');
-  const tabs = Array.from(root.querySelectorAll('.cutlery-tab'));
-  const finishBtns = Array.from(root.querySelectorAll('.cutlery-finish-btn'));
+  const readoutMetaEl = document.getElementById('cutleryReadoutMeta');
+  const readoutTitleEl = document.getElementById('cutleryReadoutTitle');
+  const readoutDescEl = document.getElementById('cutleryReadoutDesc');
+  const mechHeadingEl = document.getElementById('cutleryMechHeading');
+  const pvdHeadingEl = document.getElementById('cutleryPvdHeading');
+  const tabs = Array.from(root.querySelectorAll('.cutlery-dock-btn'));
+  const swatchBtns = Array.from(root.querySelectorAll('.swatch-tile'));
+
+  function syncActiveFinishCopy() {
+    const finish = FINISHES.find((f) => f.id === activeFinishId) || FINISHES[0];
+    const isId = studioLang === 'id';
+    if (readoutMetaEl) readoutMetaEl.textContent = isId ? finish.meta_id : finish.meta;
+    if (readoutTitleEl) readoutTitleEl.textContent = finish.label;
+    if (readoutDescEl) readoutDescEl.textContent = isId ? finish.desc_id : finish.desc;
+  }
 
   function syncStudioCopy() {
+    const isId = studioLang === 'id';
     const shot = SHOTS[activeShotIdx];
-    const finish = FINISHES.find((f) => f.id === activeFinishId) || FINISHES[0];
-    titleEl.textContent = studioLang === 'id' ? shot.title_id : shot.title;
-    subEl.textContent = studioLang === 'id' ? shot.sub_id : shot.sub;
-    if (finishNoteEl) finishNoteEl.textContent = studioLang === 'id' ? finish.note_id : finish.note;
+    titleEl.textContent = isId ? shot.title_id : shot.title;
+    subEl.textContent = isId ? shot.sub_id : shot.sub;
+    if (mechHeadingEl) mechHeadingEl.textContent = isId ? 'Poles Mekanis' : 'Mechanical Polishing';
+    if (pvdHeadingEl) pvdHeadingEl.textContent = isId ? 'Pelapisan Vakum PVD' : 'Vacuum PVD Coating';
+
     tabs.forEach((btn, i) => {
-      const lbl = btn.querySelector('.cutlery-tab-label');
-      if (lbl && SHOTS[i]) lbl.textContent = studioLang === 'id' ? SHOTS[i].label_id : SHOTS[i].label;
+      const lbl = btn.querySelector('.cutlery-dock-lbl');
+      if (lbl && SHOTS[i]) lbl.textContent = isId ? SHOTS[i].label_id : SHOTS[i].label;
     });
+
+    syncActiveFinishCopy();
   }
 
   function setShot(idx) {
     activeShotIdx = ((idx % SHOTS.length) + SHOTS.length) % SHOTS.length;
     const shot = SHOTS[activeShotIdx];
+    const isId = studioLang === 'id';
     studio.dataset.shot = shot.id;
-    titleEl.textContent = studioLang === 'id' ? shot.title_id : shot.title;
-    subEl.textContent = studioLang === 'id' ? shot.sub_id : shot.sub;
+    titleEl.textContent = isId ? shot.title_id : shot.title;
+    subEl.textContent = isId ? shot.sub_id : shot.sub;
 
     tabs.forEach((btn, i) => {
       const isAct = i === activeShotIdx;
@@ -230,13 +334,12 @@ export function initFlatwareStudio() {
     const finish = FINISHES.find((f) => f.id === id) || FINISHES[0];
     activeFinishId = finish.id;
     studio.dataset.finish = finish.id;
-    if (finishNoteEl) finishNoteEl.textContent = studioLang === 'id' ? finish.note_id : finish.note;
-    finishBtns.forEach((btn) => {
+    syncActiveFinishCopy();
+    swatchBtns.forEach((btn) => {
       const isAct = btn.dataset.finish === finish.id;
       btn.classList.toggle('is-active', isAct);
       btn.setAttribute('aria-pressed', String(isAct));
     });
-    window.dispatchEvent(new CustomEvent('daelim:finishchange', { detail: { finish: finish.id } }));
   }
 
   function stopAuto() {
@@ -248,7 +351,7 @@ export function initFlatwareStudio() {
   }
 
   function startAuto() {
-    if (reducedMotion || isHovered || !inView) return;
+    if (reducedMotion || userInteracted || isHovered || !inView) return;
     if (timer) clearInterval(timer);
     studio.classList.remove('is-paused');
     timer = setInterval(() => setShot(activeShotIdx + 1), SHOT_INTERVAL_MS);
@@ -256,44 +359,36 @@ export function initFlatwareStudio() {
 
   tabs.forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      const targetBtn = e.currentTarget;
-      setShot(Number(targetBtn.dataset.shotIdx));
-      startAuto();
+      userInteracted = true;
+      stopAuto();
+      setShot(Number(e.currentTarget.dataset.shotIdx));
     });
   });
 
   root.querySelectorAll('[data-pick-shot]').forEach((piece) => {
     piece.addEventListener('click', (e) => {
-      const targetPiece = e.currentTarget;
-      setShot(Number(targetPiece.dataset.pickShot));
-      startAuto();
+      userInteracted = true;
+      stopAuto();
+      setShot(Number(e.currentTarget.dataset.pickShot));
     });
   });
 
-  finishBtns.forEach((btn) => {
+  swatchBtns.forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      const targetBtn = e.currentTarget;
-      setFinish(targetBtn.dataset.finish);
+      setFinish(e.currentTarget.dataset.finish);
     });
   });
 
   window.addEventListener('daelim:langchange', (e) => {
-    const next = e.detail && e.detail.lang === 'id' ? 'id' : 'en';
-    studioLang = next;
+    studioLang = e.detail && e.detail.lang === 'id' ? 'id' : 'en';
     syncStudioCopy();
   });
 
-  window.addEventListener('daelim:setfinish', (e) => {
-    if (e.detail && e.detail.finish) {
-      setFinish(e.detail.finish);
-    }
-  });
-
-  studio.addEventListener('mouseenter', () => {
+  stage.addEventListener('mouseenter', () => {
     isHovered = true;
     stopAuto();
   });
-  studio.addEventListener('mouseleave', () => {
+  stage.addEventListener('mouseleave', () => {
     isHovered = false;
     camera.style.setProperty('--tilt-x', '0deg');
     camera.style.setProperty('--tilt-y', '0deg');

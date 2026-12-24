@@ -2,16 +2,15 @@ import {
   COMPANY,
   HISTORY_TIMELINE,
   SECTOR_TABS,
-  SURFACE_FINISHES,
-  PVD_COLORS,
-} from './data.js?v=202736';
+} from './data.js?v=202741';
 
 import {
   PARTNER_LOGOS,
-} from './catalog-data.js?v=202736';
+} from './catalog-data.js?v=202741';
 
-import { initFlatwareStudio } from './flatware-studio.js?v=202736';
-import { initGlobalGlobe } from './global-globe.js?v=202736';
+import { initFlatwareStudio } from './flatware-studio.js?v=202741';
+import { initGlobalGlobe } from './global-globe.js?v=202741';
+import { initMotionFx } from './motion-fx.js?v=202741';
 
 const I18N = {
   en: {
@@ -26,6 +25,9 @@ const I18N = {
     heroLead: 'Automated stainless steel flatware manufacturing from Cikarang — 60 million pieces of annual capacity for global brands and 5-star hotels.',
     heroBtn1: 'View Flatware Catalog →',
     heroBtn3: 'Contact Sales',
+    heroStat1Lbl: 'Annual Capacity (pcs)',
+    heroStat2Lbl: 'Operating Machines',
+    heroStat3Lbl: 'Global & ID Partners',
     marqueeCaption: 'Trusted by 57 Global & Indonesian Hospitality, Retail, and OEM Partners',
     bellaBrandNote: 'Official Flatware Brand · SNI 8753:2020',
     catalogHeading: 'Flatware Collections',
@@ -44,26 +46,17 @@ const I18N = {
     tierLink4: 'Browse 4-Star catalog →',
     tierLink3: 'Browse 3-Star catalog →',
     finishesHeading: 'Surface finishing, PVD coating & powder coating',
-    finishesSub: 'Four mechanical polishing standards paired with vacuum Physical Vapor Deposition (PVD) chambers producing 308,000–330,000 pieces per month and scratch-resistant powder coating.',
-    labEyebrow: 'Daelim Surface & PVD Engineering',
-    labLead: 'Precision robotic buffing and vacuum PVD chambers engineered for mirror luster, molecular color uniformity, and commercial dishwashing durability across every production batch.',
-    labBtn: 'Explore Flatware Catalog',
-    labRow1Title: '4 Mechanical Polishing Standards',
-    labRow1Desc: 'Mirror, Brushed, Antique, and Sand Blasted finishes calibrated across 8 robotic buffing & 6 final polishing lines.',
-    labRow2Title: 'Vacuum PVD Coating · 308K–330K pcs/mo',
-    labRow2Desc: 'Titanium-bonded PVD Gold, Rose Gold, Black, and Champagne finishes built for 5-star hotels and banquet service.',
-    labRow3Title: 'Powder Coating + PVD Combination',
-    labRow3Desc: 'Scratch-resistant handle powder coating paired with vacuum PVD to create distinctive two-tone hospitality collections.',
-    pvdEyebrow: 'In-House Vacuum Titanium Chamber · Cikarang',
-    pvdTitle: 'PVD Color Collection',
-    pvdCapMeta: '308,000 – 330,000 pcs / month',
-    pvdDesc: 'Vacuum-deposited titanium finishes engineered for color consistency, scratch resistance, and daily commercial dishwashing across every production batch.',
-    pvdFig1: 'Hammered PVD Gold 5-piece hospitality set',
-    pvdFig2: 'Vacuum PVD chamber hanging jigs at Cikarang plant',
-    powderTag: 'Two-Tone Architecture',
-    powderTitle: 'Powder Coating + PVD Combination',
-    powderDesc: 'Handle powder coating adds durable wear protection and tactile contrast. Paired with vacuum PVD coating, it enables two-tone hospitality and retail collections built for long-term service.',
-    powderLink: 'Explore 35 catalog patterns →',
+    finishesSub: 'Four mechanical polishing standards paired with vacuum Physical Vapor Deposition (PVD) chambers and scratch-resistant powder coating.',
+    weavPill: 'PVD & Powder Coating',
+    weavTitleLine1: 'Built for service.',
+    weavTitleLine2: 'Finished to last.',
+    weavSub: 'Combine mirror or satin polishing with vacuum PVD coating and scratch-resistant handle powder coating — all in-house at Cikarang.',
+    weavCtaPrimary: 'Request Finish Samples',
+    weavCtaSecondary: 'WhatsApp Sales',
+    weavFcStatus: 'In-house Cikarang PVD & Polishing Line',
+    weavSplitLeft1: 'Engineered in Cikarang,',
+    weavSplitLeft2: 'proven on 5-star tables.',
+    weavSplitRight: 'Every batch moves directly from automated blanking and robotic buffing into our 308K–330K pcs/month vacuum PVD chambers — ensuring uniform color, dishwasher durability, and zero third-party sub-contracting.',
     sectorsHeading: 'Manufacturing depth tailored to your sector',
     sectorsSub: 'From high-volume private-label containers to 5-star hotel rollouts and SNI-certified retail programs under bella cuisine.',
     globeEyebrow: 'Global Manufacturing Network',
@@ -164,6 +157,9 @@ const I18N = {
     heroLead: 'Manufaktur flatware stainless steel berbasis otomasi dari Cikarang — kapasitas 60 juta pcs per tahun untuk merek global dan hotel bintang 5.',
     heroBtn1: 'Lihat Katalog Flatware →',
     heroBtn3: 'Hubungi Sales',
+    heroStat1Lbl: 'Kapasitas Tahunan (pcs)',
+    heroStat2Lbl: 'Mesin Operasional',
+    heroStat3Lbl: 'Mitra Global & ID',
     marqueeCaption: 'Dipercaya 57 Mitra Hospitality, Retail, dan OEM Global & Indonesia',
     bellaBrandNote: 'Merek Flatware Resmi · SNI 8753:2020',
     catalogHeading: 'Koleksi Flatware',
@@ -182,26 +178,17 @@ const I18N = {
     tierLink4: 'Lihat katalog 4 Stars →',
     tierLink3: 'Lihat katalog 3 Stars →',
     finishesHeading: 'Finishing permukaan, PVD coating & powder coating',
-    finishesSub: 'Empat standar poles mekanis presisi dipadukan dengan chamber Physical Vapor Deposition (PVD) berkapasitas 308.000–330.000 pcs per bulan serta powder coating tahan gores.',
-    labEyebrow: 'Rekayasa Permukaan & PVD Daelim',
-    labLead: 'Pemolesan robotik presisi dan chamber vakum PVD untuk kilau cermin, konsistensi warna molekuler, dan ketahanan mesin pencuci piring komersial di setiap batch.',
-    labBtn: 'Lihat Katalog Flatware',
-    labRow1Title: '4 Standar Poles Mekanis',
-    labRow1Desc: 'Finishing Mirror, Brushed, Antique, dan Sand Blasted terkalibrasi melalui 8 lini robotic buffing & 6 lini poles akhir.',
-    labRow2Title: 'Vacuum PVD Coating · 308K–330K pcs/bln',
-    labRow2Desc: 'Lapisan titanium PVD Gold, Rose Gold, Black, dan Champagne untuk standar operasional hotel bintang 5 dan banquet.',
-    labRow3Title: 'Kombinasi Powder Coating + PVD',
-    labRow3Desc: 'Pelapisan powder coating tahan gores pada gagang dipadukan dengan PVD vakum untuk koleksi dua warna yang khas.',
-    pvdEyebrow: 'Chamber Vakum Titanium In-House · Cikarang',
-    pvdTitle: 'Koleksi Warna PVD',
-    pvdCapMeta: '308.000 – 330.000 pcs / bulan',
-    pvdDesc: 'Pelapisan vakum titanium yang dirancang untuk konsistensi warna, ketahanan gores, dan pencucian mesin pencuci piring komersial di setiap batch produksi.',
-    pvdFig1: 'Set perhotelan 5 bagian PVD Gold motif hammered',
-    pvdFig2: 'Rak gantung chamber vakum PVD di pabrik Cikarang',
-    powderTag: 'Arsitektur Dua Warna',
-    powderTitle: 'Kombinasi Powder Coating + PVD',
-    powderDesc: 'Powder coating pada gagang memberikan perlindungan terhadap goresan dan kontras visual. Dipadukan dengan PVD vakum, menghadirkan koleksi dua warna tahan lama bagi hotel dan retail.',
-    powderLink: 'Lihat 35 pola katalog →',
+    finishesSub: 'Empat standar poles mekanis presisi dipadukan dengan chamber vakum Physical Vapor Deposition (PVD) serta powder coating tahan gores.',
+    weavPill: 'PVD & Powder Coating',
+    weavTitleLine1: 'Dirancang presisi.',
+    weavTitleLine2: 'Tahan pakai harian.',
+    weavSub: 'Padukan poles mirror atau satin dengan chamber vakum PVD serta powder coating gagang anti-gores — 100% in-house di Cikarang.',
+    weavCtaPrimary: 'Minta Sampel Finishing',
+    weavCtaSecondary: 'Konsultasi WhatsApp',
+    weavFcStatus: 'Lini PVD & Poles In-House Cikarang',
+    weavSplitLeft1: 'Diproduksi di Cikarang,',
+    weavSplitLeft2: 'teruji di hotel bintang 5.',
+    weavSplitRight: 'Setiap batch bergerak langsung dari lini blanking otomatis dan poles robotik menuju chamber vakum PVD 308K–330K pcs/bulan kami — menjamin keseragaman warna dan ketahanan dishwasher komersial tanpa sub-kontrak.',
     sectorsHeading: 'Kapabilitas manufaktur sesuai sektor bisnis Anda',
     sectorsSub: 'Mulai dari suplai OEM bervolume besar hingga pengadaan hotel bintang 5 dan program retail ber-SNI di bawah merek bella cuisine.',
     globeEyebrow: 'Jaringan Manufaktur Global',
@@ -294,13 +281,64 @@ const I18N = {
 
 const HERO_SLIDE_COUNT = 5;
 
+const WEAV_SPECS = {
+  pvd: {
+    tag: '308K–330K pcs/mo',
+    tag_id: '308K–330K pcs/bln',
+    text: 'Vacuum-deposited titanium nitride in Gold, Rose Gold, Black & Champagne — engineered for commercial hotel dishwashers.',
+    text_id: 'Pelapisan vakum titanium nitrida dalam Gold, Rose Gold, Black & Champagne — dirancang tahan mesin pencuci piring komersial hotel.',
+  },
+  powder: {
+    tag: 'Powder + PVD',
+    tag_id: 'Powder + PVD',
+    text: 'Scratch-resistant handle powder coating paired with vacuum PVD heads for signature two-tone hospitality and retail collections.',
+    text_id: 'Powder coating gagang tahan gores dipadukan dengan kepala vakum PVD untuk koleksi dua warna hotel dan retail.',
+  },
+  mirror: {
+    tag: 'SUS 304 · 18/10',
+    tag_id: 'SUS 304 · 18/10',
+    text: 'Robotic surface buffing and mirror polishing across 35 SNI 8753:2020 certified bella cuisine patterns.',
+    text_id: 'Pemolesan robotik dan final mirror polishing pada 35 pola bella cuisine bersertifikat resmi SNI 8753:2020.',
+  },
+};
+
 let currentLang = 'en';
 let heroSlideIdx = 0;
 let heroTimer = null;
 let heroInView = true;
+let activeWeavSpec = 'pvd';
 let activeSectorId = SECTOR_TABS[0].id;
 let activePartnerWall = 'global';
-let activeStudioFinish = 'mirror';
+
+function renderWeavFloatCard() {
+  const item = WEAV_SPECS[activeWeavSpec] || WEAV_SPECS.pvd;
+  const isId = currentLang === 'id';
+  const tagEl = document.getElementById('weavFcTag');
+  const textEl = document.getElementById('weavFcText');
+  if (!tagEl || !textEl) return;
+
+  tagEl.textContent = isId ? item.tag_id : item.tag;
+  textEl.textContent = isId ? item.text_id : item.text;
+
+  document.querySelectorAll('[data-weav-spec]').forEach((btn) => {
+    const isAct = btn.dataset.weavSpec === activeWeavSpec;
+    btn.classList.toggle('is-active', isAct);
+    btn.setAttribute('aria-selected', String(isAct));
+  });
+}
+
+function initWeavFloatCard() {
+  const btns = document.querySelectorAll('[data-weav-spec]');
+  if (!btns.length) return;
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (activeWeavSpec === btn.dataset.weavSpec) return;
+      activeWeavSpec = btn.dataset.weavSpec;
+      renderWeavFloatCard();
+    });
+  });
+  renderWeavFloatCard();
+}
 
 // 0. Auto-Crossfade Hero Slideshow (No Pagination, Pauses Automatically When Offscreen)
 function setHeroSlide(idx) {
@@ -352,77 +390,7 @@ function renderPartnerLogoWall() {
     .join('');
 }
 
-// 3. Interactive Surface Finishes & PVD Swatch Cards (Two-Way Synced with #flatwareStudio)
-function syncFinishCardSelection() {
-  document.querySelectorAll('[data-pick-finish]').forEach((card) => {
-    const isAct = card.dataset.pickFinish === activeStudioFinish;
-    card.classList.toggle('is-active', isAct);
-    card.setAttribute('aria-pressed', String(isAct));
-  });
-}
-
-function bindFinishCards(container) {
-  container.querySelectorAll('[data-pick-finish]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const fin = btn.dataset.pickFinish;
-      activeStudioFinish = fin;
-      syncFinishCardSelection();
-      window.dispatchEvent(new CustomEvent('daelim:setfinish', { detail: { finish: fin } }));
-      const studioEl = document.getElementById('flatwareStudio');
-      if (studioEl) {
-        const rect = studioEl.getBoundingClientRect();
-        if (rect.top < -120 || rect.bottom < 140) {
-          studioEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }
-    });
-  });
-}
-
-function renderFinishesShowcase() {
-  const isId = currentLang === 'id';
-  const previewLabel = isId ? 'Pratinjau ↗' : 'Preview ↗';
-
-  const finishGrid = document.getElementById('finishGrid');
-  if (finishGrid) {
-    finishGrid.innerHTML = SURFACE_FINISHES.map((f) => {
-      const isAct = f.id === activeStudioFinish;
-      return `
-        <button type="button" class="finish-item ${isAct ? 'is-active' : ''}" data-pick-finish="${f.id}" aria-pressed="${isAct}">
-          <span class="finish-metal-bar is-${f.id}" aria-hidden="true"></span>
-          <div class="finish-item-head">
-            <span class="finish-spec-meta">${isId && f.spec_id ? f.spec_id : f.spec}</span>
-            <span class="finish-preview-hint">${previewLabel}</span>
-          </div>
-          <h3 class="heading-4">${f.name}</h3>
-          <p>${isId && f.desc_id ? f.desc_id : f.desc}</p>
-        </button>
-      `;
-    }).join('');
-    bindFinishCards(finishGrid);
-  }
-
-  const pvdLedger = document.getElementById('pvdLedger');
-  if (pvdLedger) {
-    pvdLedger.innerHTML = PVD_COLORS.map((p) => {
-      const isAct = p.id === activeStudioFinish;
-      return `
-        <button type="button" class="pvd-swatch-card ${isAct ? 'is-active' : ''}" data-pick-finish="${p.id}" aria-pressed="${isAct}">
-          <span class="pvd-metal-bar is-${p.id}" aria-hidden="true"></span>
-          <div class="pvd-swatch-top">
-            <strong>${p.name}</strong>
-            <span class="finish-preview-hint">${previewLabel}</span>
-          </div>
-          <span class="pvd-swatch-spec">${isId && p.spec_id ? p.spec_id : p.spec}</span>
-          <p>${isId && p.desc_id ? p.desc_id : p.desc}</p>
-        </button>
-      `;
-    }).join('');
-    bindFinishCards(pvdLedger);
-  }
-}
-
-// 4. Architectural 3-Column Sector Showcase
+// 3. Architectural 3-Column Sector Showcase
 function renderSectors() {
   const isId = currentLang === 'id';
   const nav = document.getElementById('sectorTabNav');
@@ -599,17 +567,11 @@ function applyLang(lang) {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
   });
-  window.addEventListener('daelim:finishchange', (e) => {
-    if (e.detail && e.detail.finish) {
-      activeStudioFinish = e.detail.finish;
-      syncFinishCardSelection();
-    }
-  });
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
   });
-  renderFinishesShowcase();
+  renderWeavFloatCard();
   renderSectors();
   renderMilestones();
   window.dispatchEvent(new CustomEvent('daelim:langchange', { detail: { lang: currentLang } }));
@@ -624,13 +586,6 @@ function initEvents() {
     syncHomeHeader();
     window.addEventListener('scroll', syncHomeHeader, { passive: true });
   }
-
-  window.addEventListener('daelim:finishchange', (e) => {
-    if (e.detail && e.detail.finish) {
-      activeStudioFinish = e.detail.finish;
-      syncFinishCardSelection();
-    }
-  });
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyLang(btn.dataset.lang));
@@ -673,7 +628,7 @@ function initEvents() {
   document.querySelectorAll('[data-open-modal]').forEach((el) => {
     el.addEventListener('click', (e) => {
       if (el.tagName === 'A') e.preventDefault();
-      openModal(el.dataset.openModal);
+      openModal(el.dataset.openModal, el.dataset.rfqPrefill || '');
     });
   });
   document.getElementById('modalClose').addEventListener('click', closeModal);
@@ -688,13 +643,14 @@ function initEvents() {
 setHeroSlide(0);
 startHeroAutoplay();
 renderMarquee();
+initWeavFloatCard();
 initFlatwareStudio();
-renderFinishesShowcase();
 renderSectors();
 initGlobalGlobe();
 renderPartnerLogoWall();
 renderMilestones();
 initEvents();
+initMotionFx();
 try {
   const savedLang = localStorage.getItem('daelim_lang');
   if (savedLang && I18N[savedLang] && savedLang !== 'en') applyLang(savedLang);
