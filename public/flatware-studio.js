@@ -242,10 +242,10 @@ export function initFlatwareStudio() {
 
         <aside class="cutlery-inspector" aria-label="Surface finish selector">
           <div class="cutlery-readout" aria-live="polite">
-            <div class="cutlery-readout-head">
-              <h3 class="cutlery-readout-title" id="cutleryReadoutTitle">${FINISHES[0].label}</h3>
-              <span class="cutlery-readout-sub" id="cutleryReadoutMeta">${isIdInit ? FINISHES[0].meta_id : FINISHES[0].meta}</span>
-            </div>
+            <h3 class="stripe-lead cutlery-stripe-lead">
+              <span class="stripe-ink" id="cutleryReadoutTitle">${FINISHES[0].label}.</span>
+              <span class="stripe-muted" id="cutleryReadoutMeta">${isIdInit ? FINISHES[0].meta_id : FINISHES[0].meta}.</span>
+            </h3>
             <p class="cutlery-readout-desc" id="cutleryReadoutDesc">${isIdInit ? FINISHES[0].desc_id : FINISHES[0].desc}</p>
           </div>
 
@@ -266,8 +266,10 @@ export function initFlatwareStudio() {
           </div>
 
           <div class="cutlery-shot-note" aria-live="polite">
-            <strong id="cutleryTitle">${isIdInit ? SHOTS[0].title_id : SHOTS[0].title}</strong>
-            <span id="cutlerySub">${isIdInit ? SHOTS[0].sub_id : SHOTS[0].sub}</span>
+            <p class="stripe-inline-p is-compact">
+              <strong id="cutleryTitle">${isIdInit ? SHOTS[0].title_id : SHOTS[0].title}.</strong>
+              <span id="cutlerySub">${isIdInit ? SHOTS[0].sub_id : SHOTS[0].sub}</span>
+            </p>
           </div>
         </aside>
       </div>
@@ -290,15 +292,15 @@ export function initFlatwareStudio() {
   function syncActiveFinishCopy() {
     const finish = FINISHES.find((f) => f.id === activeFinishId) || FINISHES[0];
     const isId = studioLang === 'id';
-    if (readoutMetaEl) readoutMetaEl.textContent = isId ? finish.meta_id : finish.meta;
-    if (readoutTitleEl) readoutTitleEl.textContent = finish.label;
+    if (readoutMetaEl) readoutMetaEl.textContent = `${isId ? finish.meta_id : finish.meta}.`;
+    if (readoutTitleEl) readoutTitleEl.textContent = `${finish.label}.`;
     if (readoutDescEl) readoutDescEl.textContent = isId ? finish.desc_id : finish.desc;
   }
 
   function syncStudioCopy() {
     const isId = studioLang === 'id';
     const shot = SHOTS[activeShotIdx];
-    titleEl.textContent = isId ? shot.title_id : shot.title;
+    titleEl.textContent = `${isId ? shot.title_id : shot.title}.`;
     subEl.textContent = isId ? shot.sub_id : shot.sub;
     if (mechHeadingEl) mechHeadingEl.textContent = isId ? 'Poles Mekanis' : 'Mechanical Polishing';
     if (pvdHeadingEl) pvdHeadingEl.textContent = isId ? 'Pelapisan Vakum PVD' : 'Vacuum PVD Coating';
@@ -316,7 +318,7 @@ export function initFlatwareStudio() {
     const shot = SHOTS[activeShotIdx];
     const isId = studioLang === 'id';
     studio.dataset.shot = shot.id;
-    titleEl.textContent = isId ? shot.title_id : shot.title;
+    titleEl.textContent = `${isId ? shot.title_id : shot.title}.`;
     subEl.textContent = isId ? shot.sub_id : shot.sub;
 
     tabs.forEach((btn, i) => {

@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=202743" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=202751" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -227,67 +227,70 @@
     <section class="row-white row-collections" id="catalog">
       <div class="container-1600">
         <div class="collections-head" data-reveal>
-          <div>
+          <div class="stripe-head-col">
             <div class="bella-brand-eyebrow">
               <img src="/assets/bella-cuisine-dark.png" alt="bella cuisine KOREA" class="bella-logo-inline" width="692" height="172" />
               <span class="bella-brand-sep" aria-hidden="true"></span>
               <span class="bella-brand-note" data-i18n="bellaBrandNote">Official Flatware Brand · SNI 8753:2020</span>
             </div>
-            <h2 class="heading-2" data-i18n="catalogHeading">Flatware Collections</h2>
-            <p class="body-copy catalog-sub" data-i18n="catalogSub">
-              35 stainless steel cutlery patterns under our proprietary bella cuisine brand — manufactured at our Cikarang plant across 5-Star, 4-Star, and 3-Star hospitality tiers.
-            </p>
+            <h2 class="stripe-lead">
+              <span class="stripe-ink" data-i18n="catalogLead1">Flatware collections.</span>
+              <span class="stripe-muted" data-i18n="catalogLead2">35 bella cuisine patterns manufactured in Cikarang across 5-Star, 4-Star, and 3-Star hospitality tiers.</span>
+            </h2>
           </div>
           <a href="/products" class="btn"><span data-i18n="viewCatalogBtn">View All 35 Models</span></a>
         </div>
 
-        <!-- Full-Bleed Editorial Flatware Poster Cards (No Boxy White-Card Clutter) -->
-        <div class="tier-grid">
-          <a href="/products?tier=5stars" class="tier-card" data-reveal data-reveal-delay="0">
-            <img src="/assets/catalog/5stars/01-batavia.jpg" alt="bella cuisine 5-Star Batavia stainless steel flatware" class="tier-card-bg" loading="lazy" decoding="async" width="960" height="640" />
-            <div class="tier-card-scrim" aria-hidden="true"></div>
-            <div class="tier-card-overlay">
+        <!-- Stripe-Inspired Unified 3-Column Feature Grid (Clean Hairlines, Inline-Lead Copy) -->
+        <div class="tier-grid" data-reveal data-reveal-delay="60">
+          <a href="/products?tier=5stars" class="tier-card">
+            <div class="tier-card-media">
+              <img src="/assets/catalog/5stars/01-batavia.jpg" alt="bella cuisine 5-Star Batavia stainless steel flatware" class="tier-card-bg" loading="lazy" decoding="async" width="960" height="640" />
+            </div>
+            <div class="tier-card-body">
               <div class="tier-card-top">
                 <span class="tier-stars">5 Stars · SUS 304 (18/10)</span>
                 <span class="tier-count tabular" data-i18n="tier5Count">19 models</span>
               </div>
-              <div class="tier-card-bottom">
-                <h3 class="tier-card-title" data-i18n="tier5Title">5-Star Fine Dining</h3>
-                <p data-i18n="tier5Desc">Heavy-gauge SUS 304 (18/10) patterns including Batavia, Bolton, Cassiopeia, Claire, and Karina for luxury hotels and resorts.</p>
-                <span class="tier-link" data-i18n="tierLink">Browse 5-Star catalog →</span>
-              </div>
+              <p class="stripe-inline-p">
+                <strong data-i18n="tier5Lead">5-Star Fine Dining.</strong>
+                <span data-i18n="tier5Desc">Heavy-gauge SUS 304 (18/10) patterns including Batavia, Bolton, Cassiopeia, Claire, and Karina for luxury hotels and resorts.</span>
+              </p>
+              <span class="tier-link" data-i18n="tierLink">Browse 5-Star catalog ›</span>
             </div>
           </a>
 
-          <a href="/products?tier=4stars" class="tier-card" data-reveal data-reveal-delay="90">
-            <img src="/assets/catalog/4stars/01-beatrix.jpg" alt="bella cuisine 4-Star Beatrix stainless steel flatware" class="tier-card-bg" loading="lazy" decoding="async" width="960" height="640" />
-            <div class="tier-card-scrim" aria-hidden="true"></div>
-            <div class="tier-card-overlay">
+          <a href="/products?tier=4stars" class="tier-card">
+            <div class="tier-card-media">
+              <img src="/assets/catalog/4stars/01-beatrix.jpg" alt="bella cuisine 4-Star Beatrix stainless steel flatware" class="tier-card-bg" loading="lazy" decoding="async" width="960" height="640" />
+            </div>
+            <div class="tier-card-body">
               <div class="tier-card-top">
                 <span class="tier-stars">4 Stars · SUS 304 / 430</span>
                 <span class="tier-count tabular" data-i18n="tier4Count">10 models</span>
               </div>
-              <div class="tier-card-bottom">
-                <h3 class="tier-card-title" data-i18n="tier4Title">4-Star Hospitality</h3>
-                <p data-i18n="tier4Desc">Balanced ergonomics and mirror luster across Beatrix, Camille, Celeste, Eira, Sienna, and Zoya for daily upscale service.</p>
-                <span class="tier-link" data-i18n="tierLink4">Browse 4-Star catalog →</span>
-              </div>
+              <p class="stripe-inline-p">
+                <strong data-i18n="tier4Lead">4-Star Hospitality.</strong>
+                <span data-i18n="tier4Desc">Balanced ergonomics and mirror luster across Beatrix, Camille, Celeste, Eira, Sienna, and Zoya for daily upscale service.</span>
+              </p>
+              <span class="tier-link" data-i18n="tierLink4">Browse 4-Star catalog ›</span>
             </div>
           </a>
 
-          <a href="/products?tier=3stars" class="tier-card" data-reveal data-reveal-delay="180">
-            <img src="/assets/catalog/3stars/01-armesh.jpg" alt="bella cuisine 3-Star Armesh stainless steel flatware" class="tier-card-bg" loading="lazy" decoding="async" width="960" height="640" />
-            <div class="tier-card-scrim" aria-hidden="true"></div>
-            <div class="tier-card-overlay">
+          <a href="/products?tier=3stars" class="tier-card">
+            <div class="tier-card-media">
+              <img src="/assets/catalog/3stars/01-armesh.jpg" alt="bella cuisine 3-Star Armesh stainless steel flatware" class="tier-card-bg" loading="lazy" decoding="async" width="960" height="640" />
+            </div>
+            <div class="tier-card-body">
               <div class="tier-card-top">
                 <span class="tier-stars">3 Stars · SUS 430 (18/0)</span>
                 <span class="tier-count tabular" data-i18n="tier3Count">6 models</span>
               </div>
-              <div class="tier-card-bottom">
-                <h3 class="tier-card-title" data-i18n="tier3Title">3-Star Commercial</h3>
-                <p data-i18n="tier3Desc">Durable food-grade stainless patterns including Armesh, Bradford, Ivy, Jaime, Jambi, and Umbridge for multi-outlet dining.</p>
-                <span class="tier-link" data-i18n="tierLink3">Browse 3-Star catalog →</span>
-              </div>
+              <p class="stripe-inline-p">
+                <strong data-i18n="tier3Lead">3-Star Commercial.</strong>
+                <span data-i18n="tier3Desc">Durable food-grade stainless patterns including Armesh, Bradford, Ivy, Jaime, Jambi, and Umbridge for multi-outlet dining.</span>
+              </p>
+              <span class="tier-link" data-i18n="tierLink3">Browse 3-Star catalog ›</span>
             </div>
           </a>
         </div>
@@ -298,10 +301,10 @@
     <section class="row-white row-sectors" id="sectors">
       <div class="container-1600">
         <div class="sectors-head" data-reveal>
-          <h2 class="heading-2" data-i18n="sectorsHeading">Manufacturing depth tailored to your sector</h2>
-          <p class="body-copy sectors-sub" data-i18n="sectorsSub">
-            From high-volume private-label containers to 5-star hotel rollouts and SNI-certified retail programs under bella cuisine.
-          </p>
+          <h2 class="stripe-lead">
+            <span class="stripe-ink" data-i18n="sectorsLead1">Manufacturing depth tailored to your sector.</span>
+            <span class="stripe-muted" data-i18n="sectorsLead2">From high-volume private-label containers to 5-star hotel rollouts and SNI-certified retail programs.</span>
+          </h2>
         </div>
 
         <div class="sector-tabs-bar" id="sectorTabNav" role="tablist" aria-label="Industry Sectors" data-reveal data-reveal-delay="60"></div>
@@ -313,29 +316,37 @@
     <section class="row-white row-finishes" id="finishes">
       <div class="container-1600">
         <div class="finishes-head" data-reveal>
-          <h2 class="heading-2" data-i18n="finishesHeading">Surface finishing, PVD coating &amp; powder coating</h2>
-          <p class="body-copy finishes-sub" data-i18n="finishesSub">
-            Four mechanical polishing standards paired with vacuum Physical Vapor Deposition (PVD) chambers and scratch-resistant powder coating.
-          </p>
+          <h2 class="stripe-lead">
+            <span class="stripe-ink" data-i18n="finishesLead1">Surface finishing &amp; PVD coating.</span>
+            <span class="stripe-muted" data-i18n="finishesLead2">Four mechanical polishing standards paired with vacuum titanium PVD chambers and scratch-resistant powder coating.</span>
+          </h2>
         </div>
 
         <!-- Unified Interactive Finish Configurator (Single Seamless Bento Canvas) -->
         <div id="flatwareStudio" data-reveal data-reveal-delay="60"></div>
 
-        <!-- Cohesive Editorial Chef-Hand Showcase (Weav-Inspired, Obsidian + Deep Navy Palette) -->
+        <!-- Stripe Two-Tone Editorial Chef-Hand Showcase -->
         <div class="weav-craft-block">
           <div class="weav-grid">
             <div class="weav-head" data-reveal>
-              <span class="weav-kicker" data-i18n="weavPill">PVD &amp; Powder Coating</span>
-              <h3 class="weav-display-title">
-                <span data-i18n="weavTitleLine1">Built for service.</span><br />
-                <span data-i18n="weavTitleLine2">Finished to last.</span>
+              <h3 class="stripe-lead weav-stripe-lead">
+                <span class="stripe-ink" data-i18n="weavTitleLine1">Built for service.</span>
+                <span class="stripe-muted" data-i18n="weavTitleLine2">Finished to last with in-house vacuum PVD and handle powder coating.</span>
               </h3>
-              <p class="weav-sub" data-i18n="weavSub">
-                Combine mirror or satin polishing with vacuum PVD coating and scratch-resistant handle powder coating — all in-house at Cikarang.
-              </p>
+
+              <div class="stripe-points">
+                <p class="stripe-inline-p">
+                  <strong data-i18n="weavPt1Lead">Vacuum titanium PVD.</strong>
+                  <span data-i18n="weavPt1Body">308K–330K pcs/month capacity across Gold, Rose Gold, Black, and Champagne with batch-to-batch color uniformity.</span>
+                </p>
+                <p class="stripe-inline-p">
+                  <strong data-i18n="weavPt2Lead">Two-tone powder coating.</strong>
+                  <span data-i18n="weavPt2Body">Scratch-resistant handle finish engineered for commercial hotel dishwashers and daily high-frequency banquet service.</span>
+                </p>
+              </div>
+
               <div class="weav-btn-row">
-                <button type="button" class="btn" data-open-modal="rfq" data-rfq-prefill="Surface Finish &amp; PVD Coating Sample Request"><span data-i18n="weavCtaPrimary">Request Finish Samples</span> <span aria-hidden="true">→</span></button>
+                <button type="button" class="btn" data-open-modal="rfq" data-rfq-prefill="Surface Finish &amp; PVD Coating Sample Request"><span data-i18n="weavCtaPrimary">Request Finish Samples</span> <span aria-hidden="true">›</span></button>
                 <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20inquire%20about%20PVD%20coating%20%26%20surface%20finishes." target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span data-i18n="weavCtaSecondary">WhatsApp Sales</span></a>
               </div>
             </div>
@@ -343,8 +354,8 @@
             <div class="weav-visual-canvas" data-reveal="zoom" data-reveal-delay="80">
               <div class="weav-hand-wrap" data-parallax="-14">
                 <img
-                  src="/assets/images/chef-hand-flatware.jpg"
-                  alt="Chef hand holding mirror-polished 18/10 stainless steel spoon, fork, and dinner knife manufactured by PT Daelim Indonesia"
+                  src="/assets/images/chef-hand-flatware.jpg?v=202749"
+                  alt="Close-up hand holding mirror-polished 18/10 stainless steel spoon, fork, and dinner knife manufactured by PT Daelim Indonesia"
                   class="weav-hand-img"
                   width="1024"
                   height="1024"
@@ -423,10 +434,10 @@
         </div>
 
         <div class="story-block">
-          <h2 class="heading-2 text-white" data-i18n="storyTitle">Every table shapes the next.</h2>
-          <p class="body-copy text-white-90 story-body" data-i18n="storyBody">
-            Established in Indonesia in 1991 with full flatware production relocated to Cikarang in 2007, PT Daelim Indonesia combines Korean engineering discipline with automated Indonesian manufacturing scale.
-          </p>
+          <h2 class="stripe-lead is-on-dark">
+            <span class="stripe-ink-light" data-i18n="storyTitle">Every table shapes the next.</span>
+            <span class="stripe-muted-light" data-i18n="storyBody">Established in Indonesia in 1991 with full flatware production relocated to Cikarang in 2007, PT Daelim Indonesia combines Korean engineering discipline with automated Indonesian manufacturing scale.</span>
+          </h2>
         </div>
       </div>
     </section>
@@ -527,85 +538,105 @@
       </div>
     </section>
 
-    <!-- Architectural Plant Photography & Corporate Locations -->
+    <!-- Stripe Architectural Locations & Direct Factory Access (#contact) -->
     <section class="row-white row-facilities" id="contact">
       <div class="container-1600">
-        <div class="facilities-head">
+        <div class="facilities-head" data-reveal>
           <div class="facilities-head-copy">
-            <span class="facilities-eyebrow" data-i18n="facEyebrow">Direct Factory &amp; Showroom Access</span>
-            <h2 class="heading-2" data-i18n="facHeading">Direct from our Cikarang plant to your table</h2>
-            <p class="body-copy facilities-lead" data-i18n="facSub">
-              Speak directly with our sales and production teams for private-label manufacturing, hospitality rollouts, custom molds, or factory visits.
-            </p>
+            <h2 class="stripe-lead">
+              <span class="stripe-ink" data-i18n="facLead1">Direct from our Cikarang plant to your table.</span>
+              <span class="stripe-muted" data-i18n="facLead2">Connect with our sales and production teams for OEM, hospitality rollouts, or factory visits.</span>
+            </h2>
           </div>
           <div class="facilities-head-actions">
-            <button type="button" class="btn" data-open-modal="rfq"><span data-i18n="facCta1">Contact Sales</span></button>
+            <button type="button" class="btn" data-open-modal="rfq"><span data-i18n="facCta1">Contact Sales</span> <span aria-hidden="true">›</span></button>
             <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20schedule%20a%20consultation." target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span data-i18n="prismWa">WhatsApp Sales</span></a>
           </div>
         </div>
 
-        <div class="facilities-grid">
-          <div class="facilities-media" data-reveal>
-            <figure class="facility-photo-main">
-              <img src="/assets/images/cikarang-plant-real.jpg" alt="PT Daelim Indonesia manufacturing plant entrance in Jababeka, Cikarang" loading="lazy" decoding="async" />
-            </figure>
-            <div class="facility-photo-row">
-              <figure class="facility-photo-sub">
-                <img src="/assets/images/daelim-signage-facade.jpg" alt="Architectural facade of PT Daelim Indonesia Cikarang" loading="lazy" decoding="async" />
-              </figure>
-              <figure class="facility-photo-sub">
-                <img src="/assets/images/daelim-boardroom-real.jpg" alt="PT Daelim Indonesia executive showroom and conference room" loading="lazy" decoding="async" />
-              </figure>
-            </div>
-          </div>
-
-          <div class="office-directory">
-            <article class="office-card is-primary" data-reveal data-reveal-delay="0">
-              <div class="office-card-top">
-                <span class="office-code tabular">01 · CIKARANG</span>
-                <span class="office-meta-label" data-i18n="off1Badge">Primary Plant &amp; B2B Sales</span>
+        <div class="stripe-contact-frame" data-reveal data-reveal-delay="60">
+          <!-- 3-Column Unified Hairline Location Matrix (Each Facility Paired with Its Real Photo) -->
+          <div class="contact-matrix">
+            <article class="contact-cell is-primary">
+              <div class="contact-cell-media">
+                <img src="/assets/images/cikarang-plant-real.jpg" alt="PT Daelim Indonesia manufacturing plant entrance in Jababeka, Cikarang" loading="lazy" decoding="async" />
               </div>
-              <h3 data-i18n="off1Title">Manufacturing Plant &amp; Sales</h3>
-              <p>PT Daelim Indonesia — Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8), Wangunharja, Cikarang Utara, Bekasi 17530</p>
-              <div class="office-links-row">
-                <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer" class="office-inline-link">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.77.46 3.5 1.34 5.02L2 22l5.12-1.34A9.97 9.97 0 0 0 12.03 22C17.56 22 22 17.52 22 12S17.56 2 12.03 2Zm5.82 14.12c-.25.7-1.45 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.38-5.15-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.78 1.29 1.68 2.09 1.16 1.03 2.13 1.35 2.43 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.17 1.43Z"/></svg>
-                  <span>+62 851-2151-5217</span>
-                </a>
-                <a href="mailto:marketing@daelim.co.id" class="office-inline-link">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                  <span>marketing@daelim.co.id</span>
-                </a>
-                <a href="https://maps.google.com/?q=PT+Daelim+Indonesia+Jababeka+Cikarang" target="_blank" rel="noopener noreferrer" class="office-inline-link" data-i18n="offMapLink">Maps ↗</a>
+              <div class="contact-cell-body">
+                <div class="contact-cell-meta">
+                  <span class="office-code tabular">01 · CIKARANG</span>
+                  <span class="office-meta-label" data-i18n="off1Badge">Primary Plant &amp; B2B Sales</span>
+                </div>
+                <p class="stripe-inline-p">
+                  <strong data-i18n="off1Lead">Manufacturing Plant &amp; Sales.</strong>
+                  <span>PT Daelim Indonesia — Jl. Jababeka Raya No.6, RW.8 (Blok E No. 6-7-8), Wangunharja, Cikarang Utara, Bekasi 17530</span>
+                </p>
+                <div class="contact-cell-links">
+                  <a href="https://wa.me/6285121515217" target="_blank" rel="noopener noreferrer" class="office-inline-link">+62 851-2151-5217 ›</a>
+                  <a href="mailto:marketing@daelim.co.id" class="office-inline-link">marketing@daelim.co.id ›</a>
+                  <a href="https://maps.google.com/?q=PT+Daelim+Indonesia+Jababeka+Cikarang" target="_blank" rel="noopener noreferrer" class="office-inline-link" data-i18n="offMapLink">Maps ›</a>
+                </div>
               </div>
             </article>
 
-            <div class="office-ledger">
-              <article class="office-row" data-reveal data-reveal-delay="70">
-                <div class="office-row-head">
+            <article class="contact-cell">
+              <div class="contact-cell-media">
+                <img src="/assets/images/bsd-dobidos-hq.jpg" alt="PT Daelim Dobidos Indonesia BSD Headquarter at Capital Cove Business Loft" loading="lazy" decoding="async" />
+              </div>
+              <div class="contact-cell-body">
+                <div class="contact-cell-meta">
                   <span class="office-code tabular">02 · BSD CITY</span>
                   <span class="office-meta-label" data-i18n="off2Badge">Corporate HQ</span>
                 </div>
-                <h3 data-i18n="off2Title">BSD Headquarter &amp; Commercial Office</h3>
-                <p>PT Daelim Dobidos Indonesia — Capital Cove Business Loft Unit 29 &amp; 30, Jl. Boulevard BSD Timur, Tangerang Selatan 15310</p>
-                <div class="office-links-row">
-                  <a href="tel:+6281122233001" class="office-inline-link">+62 811-2223-3001</a>
-                  <a href="mailto:cs@daelim.id" class="office-inline-link">cs@daelim.id</a>
+                <p class="stripe-inline-p">
+                  <strong data-i18n="off2Lead">BSD Headquarter &amp; Commercial Office.</strong>
+                  <span>PT Daelim Dobidos Indonesia — Capital Cove Business Loft Unit 29 &amp; 30, Jl. Boulevard BSD Timur, Tangerang Selatan 15310</span>
+                </p>
+                <div class="contact-cell-links">
+                  <a href="tel:+6281122233001" class="office-inline-link">+62 811-2223-3001 ›</a>
+                  <a href="mailto:cs@daelim.id" class="office-inline-link">cs@daelim.id ›</a>
                 </div>
-              </article>
+              </div>
+            </article>
 
-              <article class="office-row" data-reveal data-reveal-delay="120">
-                <div class="office-row-head">
+            <article class="contact-cell">
+              <div class="contact-cell-media">
+                <img src="/assets/images/jakarta-showroom.jpg" alt="Daelim Jakarta Showroom at Harvia Place, Kebayoran Baru" loading="lazy" decoding="async" />
+              </div>
+              <div class="contact-cell-body">
+                <div class="contact-cell-meta">
                   <span class="office-code tabular">03 · SOUTH JAKARTA</span>
                   <span class="office-meta-label" data-i18n="off3Badge">Display Gallery</span>
                 </div>
-                <h3 data-i18n="off3Title">Jakarta Showroom</h3>
-                <p>Harvia Place Lt. 1 &amp; 2, Jl. Panglima Polim Raya No. 86, Kebayoran Baru, Jakarta Selatan 12160</p>
-                <div class="office-links-row">
-                  <a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="office-inline-link">daelim.id ↗</a>
+                <p class="stripe-inline-p">
+                  <strong data-i18n="off3Lead">Jakarta Showroom.</strong>
+                  <span>Harvia Place Lt. 1 &amp; 2, Jl. Panglima Polim Raya No. 86, Kebayoran Baru, Jakarta Selatan 12160</span>
+                </p>
+                <div class="contact-cell-links">
+                  <a href="https://daelim.id" target="_blank" rel="noopener noreferrer" class="office-inline-link">daelim.id ›</a>
                 </div>
-              </article>
-            </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Docked 3-Column Stripe Quick-Action Utility Rail -->
+          <div class="contact-utility-rail">
+            <a href="https://wa.me/6285121515217?text=Hello%20PT%20Daelim%20Indonesia%20Sales%2C%20I%20would%20like%20to%20inquire%20about%20flatware%20procurement." target="_blank" rel="noopener noreferrer" class="contact-util-item">
+              <span class="contact-util-kicker" data-i18n="util1Kicker">Direct WhatsApp</span>
+              <strong class="contact-util-val tabular">+62 851-2151-5217</strong>
+              <span class="contact-util-cta" data-i18n="util1Cta">Chat with sales ›</span>
+            </a>
+
+            <a href="mailto:marketing@daelim.co.id" class="contact-util-item">
+              <span class="contact-util-kicker" data-i18n="util2Kicker">Email Procurement</span>
+              <strong class="contact-util-val">marketing@daelim.co.id</strong>
+              <span class="contact-util-cta" data-i18n="util2Cta">Send inquiry brief ›</span>
+            </a>
+
+            <button type="button" class="contact-util-item" data-open-modal="rfq" data-rfq-prefill="Factory Visit / Custom Mold Consultation">
+              <span class="contact-util-kicker" data-i18n="util3Kicker">Factory Visit &amp; Custom Mold</span>
+              <strong class="contact-util-val" data-i18n="util3Val">Jababeka Block E, Cikarang</strong>
+              <span class="contact-util-cta" data-i18n="util3Cta">Schedule appointment ›</span>
+            </button>
           </div>
         </div>
       </div>
@@ -725,7 +756,7 @@
     </div>
   </div>
 
-  <script src="/mobile-nav.js?v=202742" defer></script>
-  <script type="module" src="/app.js?v=202742"></script>
+  <script src="/mobile-nav.js?v=202750" defer></script>
+  <script type="module" src="/app.js?v=202750"></script>
 </body>
 </html>
